@@ -9,6 +9,14 @@ Third **vertical** client bundle — generic spa / wellness / holistic-center de
 | Industry | `wellness` |
 | Modules | **ordering**, **loyalty**, **whatsapp**, **dashboard** enabled; qrMenu, kitchen disabled |
 
+## Modules
+
+- **`ordering`** is intentionally enabled for **booking-style wellness sessions** (not a full F&B ordering surface in this demo).
+- The current shell still shows the generic **“Online Ordering”** module card — title and body are **not** client-branded yet.
+- That card may still mention menu, cart, or delivery because module cards use shared factory copy in HTML.
+- **Wellness-specific framing** lives in `client.config.js` (`copy`, `mockPreview`, section labels) — not on the module card.
+- This mismatch is **accepted** until a later phase adds client-branded module cards.
+
 ## Preview
 
 ```text
