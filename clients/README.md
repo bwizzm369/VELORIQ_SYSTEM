@@ -2,9 +2,9 @@
 
 VELORIQ factory layout: **one shared engine**, **one bundle per client**. Each bundle holds that client’s config and optional assets — never a copy of the engine.
 
-**This document is convention only** — no runtime, loader, or preset-merge changes. Behavior is unchanged from commit `908f427`.
+**This document is convention only** — no runtime, loader, or preset-merge changes. Behavior is unchanged from commit `69259e7` (bundle docs); asset strategy adds rules only — still no wiring.
 
-Full technical contract: **`PROJECT_MAP.md`** → **PHASE 1 — CLIENT BUNDLE SYSTEM**.
+Full technical contract: **`PROJECT_MAP.md`** → **PHASE 1 — CLIENT BUNDLE SYSTEM** and **Asset Isolation Strategy**.
 
 ---
 
@@ -50,10 +50,73 @@ Both files must follow the same config contract. After load, the engine treats t
 
 ## 4. Asset isolation rules
 
+Short rules — see **§ Asset Isolation Strategy** below for the full checklist.
+
 - Keep client assets in **`clients/<slug>/assets/`** only.
 - Do not store client logos in `engine/` or at repo root.
-- When assets are wired later, use paths **inside the bundle** (e.g. `assets/logo.png`) — not paths into another client or into `engine/`.
-- One client bundle must not depend on another client’s files.
+- When assets are wired later, use **bundle-relative** paths in config (e.g. `assets/logo.svg`) — not repo-root or cross-client paths.
+- One client bundle must not depend on, read, or overwrite another client’s files.
+
+---
+
+## Asset Isolation Strategy (documentation only)
+
+Rules for client assets **before** any engine or build wiring. Adding files under `assets/` has **no runtime effect** today.
+
+### Where assets live
+
+```text
+clients/<slug>/assets/
+```
+
+Optional subfolders: `logos/`, `hero/`, `menu/`, `icons/`, `qr/` — always inside the same bundle.
+
+### Allowed asset types
+
+| Type | Examples |
+|------|----------|
+| Logo | `logo.svg`, `logo-mark.png` |
+| Hero | `hero-banner.webp` |
+| Menu / product | `dish-margherita.webp`, `product-serum.png` |
+| Icons | `icon-whatsapp.svg`, `favicon.ico` |
+| QR | `qr-menu-main.png`, `qr-ordering.svg` |
+
+Use SVG, PNG, WebP, or ICO. No scripts or executables in `assets/`.
+
+### File naming
+
+- **Format:** `lowercase-kebab-case.ext`
+- **Good:** `hero-banner.webp`, `qr-menu-table-01.png`
+- **Avoid:** spaces, uppercase, `logo_FINAL_v2.png`, ambiguous names
+
+### Path convention (future config references)
+
+When config later references assets, paths are **relative to the bundle root** (`clients/<slug>/`):
+
+| OK | Not OK |
+|----|--------|
+| `assets/logo.svg` | `clients/acme-bistro/assets/logo.svg` |
+| `assets/hero/hero-banner.webp` | `../veloriq-template/assets/logo.svg` |
+| | `/assets/logo.svg` |
+
+Wiring must be **explicit** (named config field or build step) — never automatic folder scanning.
+
+### No shared asset mutation
+
+- Each client owns only **`clients/<slug>/assets/`**.
+- Never copy-over or symlink into another client’s bundle.
+- Shared factory visuals for all clients belong in **`engine/`** (or a future shared factory path), not inside one client’s `assets/`.
+
+### Not implemented yet
+
+| Item | Status |
+|------|--------|
+| Engine reads bundle assets | **No** |
+| Asset auto-loader / glob scan | **No** |
+| Preset merge for assets | **No** |
+| `client.theme.css` linked by shell | **No** |
+
+Future wiring: config declares paths → engine or build resolves them deliberately. No “magic” discovery or cross-client fallbacks.
 
 ---
 

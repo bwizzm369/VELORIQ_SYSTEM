@@ -185,10 +185,84 @@ Both files use the same contract (`PROJECT_MAP.md` → CONFIG CONTRACT). The eng
 
 ### Asset isolation rules
 
+See **Asset Isolation Strategy** below for full rules. Short version:
+
 - Client assets live **only** under `clients/<slug>/assets/`.
 - Do **not** place client logos/images in `engine/` or repo root (except shared VELORIQ factory assets if added later at root level deliberately).
-- Reference assets with **bundle-relative** paths when wired (e.g. `clients/<slug>/assets/logo.svg`) — never `../engine/` or cross-client paths.
-- One bundle must not read another bundle’s `assets/` folder.
+- Reference assets with **bundle-relative** paths when wired (e.g. `assets/logo.svg`) — never `../engine/` or cross-client paths.
+- One bundle must not read or overwrite another bundle’s `assets/` folder.
+
+### Asset Isolation Strategy (documentation only)
+
+**Status:** Strategy defined before any wiring. **No** engine dependency on client assets today; **no** asset auto-loader; **no** preset merge. Runtime unchanged from commit `69259e7`.
+
+#### 1. Where client assets live
+
+All client-owned static files belong under:
+
+```text
+clients/<slug>/assets/
+```
+
+Optional subfolders (recommended when a bundle grows): `assets/logos/`, `assets/hero/`, `assets/menu/`, `assets/icons/`, `assets/qr/` — still **inside** the same bundle. Do not scatter client files under `engine/`, repo root, or `presets/`.
+
+#### 2. Allowed asset types
+
+| Category | Examples | Notes |
+|----------|----------|--------|
+| **Logo** | `logo.svg`, `logo-mark.png` | Header / brand mark |
+| **Hero** | `hero-banner.webp`, `hero-background.jpg` | Hero or mock preview imagery |
+| **Menu / product** | `dish-margherita.webp`, `product-serum.png` | Ordering / catalog demos (future modules) |
+| **Icons** | `icon-whatsapp.svg`, `favicon.ico` | UI icons, favicon |
+| **QR assets** | `qr-menu-table-01.svg`, `qr-ordering.png` | QR menu / entry points (future `qrMenu` module) |
+
+Prefer web-safe formats: **SVG**, **PNG**, **WebP**, **ICO** for favicons. No executable or script files in `assets/`.
+
+#### 3. File naming convention
+
+- **Pattern:** `lowercase-kebab-case.ext` (e.g. `hero-banner.webp`, `qr-menu-main.png`).
+- **Allowed in filename:** lowercase `a–z`, digits `0–9`, hyphens, one extension.
+- **Avoid:** spaces, uppercase, underscores (unless legacy — prefer kebab), `%`, unicode homoglyphs, version suffix chaos (`logo-final-v2-really-final.png`).
+
+#### 4. Path convention (when config references assets later)
+
+When asset fields are added to config or HTML wiring exists:
+
+- Paths in **`clients/<slug>/client.config.js`** must be **bundle-relative** — relative to `clients/<slug>/`, not the repo root or `engine/`.
+- **Correct (future):** `assets/logo.svg`, `assets/hero/hero-banner.webp`
+- **Incorrect:** `clients/acme-bistro/assets/logo.svg`, `/assets/logo.svg`, `../other-client/assets/logo.svg`, `engine/...`
+
+Resolution is **explicit**: a named config field or an intentional engine/build step resolves the path — never implicit glob scanning or “magic” discovery of files in `assets/`.
+
+#### 5. No shared asset mutation
+
+- Each `clients/<slug>/assets/` tree is **owned by that client only**.
+- **Never** write, symlink, or copy-over files into another client’s bundle.
+- **Never** use one global `assets/` folder for all clients at repo root (except deliberate VELORIQ-internal factory assets documented separately).
+- Shared visuals used by **every** client belong in **`engine/`** (or a future shared factory asset path) — not inside one client’s bundle.
+
+#### 6. No engine dependency on client assets (current)
+
+- `engine/engine.js` does **not** read `clients/<slug>/assets/` today.
+- `index.html` does **not** link bundle assets.
+- Missing or empty `assets/` must **not** break the demo shell.
+
+#### 7. No asset auto-loader (current)
+
+- The loader does **not** scan `assets/` or inject `<img>` / `<link>` tags automatically.
+- Adding assets to a folder has **zero** runtime effect until a future explicit wiring step (config field + engine or build hook).
+
+#### 8. Future wiring — explicit only
+
+Acceptable future patterns (not implemented yet):
+
+- Config declares a path: e.g. `assets: { logo: "assets/logo.svg" }` resolved relative to the active bundle.
+- Build step copies `clients/<slug>/assets/` into `dist/<slug>/` with fixed URLs.
+- Optional `<link>` for `client.theme.css` added deliberately in shell or build — not auto-discovered.
+
+**Forbidden patterns:** glob-all-assets, inferring branding from folder contents, loading assets without a config contract, cross-client fallbacks (“use template logo if missing”).
+
+**Operator summary:** `clients/README.md` → **Asset Isolation Strategy**.
 
 ### Drift risk (root vs client config)
 
@@ -223,7 +297,7 @@ Invalid slugs never load a bundle path; loader falls back to root `client.config
 
 Three vertical demos + one custom client, all from one core engine — selectable via `?client=` without engine forks.
 
-**Done:** Step 3 query-param loading + slug hardening (`908f427`). **Done (this step):** client bundle convention documented. **Not done:** preset merge, asset/theme wiring, build pipeline.
+**Done:** Step 3 query-param loading + slug hardening (`908f427`). **Done:** client bundle convention documented (`69259e7`). **Done (this step):** asset isolation strategy documented. **Not done:** preset merge, asset/theme **wiring**, build pipeline, asset auto-loader.
 
 ---
 
@@ -360,7 +434,9 @@ Shell: in-page nav or hash routes; `#modules` remains the module **catalog** sec
 - Real CRM not yet implemented
 - Real QR generation not yet implemented
 - Preset merge into loaded client config (`presets/` + loader or build) — Phase 1 **implementation** (convention doc done; merge not wired)
-- Client bundle convention (`clients/`) — **documented** (Phase 1); switchable via `?client=` (Step 3); asset/theme **wiring not implemented**
+- Client bundle convention (`clients/`) — **documented** (Phase 1); switchable via `?client=` (Step 3)
+- Asset isolation strategy (`clients/<slug>/assets/`) — **documented**; no engine dependency, no auto-loader, no wiring yet
+- Asset/theme **wiring** and build pipeline — not implemented
 - Hospitality / World Cup 2030 preset — Phase 1 preset file + Phase 3 demo pack
 - Client maintenance system — factory system (post Phase 1)
 - Prospecting and lead generation system — factory system (post Phase 1)
