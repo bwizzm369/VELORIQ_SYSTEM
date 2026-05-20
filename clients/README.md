@@ -17,9 +17,9 @@ Full technical contract: **`PROJECT_MAP.md`** → **PHASE 1 — CLIENT BUNDLE SY
 | `client.theme.css` | No | Optional CSS overrides (scaffold only — not linked by `index.html` today). |
 | `README.md` | No | Per-client operator notes. |
 
-**Example:** `clients/veloriq-template/` is the reference template bundle. **`clients/restaurant-demo/`** is the first vertical (restaurant) bundle.
+**Example:** `clients/veloriq-template/` is the reference template bundle. **`clients/restaurant-demo/`** and **`clients/beauty-demo/`** are vertical demos.
 
-**`restaurant-demo` WhatsApp:** `393000000000` is a **demo placeholder** in that bundle’s config — not a production number; replace before client delivery.
+**Demo WhatsApp placeholders:** `393000000000` in vertical bundle configs is a **demo placeholder** — not a production number; replace before client delivery.
 
 ---
 
@@ -177,6 +177,9 @@ http://localhost:<port>/index.html?client=veloriq-template
 
 # First vertical (restaurant)
 http://localhost:<port>/index.html?client=restaurant-demo
+
+# Second vertical (beauty / aesthetic)
+http://localhost:<port>/index.html?client=beauty-demo
 ```
 
 If the bundle script fails to load, the engine falls back to root `client.config.js`.
