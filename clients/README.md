@@ -17,7 +17,7 @@ Full technical contract: **`PROJECT_MAP.md`** → **PHASE 1 — CLIENT BUNDLE SY
 | `client.theme.css` | No | Optional CSS overrides (scaffold only — not linked by `index.html` today). |
 | `README.md` | No | Per-client operator notes. |
 
-**Example:** `clients/veloriq-template/` is the reference template bundle. **`clients/restaurant-demo/`** and **`clients/beauty-demo/`** are vertical demos.
+**Example:** `clients/veloriq-template/` is the reference template bundle. **`clients/restaurant-demo/`**, **`clients/beauty-demo/`**, and **`clients/wellness-demo/`** are vertical demos.
 
 **Demo WhatsApp placeholders:** `393000000000` in vertical bundle configs is a **demo placeholder** — not a production number; replace before client delivery.
 
@@ -180,6 +180,9 @@ http://localhost:<port>/?client=restaurant-demo
 
 # Second vertical (beauty / aesthetic)
 http://localhost:<port>/?client=beauty-demo
+
+# Third vertical (wellness / spa)
+http://localhost:<port>/?client=wellness-demo
 ```
 
 When using **`npx serve`** or static servers that redirect `/index.html` to `/`, use **`/?client=<slug>`** so the query string reaches `client-loader.js`. `/index.html?client=<slug>` may redirect to `/` and **drop** the query (bundle will not load).

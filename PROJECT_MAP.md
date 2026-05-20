@@ -162,8 +162,9 @@ Each **client bundle** is one folder named after the client slug. The slug **mus
 | `veloriq-template` | Generic factory template | `?client=veloriq-template` |
 | `restaurant-demo` | Vertical — restaurant | `?client=restaurant-demo` |
 | `beauty-demo` | Vertical — beauty / aesthetic | `?client=beauty-demo` |
+| `wellness-demo` | Vertical — wellness / spa | `?client=wellness-demo` |
 
-**Demo WhatsApp placeholders:** vertical bundles use `whatsapp: "393000000000"` as a **demo placeholder** — not a production number. Replace with the client’s real WhatsApp digits before delivery (`restaurant-demo`, `beauty-demo`).
+**Demo WhatsApp placeholders:** vertical bundles use `whatsapp: "393000000000"` as a **demo placeholder** — not a production number. Replace with the client’s real WhatsApp digits before delivery (`restaurant-demo`, `beauty-demo`, `wellness-demo`).
 
 ### What belongs in a bundle (client-owned)
 
@@ -309,7 +310,7 @@ Invalid slugs never load a bundle path; loader falls back to root `client.config
 
 Three vertical demos + one custom client, all from one core engine — selectable via `?client=` without engine forks.
 
-**Done:** Step 3 query-param loading + slug hardening (`908f427`). **Done:** client bundle convention documented (`69259e7`). **Done:** asset isolation strategy documented (`fddf984`). **Done:** vertical bundles `restaurant-demo` (`ec7e78e`), `beauty-demo`. **Not done:** wellness bundle, preset merge, asset/theme **wiring**, build pipeline, asset auto-loader.
+**Done:** Step 3 query-param loading + slug hardening (`908f427`). **Done:** client bundle convention documented (`69259e7`). **Done:** asset isolation strategy documented (`fddf984`). **Done:** vertical bundles `restaurant-demo` (`ec7e78e`), `beauty-demo`, `wellness-demo`. **Not done:** preset merge, asset/theme **wiring**, build pipeline, asset auto-loader.
 
 ---
 
