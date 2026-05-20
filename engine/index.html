@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELORIQ Engine</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="base.css">
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" id="brandInitial">V</div>
+      <div id="brandName">VELORIQ</div>
+    </div>
+
+    <nav>
+      <a href="#solutions">Solutions</a>
+      <a href="#modules">Modules</a>
+      <a href="#industries">Industries</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="badge" id="copyBadge"></div>
+        <h1><span id="heroTitle"></span> <span id="heroTitleAccent"></span></h1>
+        <p id="heroText"></p>
+
+        <div class="actions">
+          <button type="button" class="btn gold" id="ctaPrimary"></button>
+          <a href="#modules" class="btn" id="ctaSecondary"></a>
+        </div>
+      </div>
+
+      <div class="mockup" id="mockPreview">
+        <div class="mock-card">
+          <div class="mock-title"></div>
+          <p></p>
+        </div>
+        <div class="mock-card">
+          <div class="mock-title"></div>
+          <p></p>
+        </div>
+        <div class="mock-card">
+          <div class="mock-title"></div>
+          <p></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="solutions">
+      <div class="section-head">
+        <small id="solutionsLabel"></small>
+        <h2 id="solutionsTitle"></h2>
+        <p id="solutionsDescription"></p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <span class="module-tag">Core</span>
+          <h3>Digital Ordering Experience</h3>
+          <p>A premium ordering funnel with menu, QR access, checkout, mobile UX and direct customer conversion.</p>
+        </div>
+
+        <div class="card">
+          <span class="module-tag">System</span>
+          <h3>Business Operating System</h3>
+          <p>A connected dashboard for orders, customers, loyalty, analytics and operational clarity.</p>
+        </div>
+
+        <div class="card">
+          <span class="module-tag">Growth</span>
+          <h3>Growth & Automation Suite</h3>
+          <p>Retention campaigns, WhatsApp automation, review flows and customer reactivation systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="section-head">
+        <small id="modulesSectionLabel"></small>
+        <h2 id="modulesSectionTitle"></h2>
+        <p id="modulesSectionDescription"></p>
+      </div>
+
+      <p class="modules-notice" id="modulesNotice">
+        Modules are preview cards in this demo engine — not separate pages yet. Dedicated module routes will be added in a later phase.
+      </p>
+
+      <div class="grid">
+        <div class="card" data-module="ordering">
+          <span class="module-tag">Module</span>
+          <h3>Online Ordering</h3>
+          <p>Menu, categories, cart, pickup, delivery, checkout and WhatsApp fallback.</p>
+        </div>
+
+        <div class="card" data-module="qrMenu">
+          <span class="module-tag">Module</span>
+          <h3>QR Menu</h3>
+          <p>A simple QR entry point to the digital menu and online ordering experience.</p>
+        </div>
+
+        <div class="card" data-module="dashboard">
+          <span class="module-tag">Module</span>
+          <h3>Smart Dashboard</h3>
+          <p>Owner visibility into orders, products, clients and business performance.</p>
+        </div>
+
+        <div class="card" data-module="loyalty">
+          <span class="module-tag">Module</span>
+          <h3>Loyalty & CRM</h3>
+          <p>Customer profiles, points, rewards, favorite products and retention triggers.</p>
+        </div>
+
+        <div class="card" data-module="whatsapp">
+          <span class="module-tag">Module</span>
+          <h3>WhatsApp Automation</h3>
+          <p>Come-back messages, review requests, promos and customer reactivation flows.</p>
+        </div>
+
+        <div class="card" data-module="kitchen">
+          <span class="module-tag">Module</span>
+          <h3>Kitchen Screen</h3>
+          <p>Live order statuses from new order to preparation, ready and served.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="industries">
+      <div class="section-head">
+        <small id="industriesLabel"></small>
+        <h2 id="industriesTitle"></h2>
+        <p id="industriesDescription"></p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Restaurants</h3>
+          <p>Digital menus, ordering, QR access, CRM and direct customer ownership.</p>
+        </div>
+        <div class="card">
+          <h3>Beauty</h3>
+          <p>Client retention, reminders, offers, CRM and premium customer experience.</p>
+        </div>
+        <div class="card">
+          <h3>Wellness</h3>
+          <p>Booking flows, loyalty, customer follow-up and autonomous digital systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <small id="contactLabel"></small>
+        <h2 id="contactTitle"></h2>
+        <p id="contactDescription"></p>
+      </div>
+
+      <button type="button" class="btn gold" id="whatsappBtn"></button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> <span id="footerBrand"></span>. <span id="footerTagline"></span></p>
+  </footer>
+
+  <script src="client-loader.js"></script>
+</body>
+</html>
