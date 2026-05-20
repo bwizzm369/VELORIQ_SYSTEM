@@ -92,6 +92,15 @@ Validation warns (does not block) when:
 
 Prepares multi-client demos **without** changing Phase 0 validation or engine behavior.
 
+### Step 3 — client-loader hardening (`engine/client-loader.js`)
+
+- **Purpose:** safe resolution of `?client=` only — **no** preset merge, **no** engine behavior change, **no** visual template change.
+- **`?client` absent or empty (after trim)** → load **root** `client.config.js` (same default as pre-switching).
+- **Valid slug** → `clients/<slug>/client.config.js` relative to the repo root (plus `../` when the document is under `/engine/` — see table in this section).
+- **Invalid slug** → **never** requests a `clients/...` path; loads **root** `client.config.js` and logs **`[VELORIQ:warn]`** with a short `preview` and machine `reason` (`slug_too_long`, `control_char`, `whitespace`, `invalid_charset`, `invalid_slug_shape`, `script_like_slug`).
+- **Strict slug rules:** max length **64**; **ASCII** `a–z`, `0–9`, **hyphen** only; **no spaces** (including internal); **no leading/trailing hyphen**; **no consecutive-hyphen segments** (shape is `segment(-segment)*` where each segment is non-empty alnum); rejects **control characters** (`U+0000`–`U+001F`, `U+007F`); rejects **URL-encoded or path tokens** via charset (e.g. **`%`**, **`/`**, **`\`**, **`.`**, **`..`**); blocks whole-slug **`javascript`**, **`vbscript`**, **`data`** (case-insensitive) as **script-like** reserved labels.
+- **Valid slug but file missing / error** → unchanged: one attempt on `clients/<slug>/client.config.js`, then **`[VELORIQ:error]`** and **fallback** to root `client.config.js`.
+
 ### Resolution rules
 
 | Entry URL | Config script loaded |
@@ -101,8 +110,7 @@ Prepares multi-client demos **without** changing Phase 0 validation or engine be
 | `/engine/index.html` (no query) | `../client.config.js` |
 | `/engine/index.html?client=acme-bistro` | `../clients/acme-bistro/client.config.js` |
 
-- **Allowed `clientId` slug:** lowercase letters, digits, hyphen only (`^[a-z0-9-]+$`). Invalid values are ignored and the default root config is used.
-- **Fallback:** If a requested `clients/<clientId>/client.config.js` fails to load (missing file, network error), the loader falls back to the root `client.config.js` and logs `[VELORIQ:error]`.
+- **Loader does not import or reference `presets/`** (preset merge remains a later build / Phase 1 task).
 - **Single engine:** `engine/engine.js` is unchanged; it always consumes `window.CLIENT_CONFIG` after the loader finishes.
 
 ### Source of truth (drift control)
