@@ -12,8 +12,10 @@ Second **vertical** client bundle — generic beauty / salon / aesthetic-center 
 ## Preview
 
 ```text
-http://localhost:<port>/index.html?client=beauty-demo
+http://localhost:<port>/?client=beauty-demo
 ```
+
+When using **`npx serve`** or static servers that redirect `/index.html` to `/`, use **`/?client=beauty-demo`** (not `/index.html?client=beauty-demo`) so the query string reaches `client-loader.js`.
 
 Default localhost (no query) still loads root `client.config.js` — unchanged.
 

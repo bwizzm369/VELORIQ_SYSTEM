@@ -128,8 +128,8 @@ Two configs can exist for the same demo (e.g. root + `clients/veloriq-template/`
 
 | You edit… | Affects… |
 |-----------|----------|
-| Root `client.config.js` | `http://localhost:<port>/index.html` (no query) |
-| `clients/<slug>/client.config.js` | `http://localhost:<port>/index.html?client=<slug>` |
+| Root `client.config.js` | `http://localhost:<port>/` (no query) |
+| `clients/<slug>/client.config.js` | `http://localhost:<port>/?client=<slug>` |
 
 **Practice:**
 
@@ -170,16 +170,18 @@ Invalid `?client=` values fall back to **root** `client.config.js` (see Step 3 i
 
 ```text
 # Default (root config)
-http://localhost:<port>/index.html
+http://localhost:<port>/
 
 # Factory bundle (template)
-http://localhost:<port>/index.html?client=veloriq-template
+http://localhost:<port>/?client=veloriq-template
 
 # First vertical (restaurant)
-http://localhost:<port>/index.html?client=restaurant-demo
+http://localhost:<port>/?client=restaurant-demo
 
 # Second vertical (beauty / aesthetic)
-http://localhost:<port>/index.html?client=beauty-demo
+http://localhost:<port>/?client=beauty-demo
 ```
+
+When using **`npx serve`** or static servers that redirect `/index.html` to `/`, use **`/?client=<slug>`** so the query string reaches `client-loader.js`. `/index.html?client=<slug>` may redirect to `/` and **drop** the query (bundle will not load).
 
 If the bundle script fails to load, the engine falls back to root `client.config.js`.

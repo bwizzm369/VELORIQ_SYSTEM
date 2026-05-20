@@ -105,10 +105,12 @@ Prepares multi-client demos **without** changing Phase 0 validation or engine be
 
 | Entry URL | Config script loaded |
 |-----------|----------------------|
-| `/index.html` (no query) | `./client.config.js` |
-| `/index.html?client=acme-bistro` | `./clients/acme-bistro/client.config.js` |
+| `/` (no query) | `./client.config.js` |
+| `/?client=acme-bistro` | `./clients/acme-bistro/client.config.js` |
 | `/engine/index.html` (no query) | `../client.config.js` |
 | `/engine/index.html?client=acme-bistro` | `../clients/acme-bistro/client.config.js` |
+
+**Preview URLs (static server):** When using `npx serve` or similar hosts that redirect `/index.html` to `/`, use **`/?client=<slug>`** (not `/index.html?client=<slug>`) so the query string reaches `client-loader.js`. Invalid-slug fallback only applies when the query is preserved.
 
 - **Loader does not import or reference `presets/`** (preset merge remains a later build / Phase 1 task).
 - **Single engine:** `engine/engine.js` is unchanged; it always consumes `window.CLIENT_CONFIG` after the loader finishes.

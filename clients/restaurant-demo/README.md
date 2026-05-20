@@ -12,8 +12,10 @@ First **vertical** client bundle — generic restaurant / café / dark-kitchen d
 ## Preview
 
 ```text
-http://localhost:<port>/index.html?client=restaurant-demo
+http://localhost:<port>/?client=restaurant-demo
 ```
+
+When using **`npx serve`** or static servers that redirect `/index.html` to `/`, use **`/?client=restaurant-demo`** (not `/index.html?client=restaurant-demo`) so the query string reaches `client-loader.js`.
 
 Default localhost (no query) still loads root `client.config.js` — unchanged.
 
