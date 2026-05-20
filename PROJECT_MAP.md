@@ -27,7 +27,7 @@ Internal VELORIQ production factory — configurable client demos and future cli
 - `engine/index.html` — alternate entry when the document root is the `engine/` folder (same shell, relative assets)
 - `engine/client-loader.js` — resolves which client config file to load, then chains `engine/engine.js`
 - `client.config.js` (repo root) — **default** active client when no `?client=` query is present (stable localhost)
-- `clients/<clientId>/client.config.js` — optional factory layout; loaded when `?client=<clientId>` is used
+- `clients/<clientId>/client.config.js` — factory bundle config; loaded when `?client=<clientId>` is used (see **PHASE 1 — CLIENT BUNDLE SYSTEM**)
 - Module visibility — `CLIENT_CONFIG.modules` + `data-module` attributes
 - Module card body copy — generic product descriptions in HTML (not client-branded)
 - Client-branded copy — `CLIENT_CONFIG.copy` only
@@ -115,10 +115,13 @@ Prepares multi-client demos **without** changing Phase 0 validation or engine be
 
 ### Source of truth (drift control)
 
-- **Default development:** edit root `client.config.js`. Keeps current bookmarks and localhost flows identical to pre–Step 3.
-- **Factory paths:** duplicate or migrate configs under `clients/<clientId>/` when previewing via `?client=`. Avoid editing only one copy long-term — align root default with the template client (`veloriq-template`) when they should match.
+See **PHASE 1 — CLIENT BUNDLE SYSTEM** → *Drift risk* for full rules. Short version:
 
-Presets (`presets/`) are **not** merged by the loader yet; preset merge remains a later Step / Phase 1 build task.
+- **Default development:** edit root `client.config.js` (no `?client=`).
+- **Factory preview:** edit `clients/<slug>/client.config.js` and open `?client=<slug>`.
+- Keep **`clientId` === folder slug** and sync root ↔ bundle when they should represent the same demo.
+
+Presets (`presets/`) are **not** merged by the loader yet; preset merge remains a later Phase 1 implementation task.
 
 ## VERIFIABLE GOALS
 - Brand name changes from config
@@ -129,18 +132,98 @@ Presets (`presets/`) are **not** merged by the loader yet; preset merge remains 
 - No client-specific hardcoding in module product cards
 - Invalid config fails safely without partial DOM updates
 
-## PHASE 1 (NEXT — STRUCTURE ONLY)
+## PHASE 1 — CLIENT BUNDLE SYSTEM (CURRENT)
 
-Goal: multi-client factory layout without changing the engine stack.
+Goal: multi-client factory layout **without** changing the engine stack or runtime behavior yet.
 
-- `engine/` — shared shell, CSS, JS (extracted from current root files); **`client-loader.js` implements query-param client selection (Step 3)**
-- `presets/` — industry defaults merged into client config (loader merge **not** implemented yet)
-- `clients/<clientId>/` — one `client.config.js` (+ optional assets) per client; selectable via `?client=<clientId>`
-- Presets at launch: `restaurant`, `beauty`, `wellness`, `template`
+**Status:** Step 3 switching is live (`engine/client-loader.js`, commit `908f427`). This phase defines **folder convention and documentation only** — no loader changes, no preset merge, no new engine features.
 
-**Exit criteria:** three vertical demos + one custom client, all from one core engine.
+**Operator summary:** `clients/README.md` (mirrors the rules below in checklist form).
 
-**Done for Step 3:** query-param loading via `engine/client-loader.js`; root default unchanged.
+### Client bundle convention (`clients/<slug>/`)
+
+Each **client bundle** is one folder named after the client slug. The slug **must** match the hardened resolver in Step 3 (see rules below) and **`clientId` inside `client.config.js`**.
+
+| Path | Required | Purpose |
+|------|----------|---------|
+| `clients/<slug>/client.config.js` | **Yes** | Assigns `window.CLIENT_CONFIG` (Phase 0 contract). Loaded when `?client=<slug>` is valid. |
+| `clients/<slug>/assets/` | Optional | Client-only static files (logos, images, favicons). **Not** loaded by the engine in this phase — reserved for future wiring / build. |
+| `clients/<slug>/client.theme.css` | Optional | Client-only CSS overrides (scaffold only today — **not** linked by `index.html` yet). |
+| `clients/<slug>/README.md` | Optional | Operator notes for that client (contacts, deploy notes). |
+
+**Folder name = URL slug = `clientId` in config.** Example: `clients/acme-bistro/` → `?client=acme-bistro` → `clientId: "acme-bistro"`.
+
+### What belongs in a bundle (client-owned)
+
+- Brand identity fields: `brandName`, `colors`, `copy`, `modules`, `whatsapp`, `industry` (metadata until presets merge).
+- Client-specific assets under `assets/` (when used).
+- Optional client theme overrides in `client.theme.css` (when wired).
+
+### What must never be duplicated (shared engine)
+
+Do **not** copy into `clients/<slug>/`:
+
+| Shared (single source) | Location |
+|------------------------|----------|
+| Engine shell HTML | `index.html`, `engine/index.html` |
+| Validation + apply logic | `engine/engine.js` |
+| Shared layout / base styles | `engine/base.css` |
+| Client resolution bootstrap | `engine/client-loader.js` |
+| Module product card copy | Generic text in HTML shell (not client-branded) |
+| Preset defaults | `presets/` (merge not implemented) |
+
+**Rule:** one shared engine; bundles supply **config + optional assets only** — never per-client engine forks.
+
+### How `client.config.js` is treated
+
+| File | Role |
+|------|------|
+| **`client.config.js` (repo root)** | **Default dev config.** Loaded when there is no `?client=` query. Keeps localhost bookmarks and primary demo stable. |
+| **`clients/<slug>/client.config.js`** | **Factory bundle config.** Loaded only via `?client=<slug>`. Same Phase 0 shape as root; must be self-contained (no preset merge at runtime yet). |
+
+Both files use the same contract (`PROJECT_MAP.md` → CONFIG CONTRACT). The engine does not distinguish them after load — only the **loader path** differs.
+
+### Asset isolation rules
+
+- Client assets live **only** under `clients/<slug>/assets/`.
+- Do **not** place client logos/images in `engine/` or repo root (except shared VELORIQ factory assets if added later at root level deliberately).
+- Reference assets with **bundle-relative** paths when wired (e.g. `clients/<slug>/assets/logo.svg`) — never `../engine/` or cross-client paths.
+- One bundle must not read another bundle’s `assets/` folder.
+
+### Drift risk (root vs client config)
+
+| Risk | Mitigation |
+|------|------------|
+| Root and `clients/veloriq-template/` diverge | Treat **one as canonical** for the template demo; copy/sync intentionally when they should match. |
+| Edit root only, forget bundle | `?client=veloriq-template` shows stale branding — preview with query param after bundle edits. |
+| Edit bundle only, forget root | Default localhost (no query) shows stale branding — sync root when it mirrors a bundle. |
+| `clientId` ≠ folder slug | Confusing logs and future build tooling — keep them identical. |
+
+**Convention:** root `client.config.js` tracks the **active default dev client**; each `clients/<slug>/` is the **canonical factory record** for that client when you ship or preview via `?client=`.
+
+### Naming rules (must match Step 3 slug resolver)
+
+Folder name and `?client=` value:
+
+- Max length **64** characters.
+- Characters: lowercase **`a–z`**, **`0–9`**, **hyphen** only.
+- Shape: **`segment(-segment)*`** — each segment is non-empty alnum; no leading/trailing hyphen; no `--`.
+- Rejected: spaces, `%`, `/`, `\`, `.`, `..`, uppercase, control chars.
+- Reserved whole slugs (blocked by loader): **`javascript`**, **`vbscript`**, **`data`**.
+
+Invalid slugs never load a bundle path; loader falls back to root `client.config.js`.
+
+### Presets — out of scope (this phase)
+
+- **`presets/`** files are **not** imported or merged by `engine/client-loader.js`.
+- Client bundles must include a **complete** `client.config.js` (copy presets manually until merge exists).
+- Preset merge (loader or build step) is a **later** Phase 1 implementation task — not part of this convention doc.
+
+### Phase 1 exit criteria (unchanged)
+
+Three vertical demos + one custom client, all from one core engine — selectable via `?client=` without engine forks.
+
+**Done:** Step 3 query-param loading + slug hardening (`908f427`). **Done (this step):** client bundle convention documented. **Not done:** preset merge, asset/theme wiring, build pipeline.
 
 ---
 
@@ -276,8 +359,8 @@ Shell: in-page nav or hash routes; `#modules` remains the module **catalog** sec
 - Real dashboard not yet implemented
 - Real CRM not yet implemented
 - Real QR generation not yet implemented
-- Preset merge into loaded client config (`presets/` + loader or build) — Phase 1 / later step
-- Client folder layout (`clients/`) — **switchable via `?client=`** (Step 3); content expansion Phase 1
+- Preset merge into loaded client config (`presets/` + loader or build) — Phase 1 **implementation** (convention doc done; merge not wired)
+- Client bundle convention (`clients/`) — **documented** (Phase 1); switchable via `?client=` (Step 3); asset/theme **wiring not implemented**
 - Hospitality / World Cup 2030 preset — Phase 1 preset file + Phase 3 demo pack
 - Client maintenance system — factory system (post Phase 1)
 - Prospecting and lead generation system — factory system (post Phase 1)
