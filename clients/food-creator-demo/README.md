@@ -79,16 +79,113 @@ Use **`/?client=food-creator-demo`** (not `/index.html?client=...`) when the sta
 
 Default localhost without `?client=` still loads root `client.config.js` — unchanged.
 
-**Weekly Menu static prototype (follower-facing sales demo):**
+**Weekly Menu (follower-facing):**
 
 ```text
 http://localhost:<port>/clients/food-creator-demo/weekly-menu.html
 ```
 
-- File: `weekly-menu.html` — standalone HTML + CSS, **not** an engine route.
-- **Sales/demo only** — visually shows what followers see when reserving next week’s dishes.
-- **No** backend, **no** payments, **no** reservation persistence, **no** API calls.
-- Buttons and stats are illustrative; nothing is saved.
+| Phase | Status | Behavior |
+|-------|--------|----------|
+| **Static / browser demo** | **Current** | Reserve modal, fake WhatsApp preview, portions/stats change **in memory only** — nothing saved. |
+| **V1 Supabase + PayPal** | **Planned — not implemented** | Reserve → **Pay with PayPal** → `paid` confirmation; portions drop **only after payment**. See **V1 plan** below. |
+
+**Planned creator dashboard (V1):**
+
+```text
+http://localhost:<port>/clients/food-creator-demo/creator-dashboard.html?token=<creator_secret>
+```
+
+---
+
+## V1 reservation + PayPal — technical plan (approval pending)
+
+**Stack:** vanilla HTML/CSS/JS + Supabase + **PayPal Checkout only** + Supabase Edge Functions (PayPal secret). **No** n8n, Stripe, bank transfer, manual payments, WhatsApp API, delivery API, or engine changes.
+
+Canonical spec: **`PROJECT_MAP.md` → FOOD-CREATOR V1 — WEEKLY RESERVATION + PAYPAL**.
+
+### Exact follower flow (target)
+
+1. **Weekly Menu** — open `weekly-menu.html`
+2. **Reserve** — modal: name, phone, dish, day, quantity, pickup/delivery, time window
+3. **Pay with PayPal** — sandbox first; PayPal JS SDK + Edge Functions (no secrets in browser)
+4. **PayPal success** → capture → reservation **`paid`**
+5. **Confirmed** — success UI; **portions reduced on card** (paid count only)
+6. Creator **dashboard** updates on next refresh (paid rows only)
+
+**Rule:** Available portions on the menu **do not decrease** until payment succeeds (`status = paid`). Pending checkouts are hidden from stock display but count toward server checkout capacity.
+
+### Reservation states
+
+| `status` | Counts toward production? | Counts toward public remaining? |
+|----------|---------------------------|--------------------------------|
+| `pending_payment` | No | **No** |
+| `paid` | **Yes** | **Yes** |
+| `cancelled` | No | No |
+| `payment_failed` | No | No |
+
+### Payment fields (`fc_reservations`)
+
+| Field | Purpose |
+|-------|---------|
+| `paypal_order_id` | PayPal Order ID |
+| `amount` | Total (`quantity × unit_price` at booking) |
+| `currency` | e.g. `EUR` |
+| `paid_at` | Set on successful capture |
+| `payment_status` | PayPal detail: `unpaid` → `paypal_created` → `paypal_captured` / `paypal_cancelled` / `paypal_failed` / `expired` |
+
+**Payment method:** PayPal only — no Stripe, bank transfer, or manual mark-paid.
+
+### Failure handling
+
+| Event | Result |
+|-------|--------|
+| User closes PayPal | Stay `pending_payment`; offer retry or cancel |
+| User cancels in PayPal | `cancelled` |
+| PayPal error | `payment_failed` |
+| Checkout timeout (~15 min) | `cancelled` + `expired` — slot released |
+
+### Creator dashboard (target)
+
+`creator-dashboard.html?token=...` — **production quantities = `paid` only**:
+
+- Reservations by day, total portions, pickup list, delivery list (name, phone, window, amount, `paid_at`)
+- Optional ops panel: `pending_payment` / `payment_failed` (not in production totals)
+
+### Security (V1)
+
+- Frontend: Supabase anon key + PayPal **client ID** only
+- **Never** commit PayPal secret or service role — Edge Function secrets only
+- **Sandbox first**; production PayPal/live credentials later
+- Server computes `amount`; capture promotes to `paid` only after PayPal verify
+
+### Manual in V1
+
+- Publish menu + prices in Supabase
+- Open/close cycle
+- PayPal Developer sandbox app + Edge secrets
+- WhatsApp confirmations from **paid** dashboard list (manual)
+- Expire stale pending rows (SQL/cron or manual)
+
+### Not in V1
+
+Refunds, subscriptions, marketplace payouts, creator commissions, multi-vendor splits, Stripe, bank transfer, n8n, WhatsApp API, engine integration, post-pay cancel.
+
+### Implementation files (after approval)
+
+| File | Action |
+|------|--------|
+| `supabase/schema.sql` | Tables, RLS, RPCs |
+| `supabase/seed.sql` | Sakina week + prices |
+| `supabase/functions/paypal-create-order` | Edge |
+| `supabase/functions/paypal-capture-order` | Edge |
+| `js/supabase-config.example.js` | Anon config template |
+| `js/paypal-config.example.js` | Client ID template |
+| `weekly-menu.html` | Reserve → PayPal → confirm |
+| `creator-dashboard.html` | Paid-only production view |
+| `README.md` | Sandbox ops |
+
+**Do not implement** until plan is approved.
 
 ## WhatsApp (demo placeholder)
 
@@ -100,9 +197,9 @@ http://localhost:<port>/clients/food-creator-demo/weekly-menu.html
 
 | Item | Status |
 |------|--------|
-| Backend / APIs | **No** |
-| Payments / checkout | **No** |
-| Real reservation or portion limits | **No** — demo shell + config copy only |
+| Backend / APIs | **No** (Supabase V1 **planned**, not built) |
+| Payments / checkout | **No** today — V1 **PayPal only** (sandbox → live) |
+| Real reservation or portion limits | **No** today — V1: **paid-only** remaining counts |
 | Asset wiring (`assets/`) | **No** — `.gitkeep` scaffold only |
 | Preset merge from `presets/` | **No** — self-contained config |
 | Engine or `index.html` changes | **None** for this bundle |
