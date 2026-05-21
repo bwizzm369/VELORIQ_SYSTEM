@@ -17,7 +17,7 @@ Full technical contract: **`PROJECT_MAP.md`** → **PHASE 1 — CLIENT BUNDLE SY
 | `client.theme.css` | No | Optional CSS overrides (scaffold only — not linked by `index.html` today). |
 | `README.md` | No | Per-client operator notes. |
 
-**Example:** `clients/veloriq-template/` is the reference template bundle. Vertical demos: **`restaurant-demo`**, **`beauty-demo`**, **`wellness-demo`**. Real client: **`mr-shawarma`**.
+**Example:** `clients/veloriq-template/` is the reference template bundle. Vertical demos: **`restaurant-demo`**, **`beauty-demo`**, **`wellness-demo`**, **`food-creator-demo`** (creator-led food planning). Real client: **`mr-shawarma`**.
 
 **Demo WhatsApp placeholders:** `393000000000` in vertical bundle configs is a **demo placeholder** — not a production number; replace before client delivery.
 
@@ -184,6 +184,9 @@ http://localhost:<port>/?client=beauty-demo
 # Third vertical (wellness / spa)
 http://localhost:<port>/?client=wellness-demo
 
+# Creator-led food planning (Sakina Kitchen — weekly reservations, pickup-first)
+http://localhost:<port>/?client=food-creator-demo
+
 # Real client (Mr Shawarma)
 http://localhost:<port>/?client=mr-shawarma
 ```
@@ -273,7 +276,7 @@ Must match Step 3 loader (see **§ 6. Naming rules** above).
 3. If taken: add city or `-2` (`bella-pizza-roma`).
 4. Folder name = `clientId` = `?client=` value.
 
-Do not reuse: `veloriq-template`, `restaurant-demo`, `beauty-demo`, `wellness-demo`, `mr-shawarma`.
+Do not reuse: `veloriq-template`, `restaurant-demo`, `beauty-demo`, `wellness-demo`, `food-creator-demo`, `mr-shawarma`.
 
 ---
 

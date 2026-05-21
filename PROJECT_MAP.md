@@ -163,7 +163,10 @@ Each **client bundle** is one folder named after the client slug. The slug **mus
 | `restaurant-demo` | Vertical — restaurant | `?client=restaurant-demo` |
 | `beauty-demo` | Vertical — beauty / aesthetic | `?client=beauty-demo` |
 | `wellness-demo` | Vertical — wellness / spa | `?client=wellness-demo` |
+| `food-creator-demo` | Vertical — creator-led food planning (`food_creator`) | `?client=food-creator-demo` |
 | `mr-shawarma` | Real client — restaurant (shawarma) | `?client=mr-shawarma` |
+
+**Demo segment note:** `food-creator-demo` is an **additional** vertical story (Sakina Kitchen — weekly reservations, limited portions, pickup-first). It does **not** replace `veloriq-template`, restaurant/beauty/wellness demos, or real client bundles.
 
 **Demo WhatsApp placeholders:** bundles using `whatsapp: "393000000000"` mark a **demo placeholder** — not a production number. Replace with the client’s real WhatsApp digits before delivery (vertical demos and **`mr-shawarma`** until a live number is set).
 
@@ -311,7 +314,7 @@ Invalid slugs never load a bundle path; loader falls back to root `client.config
 
 Three vertical demos + one custom client, all from one core engine — selectable via `?client=` without engine forks.
 
-**Done:** Step 3 query-param loading + slug hardening (`908f427`). **Done:** client bundle convention documented (`69259e7`). **Done:** asset isolation strategy documented (`fddf984`). **Done:** vertical bundles `restaurant-demo`, `beauty-demo`, `wellness-demo`. **Done (this step):** first real client bundle `mr-shawarma`. **Not done:** preset merge, asset/theme **wiring**, build pipeline, asset auto-loader.
+**Done:** Step 3 query-param loading + slug hardening (`908f427`). **Done:** client bundle convention documented (`69259e7`). **Done:** asset isolation strategy documented (`fddf984`). **Done:** vertical bundles `restaurant-demo`, `beauty-demo`, `wellness-demo`. **Done:** first real client bundle `mr-shawarma`. **Done:** creator-food segment `food-creator-demo` (`food_creator`). **Not done:** preset merge, asset/theme **wiring**, build pipeline, asset auto-loader.
 
 ---
 
@@ -343,6 +346,9 @@ Factory systems and client products share the same config/module mindset but ser
 | `beauty` | Salons, studios | loyalty, whatsapp, dashboard |
 | `wellness` | Spas, wellness brands | loyalty, dashboard, booking-style ordering |
 | `template` | Internal / generic demo | balanced module set (current default) |
+| `food_creator` | Food influencers, cooking creators, weekly homemade menus | ordering (reservations), qrMenu (weekly calendar), kitchen (production counts), whatsapp, loyalty, dashboard — **demo:** `food-creator-demo` |
+
+**Creator-food vertical (new segment, not a replacement):** Targets audience-driven weekly planning — dish requests, published weekly menu, limited portions, reservation before production, pickup-first, optional local delivery windows. **Not** restaurant POS, **not** instant marketplace delivery. Preset file under `presets/` is **planned**; bundle `food-creator-demo` is self-contained until preset merge exists.
 
 ### Strategic preset — Hospitality / World Cup 2030
 
@@ -486,7 +492,7 @@ Slug = folder name = `?client=` value = `clientId` in config. Must satisfy **Ste
 
 **Examples:** `Mr Shawarma` → `mr-shawarma`; `Lumière Aesthetic` → `lumiere-aesthetic`; `Caffè del Centro, Milano` → `caffe-del-centro-milano`.
 
-**Reference bundles (do not reuse slugs for new prospects):** `veloriq-template`, `restaurant-demo`, `beauty-demo`, `wellness-demo`, `mr-shawarma`.
+**Reference bundles (do not reuse slugs for new prospects):** `veloriq-template`, `restaurant-demo`, `beauty-demo`, `wellness-demo`, `food-creator-demo`, `mr-shawarma`.
 
 #### 4. Vertical selection rules
 
