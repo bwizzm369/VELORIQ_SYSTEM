@@ -255,7 +255,7 @@ http://localhost:<port>/?client=wellness-demo
 # Creator-led food planning (Sakina Kitchen — modulesCopy branded cards)
 http://localhost:<port>/?client=food-creator-demo
 
-# Sakina Kitchen — Weekly Menu static prototype (follower-facing, not engine)
+# Sakina Kitchen — Weekly Menu clickable MVP (follower-facing, not engine; demo only — nothing saved)
 http://localhost:<port>/clients/food-creator-demo/weekly-menu.html
 
 # Real client (Mr Shawarma)

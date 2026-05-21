@@ -38,6 +38,10 @@
         radial-gradient(ellipse 60% 40% at 100% 50%, rgba(224, 122, 79, 0.08), transparent);
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     .prototype-banner {
       background: var(--accent-soft);
       border-bottom: 1px solid rgba(224, 122, 79, 0.25);
@@ -47,6 +51,10 @@
       text-align: center;
       padding: 0.5rem 1rem;
       text-transform: uppercase;
+    }
+
+    .prototype-banner strong {
+      color: var(--accent);
     }
 
     .wrap {
@@ -202,13 +210,19 @@
       transition: transform 0.15s, box-shadow 0.15s;
     }
 
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
     .btn-primary {
       background: linear-gradient(180deg, var(--accent), #c9683f);
       color: #fff;
       box-shadow: 0 6px 20px var(--accent-glow);
     }
 
-    .btn-primary:active {
+    .btn-primary:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -233,7 +247,7 @@
       background: var(--bg-card);
       border-radius: var(--radius-sm);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      cursor: default;
+      cursor: pointer;
     }
 
     .week-option.selected {
@@ -280,6 +294,7 @@
       font-size: 0.88rem;
       text-align: center;
       color: var(--text-muted);
+      cursor: pointer;
     }
 
     .request-chip.highlight {
@@ -319,6 +334,11 @@
     .stat-row .value {
       font-weight: 700;
       color: var(--accent);
+      transition: color 0.3s;
+    }
+
+    .stat-row.flash .value {
+      color: var(--success);
     }
 
     .wa-preview {
@@ -385,10 +405,207 @@
       text-align: center;
       line-height: 1.5;
     }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (min-width: 480px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 1rem;
+      }
+    }
+
+    .modal {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius) var(--radius) 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.5);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 480px) {
+      .modal {
+        border-radius: var(--radius);
+        transform: scale(0.95);
+      }
+      .modal-overlay.open .modal {
+        transform: scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1.25rem 1.25rem 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .modal-header .modal-dish-meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-top: 0.2rem;
+    }
+
+    .modal-close {
+      background: var(--bg-elevated);
+      border: none;
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+    }
+
+    .modal-disclaimer {
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.1rem;
+      text-align: center;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .field input::placeholder {
+      color: var(--sold);
+    }
+
+    .fulfillment-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .fulfillment-toggle button {
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fulfillment-toggle button.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .modal-actions {
+      display: grid;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .confirm-panel {
+      text-align: center;
+    }
+
+    .confirm-panel .check {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: rgba(143, 184, 168, 0.2);
+      color: var(--success);
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .confirm-panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .confirm-panel .confirm-detail {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .confirm-panel .wa-preview {
+      text-align: left;
+      margin: 1rem 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
-  <p class="prototype-banner">Demo prototype — sales preview only · no payments · no saved reservations</p>
+  <p class="prototype-banner"><strong>Demo only — no reservation is saved.</strong> · Sales MVP · no payments · in-browser preview only</p>
 
   <div class="wrap">
     <header class="brand">
@@ -415,64 +632,64 @@
     <section aria-labelledby="menu-heading">
       <h3 id="menu-heading">This week’s menu</h3>
 
-      <article class="menu-card">
+      <article class="menu-card" data-dish-id="monday" data-day="Monday" data-dish="Fish Pastilla" data-left="12" data-max="25" data-unit="portions">
         <p class="day">Monday</p>
         <h4>Fish Pastilla</h4>
-        <p class="portions"><strong>12</strong> / 25 portions left</p>
+        <p class="portions" data-portions-el><strong>12</strong> / 25 portions left</p>
         <p class="pickup">Pickup window · 18:00–20:00</p>
-        <button type="button" class="btn btn-primary">Reserve</button>
+        <button type="button" class="btn btn-primary btn-reserve" data-dish-id="monday">Reserve</button>
       </article>
 
-      <article class="menu-card sold-out">
+      <article class="menu-card sold-out" data-dish-id="tuesday" data-day="Tuesday" data-dish="Chicken Tajine" data-left="0" data-max="25" data-unit="portions" data-sold-out="true">
         <p class="day">Tuesday</p>
         <h4>Chicken Tajine</h4>
-        <p class="portions sold">Sold out</p>
+        <p class="portions sold" data-portions-el>Sold out</p>
         <p class="pickup">Pickup window · 18:00–20:00</p>
-        <button type="button" class="btn btn-primary" disabled>Sold out</button>
+        <button type="button" class="btn btn-primary btn-reserve" data-dish-id="tuesday" disabled>Sold out</button>
       </article>
 
-      <article class="menu-card">
+      <article class="menu-card" data-dish-id="thursday" data-day="Thursday" data-dish="Pistachio Dessert Box" data-left="8" data-max="20" data-unit="boxes">
         <p class="day">Thursday</p>
         <h4>Pistachio Dessert Box</h4>
-        <p class="portions"><strong>8</strong> / 20 boxes left</p>
+        <p class="portions" data-portions-el><strong>8</strong> / 20 boxes left</p>
         <p class="pickup">Pickup window · 17:00–19:00</p>
-        <button type="button" class="btn btn-primary">Reserve Dessert</button>
+        <button type="button" class="btn btn-primary btn-reserve" data-dish-id="thursday">Reserve Dessert</button>
       </article>
 
-      <article class="menu-card">
+      <article class="menu-card" data-dish-id="friday" data-day="Friday" data-dish="Couscous Royal" data-left="15" data-max="30" data-unit="portions">
         <p class="day">Friday</p>
         <h4>Couscous Royal</h4>
-        <p class="portions"><strong>15</strong> / 30 portions left</p>
+        <p class="portions" data-portions-el><strong>15</strong> / 30 portions left</p>
         <p class="pickup">Pickup window · 18:00–20:30</p>
-        <button type="button" class="btn btn-primary">Reserve</button>
+        <button type="button" class="btn btn-primary btn-reserve" data-dish-id="friday">Reserve</button>
       </article>
     </section>
 
     <section aria-labelledby="week-choice-heading">
       <h3 id="week-choice-heading">Choose your week</h3>
-      <div class="week-options">
-        <div class="week-option">
+      <div class="week-options" id="week-options">
+        <div class="week-option" data-week="one" role="button" tabindex="0">
           <span class="radio" aria-hidden="true"></span>
           <div>
             <strong>Reserve one dish</strong>
             <span>Pick a single day &amp; meal</span>
           </div>
         </div>
-        <div class="week-option selected">
+        <div class="week-option selected" data-week="two" role="button" tabindex="0">
           <span class="radio" aria-hidden="true"></span>
           <div>
             <strong>Reserve 2 days</strong>
             <span>Most popular with regulars</span>
           </div>
         </div>
-        <div class="week-option">
+        <div class="week-option" data-week="full" role="button" tabindex="0">
           <span class="radio" aria-hidden="true"></span>
           <div>
             <strong>Reserve full week</strong>
             <span>All available days · best value</span>
           </div>
         </div>
-        <div class="week-option">
+        <div class="week-option" data-week="dessert" role="button" tabindex="0">
           <span class="radio" aria-hidden="true"></span>
           <div>
             <strong>Dessert only</strong>
@@ -486,10 +703,10 @@
       <h3 id="community-heading">Community</h3>
       <h4 style="font-size:1.05rem;margin-bottom:0.85rem;font-weight:600;">What should Sakina cook next week?</h4>
       <div class="request-grid">
-        <div class="request-chip">Lasagna</div>
-        <div class="request-chip highlight">Sushi night</div>
-        <div class="request-chip">Chocolate cake</div>
-        <div class="request-chip">Moroccan breakfast box</div>
+        <div class="request-chip" role="button" tabindex="0">Lasagna</div>
+        <div class="request-chip highlight" role="button" tabindex="0">Sushi night</div>
+        <div class="request-chip" role="button" tabindex="0">Chocolate cake</div>
+        <div class="request-chip" role="button" tabindex="0">Moroccan breakfast box</div>
       </div>
     </section>
 
@@ -497,48 +714,387 @@
       <h3 id="production-heading">Behind the kitchen</h3>
       <div class="dashboard-preview">
         <p class="label">Creator view · production clarity (preview)</p>
-        <div class="stat-row">
+        <div class="stat-row" data-stat="monday">
           <span>Monday · Fish Pastilla</span>
-          <span class="value">13 reserved</span>
+          <span class="value" id="stat-monday">13 reserved</span>
         </div>
-        <div class="stat-row">
+        <div class="stat-row" data-stat="thursday">
           <span>Thursday · Dessert boxes</span>
-          <span class="value">12 boxes</span>
+          <span class="value" id="stat-thursday">12 boxes</span>
         </div>
-        <div class="stat-row">
+        <div class="stat-row" data-stat="pickup">
           <span>Pickup total</span>
-          <span class="value">28</span>
+          <span class="value" id="stat-pickup">28</span>
         </div>
-        <div class="stat-row">
+        <div class="stat-row" data-stat="delivery">
           <span>Delivery windows</span>
-          <span class="value">9</span>
+          <span class="value" id="stat-delivery">9</span>
         </div>
       </div>
     </section>
 
     <section aria-labelledby="wa-heading">
       <h3 id="wa-heading">Confirmation</h3>
-      <div class="wa-preview">
+      <div class="wa-preview" id="wa-static-preview">
         <div class="wa-header">
           <span class="wa-dot" aria-hidden="true"></span>
           Sakina Kitchen · WhatsApp
         </div>
-        <div class="wa-bubble">
-          Your reservation is confirmed. Pickup Friday 18:30.
+        <div class="wa-bubble" id="wa-static-bubble">
+          Tap Reserve on a dish to preview confirmation — demo only, nothing is saved.
         </div>
-        <p class="wa-time">Delivered · just now</p>
+        <p class="wa-time">Preview · not sent</p>
       </div>
     </section>
 
     <section class="cta-final" aria-labelledby="cta-heading">
       <h3 id="cta-heading" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;">Reserve</h3>
-      <button type="button" class="btn btn-primary">Reserve before the menu closes</button>
-      <p>No payment on this page · prototype for demo &amp; sales only</p>
+      <button type="button" class="btn btn-primary" id="cta-scroll-reserve">Reserve before the menu closes</button>
+      <p>Demo only — no reservation is saved · no payment on this page</p>
     </section>
 
     <footer class="note">
-      VELORIQ food-creator-demo static prototype · not connected to the engine shell or live ordering.
+      VELORIQ food-creator-demo static MVP · not connected to the engine shell or live ordering.
     </footer>
   </div>
+
+  <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Reserve dish</h2>
+          <p class="modal-dish-meta" id="modal-dish-meta">Monday · Fish Pastilla</p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-disclaimer">Demo only — no reservation is saved.</p>
+
+        <div id="modal-form-panel">
+          <form id="reserve-form" novalidate>
+            <div class="field">
+              <label for="qty">Quantity</label>
+              <select id="qty" name="qty"></select>
+            </div>
+
+            <div class="field">
+              <label>Fulfillment</label>
+              <div class="fulfillment-toggle" role="group" aria-label="Pickup or delivery">
+                <button type="button" class="active" data-fulfillment="pickup" id="btn-pickup">Pickup</button>
+                <button type="button" data-fulfillment="delivery" id="btn-delivery">Delivery</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="window" id="window-label">Pickup window</label>
+              <select id="window" name="window"></select>
+            </div>
+
+            <div class="field">
+              <label for="name">Your name (demo)</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Amina" autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone (demo)</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. 393000000000" autocomplete="tel" />
+            </div>
+
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-primary">Confirm reservation (demo)</button>
+              <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="modal-confirm-panel" class="confirm-panel hidden">
+          <div class="check" aria-hidden="true">✓</div>
+          <h3>Reservation preview</h3>
+          <p class="confirm-detail" id="confirm-detail"></p>
+          <p class="modal-disclaimer">Demo only — no reservation is saved.</p>
+          <div class="wa-preview">
+            <div class="wa-header">
+              <span class="wa-dot" aria-hidden="true"></span>
+              Sakina Kitchen · WhatsApp
+            </div>
+            <div class="wa-bubble" id="confirm-wa-bubble"></div>
+            <p class="wa-time">Delivered · just now (demo)</p>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="modal-done">Back to menu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var PICKUP_WINDOWS = {
+        monday: ["Mon 18:00–20:00", "Mon 18:30 pickup"],
+        thursday: ["Thu 17:00–19:00", "Thu 17:30 pickup"],
+        friday: ["Fri 18:00–20:30", "Fri 18:30 pickup"]
+      };
+      var DELIVERY_WINDOWS = {
+        monday: ["Mon 19:00–21:00 local", "Mon 19:30 delivery slot"],
+        thursday: ["Thu 18:00–20:00 local"],
+        friday: ["Fri 19:00–21:30 local", "Fri 20:00 delivery slot"]
+      };
+
+      var production = {
+        monday: 13,
+        thursday: 12,
+        pickup: 28,
+        delivery: 9
+      };
+
+      var activeDishId = null;
+      var fulfillment = "pickup";
+
+      var overlay = document.getElementById("modal-overlay");
+      var formPanel = document.getElementById("modal-form-panel");
+      var confirmPanel = document.getElementById("modal-confirm-panel");
+      var reserveForm = document.getElementById("reserve-form");
+      var qtySelect = document.getElementById("qty");
+      var windowSelect = document.getElementById("window");
+      var windowLabel = document.getElementById("window-label");
+      var modalDishMeta = document.getElementById("modal-dish-meta");
+      var modalTitle = document.getElementById("modal-title");
+
+      function getCard(dishId) {
+        return document.querySelector('.menu-card[data-dish-id="' + dishId + '"]');
+      }
+
+      function getDishState(card) {
+        return {
+          id: card.dataset.dishId,
+          day: card.dataset.day,
+          dish: card.dataset.dish,
+          left: parseInt(card.dataset.left, 10),
+          max: parseInt(card.dataset.max, 10),
+          unit: card.dataset.unit || "portions",
+          soldOut: card.dataset.soldOut === "true" || card.dataset.left === "0"
+        };
+      }
+
+      function updatePortionsDisplay(card) {
+        var el = card.querySelector("[data-portions-el]");
+        var left = parseInt(card.dataset.left, 10);
+        var max = parseInt(card.dataset.max, 10);
+        var unit = card.dataset.unit || "portions";
+        if (left <= 0) {
+          el.className = "portions sold";
+          el.textContent = "Sold out";
+          card.classList.add("sold-out");
+          card.dataset.soldOut = "true";
+          var btn = card.querySelector(".btn-reserve");
+          btn.disabled = true;
+          btn.textContent = "Sold out";
+        } else {
+          el.className = "portions";
+          el.innerHTML = "<strong>" + left + "</strong> / " + max + " " + unit + " left";
+        }
+      }
+
+      function flashStat(key) {
+        var row = document.querySelector('[data-stat="' + key + '"]');
+        if (row) {
+          row.classList.add("flash");
+          setTimeout(function () { row.classList.remove("flash"); }, 1200);
+        }
+      }
+
+      function updateProduction(dishId, qty, isDelivery) {
+        if (dishId === "monday") {
+          production.monday += qty;
+          document.getElementById("stat-monday").textContent = production.monday + " reserved";
+          flashStat("monday");
+        }
+        if (dishId === "thursday") {
+          production.thursday += qty;
+          document.getElementById("stat-thursday").textContent = production.thursday + " boxes";
+          flashStat("thursday");
+        }
+        if (isDelivery) {
+          production.delivery += qty;
+          document.getElementById("stat-delivery").textContent = String(production.delivery);
+          flashStat("delivery");
+        } else {
+          production.pickup += qty;
+          document.getElementById("stat-pickup").textContent = String(production.pickup);
+          flashStat("pickup");
+        }
+      }
+
+      function populateQty(maxLeft) {
+        qtySelect.innerHTML = "";
+        var limit = Math.min(maxLeft, 5);
+        for (var i = 1; i <= limit; i++) {
+          var opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = i === 1 ? "1 portion" : i + " portions";
+          qtySelect.appendChild(opt);
+        }
+      }
+
+      function populateWindows(dishId, type) {
+        var list = type === "delivery" ? DELIVERY_WINDOWS[dishId] : PICKUP_WINDOWS[dishId];
+        windowSelect.innerHTML = "";
+        if (!list || !list.length) {
+          var o = document.createElement("option");
+          o.value = "";
+          o.textContent = "No window for this dish (demo)";
+          windowSelect.appendChild(o);
+          return;
+        }
+        list.forEach(function (w) {
+          var opt = document.createElement("option");
+          opt.value = w;
+          opt.textContent = w;
+          windowSelect.appendChild(opt);
+        });
+      }
+
+      function openModal(dishId) {
+        var card = getCard(dishId);
+        if (!card || card.dataset.soldOut === "true") return;
+
+        var state = getDishState(card);
+        if (state.left <= 0) return;
+
+        activeDishId = dishId;
+        fulfillment = "pickup";
+        document.getElementById("btn-pickup").classList.add("active");
+        document.getElementById("btn-delivery").classList.remove("active");
+        windowLabel.textContent = "Pickup window";
+
+        modalTitle.textContent = "Reserve · " + state.dish;
+        modalDishMeta.textContent = state.day + " · " + state.dish;
+        populateQty(state.left);
+        populateWindows(dishId, "pickup");
+
+        document.getElementById("name").value = "";
+        document.getElementById("phone").value = "";
+
+        formPanel.classList.remove("hidden");
+        confirmPanel.classList.add("hidden");
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+      }
+
+      function closeModal() {
+        overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        activeDishId = null;
+      }
+
+      function buildWaMessage(state, qty, win, name, phone, type) {
+        var who = name.trim() ? name.trim() : "Guest";
+        var line = "Hi " + who + "! Sakina Kitchen: ";
+        line += qty + "× " + state.dish + " (" + state.day + "). ";
+        line += (type === "delivery" ? "Delivery" : "Pickup") + " · " + win + ". ";
+        if (phone.trim()) line += "We'll reach you at " + phone.trim() + ". ";
+        line += "Demo confirmation only — not a real booking.";
+        return line;
+      }
+
+      function applyReservation(dishId, qty, win, name, phone, type) {
+        var card = getCard(dishId);
+        var state = getDishState(card);
+        var newLeft = Math.max(0, state.left - qty);
+        card.dataset.left = String(newLeft);
+        updatePortionsDisplay(card);
+        updateProduction(dishId, qty, type === "delivery");
+
+        var msg = buildWaMessage(state, qty, win, name, phone, type);
+        document.getElementById("confirm-wa-bubble").textContent = msg;
+        document.getElementById("wa-static-bubble").textContent = msg;
+        document.getElementById("confirm-detail").textContent =
+          qty + "× " + state.dish + " · " + state.day + " · " +
+          (type === "delivery" ? "Delivery" : "Pickup") + " · " + win +
+          (name.trim() ? " · " + name.trim() : "");
+
+        formPanel.classList.add("hidden");
+        confirmPanel.classList.remove("hidden");
+      }
+
+      document.querySelectorAll(".btn-reserve").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (btn.disabled) return;
+          openModal(btn.dataset.dishId);
+        });
+      });
+
+      document.getElementById("btn-pickup").addEventListener("click", function () {
+        fulfillment = "pickup";
+        document.getElementById("btn-pickup").classList.add("active");
+        document.getElementById("btn-delivery").classList.remove("active");
+        windowLabel.textContent = "Pickup window";
+        if (activeDishId) populateWindows(activeDishId, "pickup");
+      });
+
+      document.getElementById("btn-delivery").addEventListener("click", function () {
+        fulfillment = "delivery";
+        document.getElementById("btn-delivery").classList.add("active");
+        document.getElementById("btn-pickup").classList.remove("active");
+        windowLabel.textContent = "Delivery window";
+        if (activeDishId) populateWindows(activeDishId, "delivery");
+      });
+
+      reserveForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!activeDishId) return;
+        var card = getCard(activeDishId);
+        var qty = parseInt(qtySelect.value, 10) || 1;
+        var win = windowSelect.value;
+        var name = document.getElementById("name").value;
+        var phone = document.getElementById("phone").value;
+        applyReservation(activeDishId, qty, win, name, phone, fulfillment);
+      });
+
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      document.getElementById("modal-cancel").addEventListener("click", closeModal);
+      document.getElementById("modal-done").addEventListener("click", closeModal);
+      overlay.addEventListener("click", function (e) {
+        if (e.target === overlay) closeModal();
+      });
+
+      document.getElementById("cta-scroll-reserve").addEventListener("click", function () {
+        var first = document.querySelector('.menu-card:not(.sold-out) .btn-reserve:not([disabled])');
+        if (first) {
+          first.closest(".menu-card").scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(function () { openModal(first.dataset.dishId); }, 400);
+        }
+      });
+
+      document.querySelectorAll(".week-option").forEach(function (opt) {
+        function selectWeek() {
+          document.querySelectorAll(".week-option").forEach(function (o) {
+            o.classList.remove("selected");
+          });
+          opt.classList.add("selected");
+        }
+        opt.addEventListener("click", selectWeek);
+        opt.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectWeek();
+          }
+        });
+      });
+
+      document.querySelectorAll(".request-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".request-chip").forEach(function (c) {
+            c.classList.remove("highlight");
+          });
+          chip.classList.add("highlight");
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
