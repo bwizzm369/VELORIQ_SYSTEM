@@ -191,3 +191,173 @@ http://localhost:<port>/?client=mr-shawarma
 When using **`npx serve`** or static servers that redirect `/index.html` to `/`, use **`/?client=<slug>`** so the query string reaches `client-loader.js`. `/index.html?client=<slug>` may redirect to `/` and **drop** the query (bundle will not load).
 
 If the bundle script fails to load, the engine falls back to root `client.config.js`.
+
+---
+
+## Prospecting Factory (operator workflow)
+
+**Documentation only** — no generator, no Maps API, no scraping. Full spec: **`PROJECT_MAP.md`** → **Prospecting Factory — specification**.
+
+**Goal:** Turn prospect / Google Maps business info into a personalized bundle:
+
+```text
+clients/<slug>/
+  client.config.js
+  README.md
+  assets/.gitkeep
+```
+
+Preview: **`http://localhost:<port>/?client=<slug>`**
+
+---
+
+### 1. Collect prospect input
+
+| Field | Required |
+|-------|----------|
+| Business name (Maps listing title) | Yes |
+| Google Maps primary category | Yes |
+| Full address + city/country | Yes |
+| Phone | Yes |
+| Website / Instagram | Recommended |
+| Opening hours | Recommended |
+| Reviews summary (rating, count, 2–3 themes) | Recommended |
+| Photos notes (for future assets) | Optional |
+| Vertical: `restaurant` / `beauty` / `wellness` / `template` | Yes |
+| WhatsApp (real or demo placeholder) | Yes before external send |
+
+---
+
+### 2. Google Maps — manual paste format
+
+Copy from the browser into notes or the bundle `README.md`:
+
+```text
+=== VELORIQ MAPS INTAKE ===
+Captured: YYYY-MM-DD
+Operator: <name>
+
+BUSINESS_NAME: <exact listing title>
+MAPS_CATEGORY: <primary category>
+ADDRESS: <full line>
+PHONE: <as on Maps>
+WEBSITE: <url or NONE>
+INSTAGRAM: <url or @handle or NONE>
+HOURS:
+  <paste hours block>
+
+RATING: <e.g. 4.6>
+REVIEW_COUNT: <e.g. 128>
+REVIEWS_SUMMARY:
+  - Theme 1
+  - Theme 2
+
+PHOTOS_NOTES:
+  - ...
+
+MAPS_URL: <optional>
+NOTES: <free text>
+=== END ===
+```
+
+Do **not** paste full review text — summarize themes only.
+
+---
+
+### 3. Slug rules
+
+Must match Step 3 loader (see **§ 6. Naming rules** above).
+
+1. Lowercase business name → words joined with hyphens (`mr-shawarma`).
+2. ASCII only; transliterate accents (`lumiere-aesthetic`).
+3. If taken: add city or `-2` (`bella-pizza-roma`).
+4. Folder name = `clientId` = `?client=` value.
+
+Do not reuse: `veloriq-template`, `restaurant-demo`, `beauty-demo`, `wellness-demo`, `mr-shawarma`.
+
+---
+
+### 4. Pick vertical (`industry`)
+
+| Maps category (typical) | `industry` | Copy from |
+|-------------------------|------------|-----------|
+| Restaurant, café, fast food, kebab, bar | `restaurant` | `restaurant-demo` |
+| Salon, aesthetic, nails, barber | `beauty` | `beauty-demo` |
+| Spa, massage, wellness | `wellness` | `wellness-demo` |
+| Unclear / internal | `template` | `veloriq-template` |
+
+Set `businessType` to a short Maps-style description (metadata only today).
+
+---
+
+### 5. Pick modules
+
+Default toggles (override when the prospect needs a slimmer story):
+
+| Module | restaurant | beauty | wellness |
+|--------|:----------:|:------:|:--------:|
+| ordering | on | off | on |
+| qrMenu | on | off | off |
+| dashboard | on | on | on |
+| loyalty | on | on | on |
+| whatsapp | on | on | on |
+| kitchen | on | off | off |
+
+Include **all six** keys in `modules`. Turn off `kitchen` / `qrMenu` when not relevant.
+
+---
+
+### 6. WhatsApp
+
+| Item | Rule |
+|------|------|
+| Format | Digits only, country code, no `+` (e.g. `393331234567`) |
+| Demo placeholder | `393000000000` — note in README; replace before client delivery |
+| `copy.demoMessage` | Mention brand; one clear demo intent; test CTA in browser |
+
+---
+
+### 7. Copywriting
+
+Fill every required `copy` field (see **`PROJECT_MAP.md`** → CONFIG CONTRACT). Start from the matching `*-demo` bundle; replace with prospect-specific names and themes from `REVIEWS_SUMMARY`.
+
+- `mockPreview`: exactly **3** cards tied to **enabled** modules.
+- Tone: restaurant = speed/kitchen; beauty = experience; wellness = calm/booking.
+- No lorem ipsum; no pasted Google reviews.
+
+---
+
+### 8. Human review checklist (before sending link)
+
+- [ ] Slug valid; folder name = `clientId`
+- [ ] No slug collision
+- [ ] `industry` and modules match vertical rules
+- [ ] All `copy` fields present; 3 `mockPreview` items
+- [ ] WhatsApp normalized; placeholder flagged or real number tested
+- [ ] Preview works: `/?client=<slug>`
+- [ ] `README.md` has Maps intake + operator + date
+- [ ] No edits to `engine/`, `index.html`, root `client.config.js`, or `presets/`
+
+---
+
+### 9. Output structure
+
+```text
+clients/<slug>/
+  client.config.js    # required
+  README.md           # operator + intake + preview URL
+  assets/
+    .gitkeep          # until logos/photos are added manually
+```
+
+---
+
+### 10. Not automated yet
+
+- Maps API, scraping, Instagram fetch
+- Config generator / preset merge
+- Asset download or engine asset wiring
+- CRM pipeline
+- `dist/` build
+
+See **`PROJECT_MAP.md`** → Prospecting Factory §10 for the full list.

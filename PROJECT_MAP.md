@@ -394,7 +394,253 @@ These are **internal VELORIQ systems** — operated by the team, not shipped as 
 | CRM for VELORIQ | Stages: lead → demo sent → meeting → proposal → client |
 | Analytics | Conversion by vertical, preset, and module interest |
 
-**Architecture sketch:** separate internal app or `factory/sales/` module namespace; outputs new `clients/<slug>/config.js` stubs and demo URLs. Integrates with maintenance system once a lead becomes a paying client.
+**Architecture sketch:** separate internal app or `factory/sales/` module namespace; outputs new `clients/<slug>/` bundles and `/?client=<slug>` preview URLs. Integrates with maintenance system once a lead becomes a paying client.
+
+**Specification (current):** **Prospecting Factory — specification** below — manual Maps intake, slug/vertical/module/WhatsApp/copy rules, human review checklist, output tree. **No** generator or API yet.
+
+### Prospecting Factory — specification (documentation only)
+
+**Status:** Spec defined at stable commit **`1d012d3`**. **No** generator script, **no** Google Maps API, **no** scraping, **no** runtime or config file changes in this step. Operator checklist: **`clients/README.md`** → **Prospecting Factory**.
+
+**Mission:** From prospect / business intelligence, a human (or future tool) produces a **personalized client bundle** under `clients/<slug>/` that loads at **`/?client=<slug>`** without forking the engine.
+
+#### 1. Input data needed from a prospect
+
+Collect before drafting a bundle. Mark **required** vs **recommended**; nothing below implies an API — all fields are **manual** today.
+
+| Field | Required | Source (typical) | Maps to config / bundle |
+|-------|----------|------------------|-------------------------|
+| **Legal / display business name** | **Yes** | Google Maps, signage, website | `brandName`; slug seed |
+| **Google Maps primary category** | **Yes** | Maps listing (e.g. *Restaurant*, *Beauty salon*, *Spa*) | Vertical selection (§4); `businessType` hint |
+| **Street address (full)** | **Yes** | Maps / website | `clients/<slug>/README.md` (operator); future locale copy |
+| **City / region / country** | **Yes** | Maps | README; slug disambiguation if duplicate names |
+| **Phone (E.164 or local)** | **Yes** | Maps, website | WhatsApp candidate (§6); README |
+| **Website URL** | Recommended | Maps, Instagram bio | README; copy tone / positioning |
+| **Instagram handle or URL** | Recommended | Bio, Maps link | README; social proof in outreach (not in Phase 0 config) |
+| **Opening hours (structured or text)** | Recommended | Maps | README; optional hero/contact copy hints |
+| **Reviews summary** | Recommended | Maps (rating + count + 2–3 themes) | `copy` tone, `mockPreview` angles, README |
+| **Photos notes** | Optional | Maps gallery, site, walk-in | README → future `assets/` filenames; **no** auto-download |
+| **Vertical (operator choice)** | **Yes** | Category + judgment | `industry`: `restaurant` \| `beauty` \| `wellness` \| `template` |
+| **WhatsApp number for demo** | **Yes** before client send | Client confirms or use placeholder | `whatsapp`, `copy.demoMessage` |
+| **Brand colors (if known)** | Optional | Logo, site, photos | `colors.background`, `colors.accent` |
+| **Module intent** | **Yes** | Vertical defaults + call notes | `modules` object |
+| **Competitor / current tools note** | Optional | Call | `copy.solutions` / contact narrative |
+| **Operator / sales owner** | Recommended | Internal | `clients/<slug>/README.md` |
+| **Prospect stage** | Recommended | CRM | README only (lead → demo sent → …) |
+
+**Minimum viable prospect record:** business name + Maps category + address + phone + chosen vertical + WhatsApp decision (real or placeholder).
+
+#### 2. Manual copy-paste format for Google Maps info
+
+Use a **single plain-text block** per prospect (paste into notes, CRM, or `clients/<slug>/README.md` under *Maps intake*). No scraping; operator copies from the browser.
+
+```text
+=== VELORIQ MAPS INTAKE ===
+Captured: YYYY-MM-DD
+Operator: <name>
+
+BUSINESS_NAME: <exact listing title>
+MAPS_CATEGORY: <primary category line>
+ADDRESS: <full single line>
+PHONE: <as shown on Maps>
+WEBSITE: <url or NONE>
+INSTAGRAM: <url or @handle or NONE>
+HOURS:
+  Mon: ...
+  Tue: ...
+  (or paste Maps hours block verbatim)
+
+RATING: <e.g. 4.6>
+REVIEW_COUNT: <e.g. 128>
+REVIEWS_SUMMARY:
+  - Theme 1 (e.g. fast service)
+  - Theme 2 (e.g. friendly staff)
+  - Theme 3 (optional)
+
+PHOTOS_NOTES:
+  - Exterior: ...
+  - Interior: ...
+  - Food/product: ...
+  - Logo visible: Y/N
+
+MAPS_URL: <optional share link>
+NOTES: <free text — language, chains, delivery apps, etc.>
+=== END ===
+```
+
+**Rules:** preserve listing **title** as `BUSINESS_NAME` (do not “clean” unless generating slug); one line per labeled field; `HOURS` may be multiline; `REVIEWS_SUMMARY` is **human synthesis**, not pasted review text (copyright + noise). If website and Instagram conflict, note both in `NOTES`.
+
+#### 3. Slug generation rules
+
+Slug = folder name = `?client=` value = `clientId` in config. Must satisfy **Step 3 — client-loader** rules (max **64** chars, ASCII `a–z` `0–9` hyphen, shape `segment(-segment)*`, no reserved `javascript` / `vbscript` / `data`).
+
+| Step | Rule |
+|------|------|
+| 1. Normalize name | Lowercase; strip legal suffixes optional (`srl`, `ltd`, `gmbh`); replace `&` → `and`; remove punctuation except spaces/hyphens |
+| 2. Transliterate | Prefer ASCII: replace accented letters (`é`→`e`, `ñ`→`n`); drop remaining non-Latin or use city suffix |
+| 3. Tokenize | Split on spaces; drop stopwords optional (`the`, `il`, `la`, `di`, `de`) unless needed for uniqueness |
+| 4. Join | Join tokens with **single hyphens**; collapse repeated hyphens |
+| 5. Disambiguate | If slug exists: append `-<city>` or `-<2>` (e.g. `bella-pizza-roma`, `bella-pizza-2`) |
+| 6. Validate | Reject if fails loader charset/shape; never use uppercase, dots, or `%` |
+| 7. Lock | Set `clientId` in generated config **identical** to slug |
+
+**Examples:** `Mr Shawarma` → `mr-shawarma`; `Lumière Aesthetic` → `lumiere-aesthetic`; `Caffè del Centro, Milano` → `caffe-del-centro-milano`.
+
+**Reference bundles (do not reuse slugs for new prospects):** `veloriq-template`, `restaurant-demo`, `beauty-demo`, `wellness-demo`, `mr-shawarma`.
+
+#### 4. Vertical selection rules
+
+`industry` in config must be one of: **`restaurant`**, **`beauty`**, **`wellness`**, **`template`**. Presets are **not** merged at runtime — vertical picks **starting defaults** for modules, copy tone, and colors (operator copies from reference bundles).
+
+| Maps category signals (examples) | `industry` | Reference bundle |
+|----------------------------------|------------|------------------|
+| Restaurant, café, bar, pizzeria, fast food, kebab, bakery (food service) | `restaurant` | `restaurant-demo` |
+| Hair salon, barber, nail, aesthetic, beauty, makeup studio | `beauty` | `beauty-demo` |
+| Spa, massage, wellness center, yoga studio (appointment-led) | `wellness` | `wellness-demo` |
+| Mixed, unclear, B2B, or internal test | `template` | `veloriq-template` |
+
+**Decision flow:**
+
+1. If primary category is clearly **food service** → `restaurant`.
+2. If **appointment / treatment / salon** without full kitchen service → `beauty` or `wellness`:
+   - **Beauty:** cosmetic, hair, nails, aesthetic medicine light.
+   - **Wellness:** spa, massage, holistic, retreat (booking-style ordering acceptable).
+3. If **both** food and spa (hotel restaurant) → pick **dominant revenue** for demo; note other in README.
+4. If category is **unknown** or non-target → `template` or **do not prospect** (out of scope for vertical packs).
+
+`businessType` string: free-text echo of Maps category + nuance (e.g. `shawarma, fast casual`); not consumed by engine in Phase 0.
+
+#### 5. Module selection rules
+
+Module ids (fixed): `ordering`, `qrMenu`, `dashboard`, `loyalty`, `whatsapp`, `kitchen`. Disabled modules are **hidden** in the shell.
+
+**Baseline by vertical** (match reference demos unless prospect needs slimmer story):
+
+| Module | `restaurant` | `beauty` | `wellness` | `template` |
+|--------|:------------:|:--------:|:----------:|:------------:|
+| `ordering` | on | **off** | on | on |
+| `qrMenu` | on | **off** | **off** | on |
+| `dashboard` | on | on | on | on |
+| `loyalty` | on | on | on | on |
+| `whatsapp` | on | on | on | on |
+| `kitchen` | on | **off** | **off** | on |
+
+**Overrides (operator judgment):**
+
+| Signal | Adjustment |
+|--------|------------|
+| No dine-in / delivery only | Keep `ordering`; emphasize in copy; `qrMenu` optional off if no tables |
+| Dark kitchen / ghost kitchen | `qrMenu` **off**; `kitchen` **on** |
+| Salon / studio (appointments only) | `ordering` **off**; `qrMenu` **off**; `kitchen` **off** |
+| No WhatsApp channel yet | Keep `whatsapp` module **on** for demo story; use **placeholder** number (§6) until client provides |
+| “Simple demo” ask | Turn off `kitchen` and/or `loyalty` before `dashboard` or `whatsapp` |
+| Peak F&B (future hospitality) | Document in README; wait for `hospitality-wc2030` preset — do not invent module ids |
+
+Every bundle must include **all six keys** in `modules` (boolean each). Do not omit keys — validation warns on mismatch with HTML `data-module` list.
+
+#### 6. WhatsApp handling rules
+
+| Rule | Detail |
+|------|--------|
+| **Config field** | `whatsapp`: string, **digits only**, country code included, **no** `+` or spaces |
+| **Normalization** | Strip `+`, spaces, dashes, parentheses; if local number, prefix country code from address country (operator verifies) |
+| **Placeholder** | `393000000000` — **demo only**; label in bundle `README.md` and do not present as client’s real line in outreach |
+| **Production** | Replace with client-confirmed mobile **before** external demo link; smoke-test CTA opens correct chat |
+| **`copy.demoMessage`** | Plain text; include **brand name**; one clear intent (book demo / see ordering / see menu); match vertical tone; ≤ ~300 chars recommended |
+| **CTA behavior** | Engine uses `config.whatsapp` + `copy.demoMessage` (Phase 0); no separate WhatsApp module config |
+| **Missing number** | Use placeholder; flag **BLOCKER** on human review checklist until real number or explicit “demo-only” approval |
+| **Invalid digits** | Do not ship bundle — validation may not catch wrong country length; human must dial-test |
+
+**Message templates (starting points — customize per brand):**
+
+- Restaurant: `Hello, I'd like to see the <Brand> ordering and kitchen demo.`
+- Beauty: `Hello, I'd like to see the <Brand> client experience demo.`
+- Wellness: `Hello, I'd like to see the <Brand> booking and loyalty demo.`
+
+#### 7. Copywriting generation rules
+
+**Goal:** Fill required `copy` object (Phase 0 contract) from prospect inputs + vertical baseline. **Human writes or edits** all strings today; future generator follows these rules.
+
+| Config path | Generation rule |
+|-------------|-----------------|
+| `brandName` | Exact trade name unless legally required otherwise |
+| `copy.engineSuffix` | Short product line + vertical word (`Digital Menu & Orders`, `Beauty Demo`) |
+| `copy.badge` | 3–6 words; vertical value prop, not generic “VELORIQ” |
+| `copy.heroTitle` / `heroTitleAccent` | Split headline: concrete outcome + accent (speed, control, care); use reviews themes if authentic |
+| `copy.heroText` | 2–3 sentences: what they do + what the **system** enables; mention city/venue type if helpful; no false claims (Michelin, #1) |
+| `copy.ctaPrimary` / `ctaSecondary` | Primary = demo/book; secondary = explore modules — match vertical demos |
+| `copy.footerTagline` | ≤ 8 words; brand + positioning |
+| `copy.demoMessage` | See §6 |
+| `copy.mockPreview` | **Exactly 3** `{ title, description }`; titles map to **enabled** modules (QR, kitchen, ordering, loyalty, etc.) |
+| `copy.solutions` | `{ label, title, description }` — problem/solution for their vertical |
+| `copy.modulesSection` | Reference enabled modules honestly (“X and Y are active”) |
+| `copy.industries` | Vertical positioning; use Maps category language |
+| `copy.contact` | `{ label, title, description, cta }` — private demo invite; `cta` is button label |
+
+**Tone:** restaurant = throughput & kitchen; beauty = experience & retention; wellness = calm & appointments; template = neutral factory.
+
+**Forbidden:** lorem ipsum; wrong vertical jargon (kitchen copy on beauty salon); competitor trademarks; pasted Google review quotes (paraphrase themes only).
+
+**Colors:** if no brand assets, start from reference vertical demo hex values; adjust accent toward warmth (food), rose/mauve (beauty), sage/teal (wellness).
+
+#### 8. Human review checklist
+
+Complete **before** sharing `/?client=<slug>` externally.
+
+| # | Check | Pass |
+|---|--------|:----:|
+| 1 | Slug valid and folder name === `clientId` === `?client=` | ☐ |
+| 2 | Slug not colliding with existing bundle | ☐ |
+| 3 | `industry` matches vertical decision (§4) | ☐ |
+| 4 | All six `modules` keys present; disabled modules intentional | ☐ |
+| 5 | `mockPreview` length === 3 and aligns with enabled modules | ☐ |
+| 6 | All required `copy` fields present (PROJECT_MAP → CONFIG CONTRACT) | ☐ |
+| 7 | `brandName` matches prospect display name | ☐ |
+| 8 | `whatsapp` normalized; placeholder documented or real number verified | ☐ |
+| 9 | `demoMessage` opens correct prefilled text (manual click test) | ☐ |
+| 10 | Colors readable (contrast sanity check in browser) | ☐ |
+| 11 | Preview URL uses `/?client=<slug>` (not `/index.html?client=` on redirecting hosts) | ☐ |
+| 12 | No engine / `index.html` / root `client.config.js` edits for this prospect | ☐ |
+| 13 | `README.md` lists Maps intake, operator, date, placeholder flags | ☐ |
+| 14 | Legal/compliance: no scraped review text; claims are fair | ☐ |
+| 15 | Drift: root default config untouched unless intentionally synced | ☐ |
+
+#### 9. Output folder structure
+
+Each successful prospecting run **targets** this tree (created manually or by future generator):
+
+```text
+clients/<slug>/
+  client.config.js    # window.CLIENT_CONFIG — full Phase 0 contract
+  README.md           # Maps intake, operator notes, preview URL, WhatsApp status
+  assets/
+    .gitkeep          # optional until real assets; preserves empty assets dir in git
+```
+
+**Preview:** `http://localhost:<port>/?client=<slug>` (static server; query on `/`).
+
+**Not in scope for this spec step:** `client.theme.css` (optional later), preset files, `dist/` build output.
+
+**README.md minimum sections:** Prospect summary · Maps intake block · Vertical + module rationale · WhatsApp status · Preview URL · Review checklist sign-off · Asset TODO list.
+
+#### 10. What is NOT automated yet
+
+| Area | Status |
+|------|--------|
+| Google Maps API / Places | **Not used** — manual copy-paste only |
+| Web scraping (Maps, Instagram, sites) | **Forbidden** in this phase |
+| Bundle generator CLI / UI | **Not built** — human authors `client.config.js` |
+| Preset merge from `presets/` | **Not implemented** — copy from `*-demo` bundles manually |
+| Asset download / resize / placement | **Not automated** — `assets/` + `.gitkeep` only |
+| `client.theme.css` / asset wiring in engine | **Not wired** |
+| Root `client.config.js` auto-sync | **Manual** |
+| CRM / pipeline / outreach sequences | **Documentation only** (see FUTURE FACTORY SYSTEMS) |
+| AI copywriting | **Optional future** — must pass §8 checklist |
+| Slug collision detection | **Manual** grep / folder list |
+| Build `dist/<slug>/` | Phase 4 |
+| Validation CLI for prospect bundles | **Future** — browser console `[VELORIQ:*]` logs today |
+
+**Stable commit reference:** `1d012d3` — this spec does not change runtime behavior.
 
 ---
 
@@ -453,5 +699,6 @@ Shell: in-page nav or hash routes; `#modules` remains the module **catalog** sec
 - Asset/theme **wiring** and build pipeline — not implemented
 - Hospitality / World Cup 2030 preset — Phase 1 preset file + Phase 3 demo pack
 - Client maintenance system — factory system (post Phase 1)
-- Prospecting and lead generation system — factory system (post Phase 1)
+- Prospecting Factory spec (Maps intake → bundle) — **documented** (`1d012d3`); generator, API, CRM — **not implemented**
+- Prospecting and lead generation system — factory system (post Phase 1; spec started)
 - Real backend not yet implemented
