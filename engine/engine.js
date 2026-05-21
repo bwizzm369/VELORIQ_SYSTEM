@@ -1,5 +1,6 @@
 /**
  * VELORIQ engine — Phase 0 validation, config apply, modules visibility.
+ * Phase 2 — optional modulesCopy overrides for module card title/body.
  * Loaded by engine/client-loader.js after window.CLIENT_CONFIG is set.
  */
 (function () {
@@ -32,6 +33,15 @@
     industries: ["label", "title", "description"],
     contact: ["label", "title", "description", "cta"]
   };
+
+  const MODULE_CARD_IDS = new Set([
+    "ordering",
+    "qrMenu",
+    "dashboard",
+    "loyalty",
+    "whatsapp",
+    "kitchen"
+  ]);
 
   function isNonEmptyString(value) {
     return typeof value === "string" && value.trim().length > 0;
@@ -142,6 +152,45 @@
     if (el) el.textContent = value;
   }
 
+  function applyModulesCopy(config) {
+    const modulesCopy = config.modulesCopy;
+    if (!modulesCopy || typeof modulesCopy !== "object" || Array.isArray(modulesCopy)) {
+      return;
+    }
+
+    const modules = config.modules || {};
+
+    Object.keys(modulesCopy).forEach((moduleId) => {
+      if (!MODULE_CARD_IDS.has(moduleId)) {
+        log("warn", `modulesCopy.${moduleId} is not a known module id — ignored`);
+      }
+    });
+
+    Object.entries(modulesCopy).forEach(([moduleId, entry]) => {
+      if (!MODULE_CARD_IDS.has(moduleId)) return;
+      if (modules[moduleId] !== true) return;
+
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+        log("warn", `modulesCopy.${moduleId} must be an object — skipped`);
+        return;
+      }
+
+      const title = entry.title;
+      const body = entry.body;
+
+      document.querySelectorAll(`[data-module="${moduleId}"]`).forEach((card) => {
+        if (isNonEmptyString(title)) {
+          const titleEl = card.querySelector("h3");
+          if (titleEl) titleEl.textContent = title.trim();
+        }
+        if (isNonEmptyString(body)) {
+          const bodyEl = card.querySelector("p");
+          if (bodyEl) bodyEl.textContent = body.trim();
+        }
+      });
+    });
+  }
+
   function applyCopy(copy) {
     setText("copyBadge", copy.badge);
     setText("heroTitle", copy.heroTitle);
@@ -213,6 +262,8 @@
         if (!isEnabled) el.classList.add("hidden");
       });
     });
+
+    applyModulesCopy(config);
 
     document.getElementById("whatsappBtn").addEventListener("click", () => {
       const msg = encodeURIComponent(copy.demoMessage);

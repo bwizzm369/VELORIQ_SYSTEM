@@ -8,9 +8,9 @@ Full technical contract: **`PROJECT_MAP.md`** → **PHASE 1 — CLIENT BUNDLE SY
 
 ---
 
-## Phase 2 — modulesCopy (spec only)
+## Phase 2 — modulesCopy
 
-**Status:** Documented at stable commit **`7d63d4a`**. **Not** in any `client.config.js` yet. **No** engine changes.
+**Status:** **Engine support live** (`engine/engine.js` applies optional `modulesCopy` after module visibility). **Not** added to any bundle `client.config.js` yet — all existing previews still show generic HTML card titles until you migrate a bundle.
 
 ### Why
 
@@ -62,9 +62,17 @@ Full strings: **`PROJECT_MAP.md`** → Phase 2 — Client-branded module surface
 - Do not fork `index.html` per client.
 - `copy.modulesSection` remains the **section** intro; `modulesCopy` is **per card**.
 
-### Not implemented yet
+### Engine behavior (implemented)
 
-Engine apply, HTML hooks, validation, preset merge, `food-creator-demo` config edit.
+- Runs only when config validates and `modulesCopy` is a non-array object.
+- For each key: if module is **enabled** (`modules[id] === true`) and `title` / `body` are non-empty strings, updates that card’s `h3` / `p`.
+- Unknown keys → `[VELORIQ:warn]`, ignored.
+- Disabled modules → `modulesCopy` ignored for that id.
+- No `modulesCopy` on config → cards unchanged (same as before Phase 2).
+
+### Not migrated yet
+
+Bundle `client.config.js` edits (e.g. `food-creator-demo`), preset merge, `validateConfig` schema for `modulesCopy`.
 
 ---
 

@@ -29,8 +29,8 @@ Internal VELORIQ production factory — configurable client demos and future cli
 - `client.config.js` (repo root) — **default** active client when no `?client=` query is present (stable localhost)
 - `clients/<clientId>/client.config.js` — factory bundle config; loaded when `?client=<clientId>` is used (see **PHASE 1 — CLIENT BUNDLE SYSTEM**)
 - Module visibility — `CLIENT_CONFIG.modules` + `data-module` attributes
-- Module card title/body — **generic** product descriptions in HTML today (Phase 0); **optional** per-client override via `modulesCopy` (Phase 2 — spec only, see below)
-- Client-branded copy — `CLIENT_CONFIG.copy` (hero, sections, footer, WhatsApp); **not** module card titles/bodies until Phase 2 applies `modulesCopy`
+- Module card title/body — **generic** in HTML by default; **optional** per-client override via `modulesCopy` (Phase 2 — applied in `engine/engine.js` when present)
+- Client-branded copy — `CLIENT_CONFIG.copy` (hero, sections, footer, WhatsApp); module **card** title/body via `modulesCopy` when set
 - Logging — asynchronous via `setTimeout` (`[VELORIQ:level]` prefix)
 
 ## CONFIG CONTRACT (Phase 0)
@@ -54,7 +54,7 @@ Internal VELORIQ production factory — configurable client demos and future cli
 | Field | Type | Description |
 |-------|------|-------------|
 | `businessType` | string | Reserved for presets / metadata (not applied by engine in Phase 0) |
-| `modulesCopy` | object | **Phase 2 (planned)** — per-module card `title` + `body` overrides; see **Phase 2 — Client-branded module surfaces**. **Not read by engine today.** |
+| `modulesCopy` | object | **Phase 2 (optional)** — per-module card `title` + `body` overrides; see **Phase 2 — Client-branded module surfaces**. Applied by `engine/engine.js` when present; omitted configs unchanged. |
 
 ### Required `copy` fields
 
@@ -657,7 +657,7 @@ Current HTML module cards map to future routable product modules. **Phase 2** in
 
 ### Phase 2 — Module surfaces (demo mode)
 
-**Step 1 (current):** **Client-branded module surfaces** — specification only at stable commit **`7d63d4a`**. **No** `engine/*` changes, **no** bundle `client.config.js` edits yet. Operator summary: **`clients/README.md`** → **Phase 2 — modulesCopy**.
+**Step 1 (done):** **Client-branded module surfaces** — spec at **`5c07621`**. **Step 2 (done):** runtime apply in **`engine/engine.js`** — reads optional `modulesCopy` on valid config; **no** bundle `client.config.js` migrations yet. Operator summary: **`clients/README.md`** → **Phase 2 — modulesCopy**.
 
 **Problem:** Module cards in `index.html` use fixed generic labels (e.g. *Online Ordering*, *QR Menu*, *Kitchen*). Vertical bundles (`food-creator-demo`, etc.) tell a different story in `copy` and README, but the **catalog cards** still read like a restaurant stack — hiding creator weekly-reservation positioning.
 
@@ -737,7 +737,7 @@ modulesCopy: {
 - **No preset merge** — bundle or root config supplies `modulesCopy` explicitly when used.
 - **No asset wiring** — text only.
 
-**Future DOM contract (implementation note, not built yet):** Each `[data-module="<id>"]` card exposes predictable hooks (e.g. `.module-card__title`, `.module-card__body`) or uses existing headings/paragraphs; `engine/engine.js` writes `modulesCopy[id].title` / `.body` when present.
+**DOM contract (implemented):** Each `[data-module="<id>"]` `.card` uses existing **`h3`** (title) and first **`p`** (body). `applyModulesCopy` runs after module visibility; no `index.html` change required.
 
 ##### 3. Fallback behavior
 
@@ -745,7 +745,7 @@ modulesCopy: {
 |-----------|--------------------------|
 | No `modulesCopy` on config | **HTML shell** generic copy (current behavior for all existing clients) |
 | `modulesCopy` present but **no entry** for module id | **HTML shell** generic copy for that card |
-| Entry present but **`title` or `body` missing** | **HTML shell** for the missing field only; apply the field that is present (future engine) |
+| Entry present but **`title` or `body` missing** | **HTML shell** for the missing field only; apply the field that is present (`engine/engine.js`) |
 | Module **disabled** (`modules[id] === false`) | Card hidden; `modulesCopy` for that id **ignored** |
 | Invalid / empty strings | Treat as missing → **HTML shell** fallback |
 
@@ -778,19 +778,19 @@ Preview unchanged: `/?client=food-creator-demo`. README already documents module
 | **Presets** | Future `presets/food_creator` may **suggest** default `modulesCopy`; still **no runtime preset merge** until loader/build implements it. |
 | **Prospecting Factory** | Generator may emit `modulesCopy` from vertical templates when built — optional field. |
 
-##### 6. What is NOT implemented yet
+##### 6. Implementation status
 
 | Item | Status |
 |------|--------|
-| `engine/engine.js` reads `modulesCopy` | **No** |
-| `index.html` selector / hook changes | **No** |
-| Validation for `modulesCopy` shape | **No** (planned: warn on unknown keys, incomplete entries) |
-| Any `clients/*/client.config.js` changes | **No** — including `food-creator-demo` |
+| `engine/engine.js` reads `modulesCopy` | **Yes** — `applyModulesCopy()` after visibility; warn-only unknown keys / bad entries |
+| `index.html` selector / hook changes | **No** — uses `h3` + `p` inside `[data-module]` |
+| Validation for `modulesCopy` in `validateConfig` | **No** — optional field; bad shape skipped with `[VELORIQ:warn]` |
+| Any `clients/*/client.config.js` migrations | **No** — including `food-creator-demo` (add `modulesCopy` in a later commit) |
 | Preset merge of `modulesCopy` | **No** |
 | `demoData`, module routes, backends | **No** — separate Phase 2+ / Phase 3+ work |
 | Asset wiring | **No** |
 
-**Stable commit reference:** `7d63d4a` — this spec does not change runtime behavior.
+**Runtime reference:** implemented after stable **`5c07621`**; bundle configs still omit `modulesCopy` until migrated.
 
 ### Phase 3 — Industry demo packs
 
@@ -832,5 +832,5 @@ Preview unchanged: `/?client=food-creator-demo`. README already documents module
 - Client maintenance system — factory system (post Phase 1)
 - Prospecting Factory spec (Maps intake → bundle) — **documented** (`1d012d3`); generator, API, CRM — **not implemented**
 - Prospecting and lead generation system — factory system (post Phase 1; spec started)
-- Phase 2 `modulesCopy` (client-branded module card text) — **documented** (`7d63d4a`); engine apply + bundle config — **not implemented**
+- Phase 2 `modulesCopy` (client-branded module card text) — **engine apply done**; bundle config migrations — **not done**
 - Real backend not yet implemented
