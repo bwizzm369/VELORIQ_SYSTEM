@@ -10,7 +10,7 @@ Full technical contract: **`PROJECT_MAP.md`** → **PHASE 1 — CLIENT BUNDLE SY
 
 ## Phase 2 — modulesCopy
 
-**Status:** **Engine support live** (`engine/engine.js` applies optional `modulesCopy` after module visibility). **Not** added to any bundle `client.config.js` yet — all existing previews still show generic HTML card titles until you migrate a bundle.
+**Status:** **Engine support live** (`engine/engine.js`, `2f37c29`). **`food-creator-demo`** uses branded module cards via `modulesCopy`; all other bundles still show generic HTML card titles until migrated.
 
 ### Why
 
@@ -43,7 +43,7 @@ Keys = module ids (`ordering`, `qrMenu`, `dashboard`, `loyalty`, `whatsapp`, `ki
 
 Existing demos (`restaurant-demo`, `beauty-demo`, etc.) **unchanged** until you add `modulesCopy`.
 
-### Reference: food-creator-demo (when implemented)
+### Reference: food-creator-demo (migrated)
 
 | Module | title | body (short) |
 |--------|-------|----------------|
@@ -72,7 +72,7 @@ Full strings: **`PROJECT_MAP.md`** → Phase 2 — Client-branded module surface
 
 ### Not migrated yet
 
-Bundle `client.config.js` edits (e.g. `food-creator-demo`), preset merge, `validateConfig` schema for `modulesCopy`.
+Other bundle `client.config.js` files (restaurant/beauty/wellness/mr-shawarma), preset merge, `validateConfig` schema for `modulesCopy`.
 
 ---
 
@@ -85,7 +85,7 @@ Bundle `client.config.js` edits (e.g. `food-creator-demo`), preset merge, `valid
 | `client.theme.css` | No | Optional CSS overrides (scaffold only — not linked by `index.html` today). |
 | `README.md` | No | Per-client operator notes. |
 
-**Example:** `clients/veloriq-template/` is the reference template bundle. Vertical demos: **`restaurant-demo`**, **`beauty-demo`**, **`wellness-demo`**, **`food-creator-demo`** (creator-led food planning). Real client: **`mr-shawarma`**.
+**Example:** `clients/veloriq-template/` is the reference template bundle. Vertical demos: **`restaurant-demo`**, **`beauty-demo`**, **`wellness-demo`**, **`food-creator-demo`** (creator-led food planning; **branded module cards** via `modulesCopy`). Real client: **`mr-shawarma`**.
 
 **Demo WhatsApp placeholders:** `393000000000` in vertical bundle configs is a **demo placeholder** — not a production number; replace before client delivery.
 
@@ -252,7 +252,7 @@ http://localhost:<port>/?client=beauty-demo
 # Third vertical (wellness / spa)
 http://localhost:<port>/?client=wellness-demo
 
-# Creator-led food planning (Sakina Kitchen — weekly reservations, pickup-first)
+# Creator-led food planning (Sakina Kitchen — modulesCopy branded cards)
 http://localhost:<port>/?client=food-creator-demo
 
 # Real client (Mr Shawarma)

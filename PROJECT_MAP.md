@@ -164,7 +164,7 @@ Each **client bundle** is one folder named after the client slug. The slug **mus
 | `restaurant-demo` | Vertical — restaurant | `?client=restaurant-demo` |
 | `beauty-demo` | Vertical — beauty / aesthetic | `?client=beauty-demo` |
 | `wellness-demo` | Vertical — wellness / spa | `?client=wellness-demo` |
-| `food-creator-demo` | Vertical — creator-led food planning (`food_creator`) | `?client=food-creator-demo` |
+| `food-creator-demo` | Vertical — creator-led food planning (`food_creator`); **first `modulesCopy` bundle** | `?client=food-creator-demo` |
 | `mr-shawarma` | Real client — restaurant (shawarma) | `?client=mr-shawarma` |
 
 **Demo segment note:** `food-creator-demo` is an **additional** vertical story (Sakina Kitchen — weekly reservations, limited portions, pickup-first). It does **not** replace `veloriq-template`, restaurant/beauty/wellness demos, or real client bundles.
@@ -657,7 +657,7 @@ Current HTML module cards map to future routable product modules. **Phase 2** in
 
 ### Phase 2 — Module surfaces (demo mode)
 
-**Step 1 (done):** **Client-branded module surfaces** — spec at **`5c07621`**. **Step 2 (done):** runtime apply in **`engine/engine.js`** — reads optional `modulesCopy` on valid config; **no** bundle `client.config.js` migrations yet. Operator summary: **`clients/README.md`** → **Phase 2 — modulesCopy**.
+**Step 1 (done):** **Client-branded module surfaces** — spec at **`5c07621`**. **Step 2 (done):** runtime apply in **`engine/engine.js`** (`2f37c29`). **Step 3 (done):** **`food-creator-demo`** is the **first migrated bundle** with `modulesCopy`; other bundles unchanged. Operator summary: **`clients/README.md`** → **Phase 2 — modulesCopy**.
 
 **Problem:** Module cards in `index.html` use fixed generic labels (e.g. *Online Ordering*, *QR Menu*, *Kitchen*). Vertical bundles (`food-creator-demo`, etc.) tell a different story in `copy` and README, but the **catalog cards** still read like a restaurant stack — hiding creator weekly-reservation positioning.
 
@@ -753,9 +753,9 @@ modulesCopy: {
 
 ##### 4. Food creator example (`food-creator-demo`)
 
-First bundle targeted for `modulesCopy` after implementation. Maps generic shell language → creator-led framing (see §2 example block).
+**First migrated bundle** — `clients/food-creator-demo/client.config.js` includes live `modulesCopy`. Maps generic shell language → creator-led framing (see §2 example block; qrMenu body may differ slightly in bundle).
 
-| Generic shell (today) | `modulesCopy` (planned) |
+| Generic shell (HTML default) | `modulesCopy` (live on `?client=food-creator-demo`) |
 |-----------------------|-------------------------|
 | Online Ordering | Weekly Reservations |
 | QR Menu | Weekly Menu Calendar |
@@ -764,7 +764,7 @@ First bundle targeted for `modulesCopy` after implementation. Maps generic shell
 | Loyalty | Audience Comeback |
 | Dashboard | Creator Dashboard |
 
-Preview unchanged: `/?client=food-creator-demo`. README already documents module framing; `modulesCopy` will align **visible cards** with that story.
+Preview: `/?client=food-creator-demo` — module cards show branded titles/bodies from config.
 
 ##### 5. Migration rules
 
@@ -785,12 +785,12 @@ Preview unchanged: `/?client=food-creator-demo`. README already documents module
 | `engine/engine.js` reads `modulesCopy` | **Yes** — `applyModulesCopy()` after visibility; warn-only unknown keys / bad entries |
 | `index.html` selector / hook changes | **No** — uses `h3` + `p` inside `[data-module]` |
 | Validation for `modulesCopy` in `validateConfig` | **No** — optional field; bad shape skipped with `[VELORIQ:warn]` |
-| Any `clients/*/client.config.js` migrations | **No** — including `food-creator-demo` (add `modulesCopy` in a later commit) |
+| Other `clients/*/client.config.js` migrations | **No** — only **`food-creator-demo`** has `modulesCopy` today |
 | Preset merge of `modulesCopy` | **No** |
 | `demoData`, module routes, backends | **No** — separate Phase 2+ / Phase 3+ work |
 | Asset wiring | **No** |
 
-**Runtime reference:** implemented after stable **`5c07621`**; bundle configs still omit `modulesCopy` until migrated.
+**Runtime reference:** engine at **`2f37c29`**; **`food-creator-demo`** migrated; other bundles omit `modulesCopy` until opted in.
 
 ### Phase 3 — Industry demo packs
 
@@ -832,5 +832,5 @@ Preview unchanged: `/?client=food-creator-demo`. README already documents module
 - Client maintenance system — factory system (post Phase 1)
 - Prospecting Factory spec (Maps intake → bundle) — **documented** (`1d012d3`); generator, API, CRM — **not implemented**
 - Prospecting and lead generation system — factory system (post Phase 1; spec started)
-- Phase 2 `modulesCopy` (client-branded module card text) — **engine apply done**; bundle config migrations — **not done**
+- Phase 2 `modulesCopy` — **engine done** (`2f37c29`); **first bundle** `food-creator-demo` migrated; other clients optional
 - Real backend not yet implemented

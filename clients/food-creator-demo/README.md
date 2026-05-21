@@ -40,9 +40,15 @@
 7. **WhatsApp** — confirms reservation and can nudge before the next weekly cycle.
 8. **Comeback** — loyalty/reminder brings the audience back for next week’s menu.
 
-## Module framing (config story vs shell cards)
+## modulesCopy (active)
 
-VELORIQ module **cards in the HTML shell** still show **generic product descriptions** (not Sakina-specific). This bundle’s **client copy** (`client.config.js` → `copy`) tells the creator story. Operator mapping:
+**`modulesCopy`** in `client.config.js` overrides module card **titles and bodies** in the engine shell for this bundle (Phase 2). Preview with `/?client=food-creator-demo` to see creator-branded cards (e.g. *Weekly Reservations*, *Weekly Menu Calendar*) instead of generic *Online Ordering* / *QR Menu* labels.
+
+Other vertical demos still use HTML generic card copy until they add their own `modulesCopy`.
+
+## Module framing
+
+Operator mapping (aligned with `modulesCopy` on the cards):
 
 | Module id | Framed as (Sakina Kitchen) |
 |-----------|----------------------------|
@@ -97,3 +103,4 @@ Default localhost without `?client=` still loads root `client.config.js` — unc
 - `clientId` must stay `food-creator-demo` (matches folder slug and `?client=` param).
 - Stable factory reference commit for this bundle: **`f8d8875`** (parent docs); bundle added after Prospecting Factory spec.
 - Pattern: same Phase 0 contract as other vertical demos; **new** `industry: "food_creator"` metadata until a preset file exists.
+- **First bundle** with `modulesCopy` migrated (`2f37c29` engine + this config).

@@ -20,6 +20,33 @@ window.CLIENT_CONFIG = {
     kitchen: true
   },
 
+  modulesCopy: {
+    ordering: {
+      title: "Weekly Reservations",
+      body: "Let followers reserve selected dishes before production starts."
+    },
+    qrMenu: {
+      title: "Weekly Menu Calendar",
+      body: "Publish the week's dishes so your audience can choose their meals."
+    },
+    kitchen: {
+      title: "Production Planning",
+      body: "Know exactly how many portions to prepare for each day."
+    },
+    whatsapp: {
+      title: "Reservation Confirmation",
+      body: "Confirm reservations and remind customers before pickup or delivery."
+    },
+    loyalty: {
+      title: "Audience Comeback",
+      body: "Bring followers back each week with repeat menu reminders."
+    },
+    dashboard: {
+      title: "Creator Dashboard",
+      body: "Track reservations, sold-out days, pickup slots, and delivery windows."
+    }
+  },
+
   copy: {
     engineSuffix: "Weekly Creator Kitchen",
     badge: "Creator-Led Food Planning",
@@ -62,7 +89,7 @@ window.CLIENT_CONFIG = {
       label: "Active Modules",
       title: "Built for creator-led food.",
       description:
-        "Ordering, weekly menu, production planner, WhatsApp confirmation, loyalty comeback, and dashboard tracking are enabled for this demo. Module cards in the shell still show generic product copy — client story lives in config copy above."
+        "Ordering, weekly menu, production planner, WhatsApp confirmation, loyalty comeback, and dashboard tracking are enabled. Module cards use branded titles and descriptions via modulesCopy for this demo."
     },
 
     industries: {
