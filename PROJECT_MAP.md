@@ -153,6 +153,7 @@ Each **client bundle** is one folder named after the client slug. The slug **mus
 | `clients/<slug>/assets/` | Optional | Client-only static files (logos, images, favicons). **Not** loaded by the engine in this phase — reserved for future wiring / build. |
 | `clients/<slug>/client.theme.css` | Optional | Client-only CSS overrides (scaffold only today — **not** linked by `index.html` yet). |
 | `clients/<slug>/README.md` | Optional | Operator notes for that client (contacts, deploy notes). |
+| `clients/<slug>/*.html` (prototype) | Optional | Standalone static prototypes (e.g. `food-creator-demo/weekly-menu.html`) — **not** loaded by engine; sales/demo surfaces only. |
 
 **Folder name = URL slug = `clientId` in config.** Example: `clients/acme-bistro/` → `?client=acme-bistro` → `clientId: "acme-bistro"`.
 
@@ -168,6 +169,8 @@ Each **client bundle** is one folder named after the client slug. The slug **mus
 | `mr-shawarma` | Real client — restaurant (shawarma) | `?client=mr-shawarma` |
 
 **Demo segment note:** `food-creator-demo` is an **additional** vertical story (Sakina Kitchen — weekly reservations, limited portions, pickup-first). It does **not** replace `veloriq-template`, restaurant/beauty/wellness demos, or real client bundles.
+
+**Prototype surface (not engine):** `clients/food-creator-demo/weekly-menu.html` — static follower-facing **Weekly Menu** page for sales demos. No backend, payments, or `client-loader` integration; preview at `/clients/food-creator-demo/weekly-menu.html` on the static host.
 
 **Demo WhatsApp placeholders:** bundles using `whatsapp: "393000000000"` mark a **demo placeholder** — not a production number. Replace with the client’s real WhatsApp digits before delivery (vertical demos and **`mr-shawarma`** until a live number is set).
 

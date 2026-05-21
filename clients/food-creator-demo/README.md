@@ -69,6 +69,8 @@ All six modules are **enabled** in config for this demo.
 
 ## Preview
 
+**Engine demo (config + branded module cards):**
+
 ```text
 http://localhost:<port>/?client=food-creator-demo
 ```
@@ -76,6 +78,17 @@ http://localhost:<port>/?client=food-creator-demo
 Use **`/?client=food-creator-demo`** (not `/index.html?client=...`) when the static server redirects and may drop the query string.
 
 Default localhost without `?client=` still loads root `client.config.js` — unchanged.
+
+**Weekly Menu static prototype (follower-facing sales demo):**
+
+```text
+http://localhost:<port>/clients/food-creator-demo/weekly-menu.html
+```
+
+- File: `weekly-menu.html` — standalone HTML + CSS, **not** an engine route.
+- **Sales/demo only** — visually shows what followers see when reserving next week’s dishes.
+- **No** backend, **no** payments, **no** reservation persistence, **no** API calls.
+- Buttons and stats are illustrative; nothing is saved.
 
 ## WhatsApp (demo placeholder)
 

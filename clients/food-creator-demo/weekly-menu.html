@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sakina Kitchen — Reserve next week</title>
+  <style>
+    :root {
+      --bg: #12100e;
+      --bg-card: #1c1916;
+      --bg-elevated: #252119;
+      --text: #f5f0ea;
+      --text-muted: #a89f94;
+      --accent: #e07a4f;
+      --accent-soft: rgba(224, 122, 79, 0.18);
+      --accent-glow: rgba(224, 122, 79, 0.35);
+      --sold: #6b6560;
+      --success: #8fb8a8;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% -20%, var(--accent-glow), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(224, 122, 79, 0.08), transparent);
+    }
+
+    .prototype-banner {
+      background: var(--accent-soft);
+      border-bottom: 1px solid rgba(224, 122, 79, 0.25);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      text-transform: uppercase;
+    }
+
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    header.brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #c45a32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #fff;
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero {
+      margin-bottom: 2rem;
+    }
+
+    .hero h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .hero .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(224, 122, 79, 0.3);
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    section > h3 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      font-weight: 600;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.2rem;
+      margin-bottom: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .menu-card.sold-out {
+      opacity: 0.72;
+      border-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .menu-card .day {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    .menu-card h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .portions {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .portions strong {
+      color: var(--text);
+    }
+
+    .portions.sold {
+      color: var(--sold);
+      font-weight: 600;
+    }
+
+    .pickup {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent), #c9683f);
+      color: #fff;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled,
+    .btn-primary:disabled {
+      background: var(--bg-elevated);
+      color: var(--sold);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .week-options {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .week-option {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 1rem 1.1rem;
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: default;
+    }
+
+    .week-option.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px rgba(224, 122, 79, 0.2);
+    }
+
+    .week-option .radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .week-option.selected .radio {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: inset 0 0 0 3px var(--bg-card);
+    }
+
+    .week-option strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .week-option span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .request-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .request-chip {
+      padding: 0.85rem 0.75rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .request-chip.highlight {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dashboard-preview {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      border: 1px dashed rgba(224, 122, 79, 0.35);
+    }
+
+    .dashboard-preview .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .stat-row .value {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .wa-preview {
+      background: #0b1419;
+      border-radius: var(--radius);
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .wa-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.8rem;
+      color: #8696a0;
+    }
+
+    .wa-dot {
+      width: 8px;
+      height: 8px;
+      background: #25d366;
+      border-radius: 50%;
+    }
+
+    .wa-bubble {
+      background: #005c4b;
+      color: #e9edef;
+      padding: 0.75rem 1rem;
+      border-radius: 12px 12px 12px 4px;
+      font-size: 0.92rem;
+      max-width: 92%;
+      line-height: 1.45;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .wa-time {
+      font-size: 0.68rem;
+      color: #8696a0;
+      margin-top: 0.35rem;
+      text-align: right;
+    }
+
+    .cta-final {
+      text-align: center;
+      padding: 1.5rem 0 0;
+    }
+
+    .cta-final .btn-primary {
+      font-size: 1.05rem;
+      padding: 1.05rem;
+    }
+
+    .cta-final p {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    footer.note {
+      margin-top: 2rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <p class="prototype-banner">Demo prototype — sales preview only · no payments · no saved reservations</p>
+
+  <div class="wrap">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div>
+        <h1>Sakina Kitchen</h1>
+        <p>Homemade · weekly · limited portions</p>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h2 id="hero-title">Reserve next week’s homemade meals</h2>
+      <p class="subtitle">
+        Limited portions each day. Pickup-first — optional delivery windows on select days.
+        Reservations close before Sakina starts cooking.
+      </p>
+      <div class="pill-row">
+        <span class="pill accent">Next week open</span>
+        <span class="pill">Pickup-first</span>
+        <span class="pill">Closes Sun 20:00</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="menu-heading">
+      <h3 id="menu-heading">This week’s menu</h3>
+
+      <article class="menu-card">
+        <p class="day">Monday</p>
+        <h4>Fish Pastilla</h4>
+        <p class="portions"><strong>12</strong> / 25 portions left</p>
+        <p class="pickup">Pickup window · 18:00–20:00</p>
+        <button type="button" class="btn btn-primary">Reserve</button>
+      </article>
+
+      <article class="menu-card sold-out">
+        <p class="day">Tuesday</p>
+        <h4>Chicken Tajine</h4>
+        <p class="portions sold">Sold out</p>
+        <p class="pickup">Pickup window · 18:00–20:00</p>
+        <button type="button" class="btn btn-primary" disabled>Sold out</button>
+      </article>
+
+      <article class="menu-card">
+        <p class="day">Thursday</p>
+        <h4>Pistachio Dessert Box</h4>
+        <p class="portions"><strong>8</strong> / 20 boxes left</p>
+        <p class="pickup">Pickup window · 17:00–19:00</p>
+        <button type="button" class="btn btn-primary">Reserve Dessert</button>
+      </article>
+
+      <article class="menu-card">
+        <p class="day">Friday</p>
+        <h4>Couscous Royal</h4>
+        <p class="portions"><strong>15</strong> / 30 portions left</p>
+        <p class="pickup">Pickup window · 18:00–20:30</p>
+        <button type="button" class="btn btn-primary">Reserve</button>
+      </article>
+    </section>
+
+    <section aria-labelledby="week-choice-heading">
+      <h3 id="week-choice-heading">Choose your week</h3>
+      <div class="week-options">
+        <div class="week-option">
+          <span class="radio" aria-hidden="true"></span>
+          <div>
+            <strong>Reserve one dish</strong>
+            <span>Pick a single day &amp; meal</span>
+          </div>
+        </div>
+        <div class="week-option selected">
+          <span class="radio" aria-hidden="true"></span>
+          <div>
+            <strong>Reserve 2 days</strong>
+            <span>Most popular with regulars</span>
+          </div>
+        </div>
+        <div class="week-option">
+          <span class="radio" aria-hidden="true"></span>
+          <div>
+            <strong>Reserve full week</strong>
+            <span>All available days · best value</span>
+          </div>
+        </div>
+        <div class="week-option">
+          <span class="radio" aria-hidden="true"></span>
+          <div>
+            <strong>Dessert only</strong>
+            <span>Thursday box · no main course</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="community-heading">
+      <h3 id="community-heading">Community</h3>
+      <h4 style="font-size:1.05rem;margin-bottom:0.85rem;font-weight:600;">What should Sakina cook next week?</h4>
+      <div class="request-grid">
+        <div class="request-chip">Lasagna</div>
+        <div class="request-chip highlight">Sushi night</div>
+        <div class="request-chip">Chocolate cake</div>
+        <div class="request-chip">Moroccan breakfast box</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="production-heading">
+      <h3 id="production-heading">Behind the kitchen</h3>
+      <div class="dashboard-preview">
+        <p class="label">Creator view · production clarity (preview)</p>
+        <div class="stat-row">
+          <span>Monday · Fish Pastilla</span>
+          <span class="value">13 reserved</span>
+        </div>
+        <div class="stat-row">
+          <span>Thursday · Dessert boxes</span>
+          <span class="value">12 boxes</span>
+        </div>
+        <div class="stat-row">
+          <span>Pickup total</span>
+          <span class="value">28</span>
+        </div>
+        <div class="stat-row">
+          <span>Delivery windows</span>
+          <span class="value">9</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="wa-heading">
+      <h3 id="wa-heading">Confirmation</h3>
+      <div class="wa-preview">
+        <div class="wa-header">
+          <span class="wa-dot" aria-hidden="true"></span>
+          Sakina Kitchen · WhatsApp
+        </div>
+        <div class="wa-bubble">
+          Your reservation is confirmed. Pickup Friday 18:30.
+        </div>
+        <p class="wa-time">Delivered · just now</p>
+      </div>
+    </section>
+
+    <section class="cta-final" aria-labelledby="cta-heading">
+      <h3 id="cta-heading" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;">Reserve</h3>
+      <button type="button" class="btn btn-primary">Reserve before the menu closes</button>
+      <p>No payment on this page · prototype for demo &amp; sales only</p>
+    </section>
+
+    <footer class="note">
+      VELORIQ food-creator-demo static prototype · not connected to the engine shell or live ordering.
+    </footer>
+  </div>
+</body>
+</html>
