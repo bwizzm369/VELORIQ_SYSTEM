@@ -29,8 +29,8 @@ Internal VELORIQ production factory — configurable client demos and future cli
 - `client.config.js` (repo root) — **default** active client when no `?client=` query is present (stable localhost)
 - `clients/<clientId>/client.config.js` — factory bundle config; loaded when `?client=<clientId>` is used (see **PHASE 1 — CLIENT BUNDLE SYSTEM**)
 - Module visibility — `CLIENT_CONFIG.modules` + `data-module` attributes
-- Module card body copy — generic product descriptions in HTML (not client-branded)
-- Client-branded copy — `CLIENT_CONFIG.copy` only
+- Module card title/body — **generic** product descriptions in HTML today (Phase 0); **optional** per-client override via `modulesCopy` (Phase 2 — spec only, see below)
+- Client-branded copy — `CLIENT_CONFIG.copy` (hero, sections, footer, WhatsApp); **not** module card titles/bodies until Phase 2 applies `modulesCopy`
 - Logging — asynchronous via `setTimeout` (`[VELORIQ:level]` prefix)
 
 ## CONFIG CONTRACT (Phase 0)
@@ -54,6 +54,7 @@ Internal VELORIQ production factory — configurable client demos and future cli
 | Field | Type | Description |
 |-------|------|-------------|
 | `businessType` | string | Reserved for presets / metadata (not applied by engine in Phase 0) |
+| `modulesCopy` | object | **Phase 2 (planned)** — per-module card `title` + `body` overrides; see **Phase 2 — Client-branded module surfaces**. **Not read by engine today.** |
 
 ### Required `copy` fields
 
@@ -656,6 +657,12 @@ Current HTML module cards map to future routable product modules. **Phase 2** in
 
 ### Phase 2 — Module surfaces (demo mode)
 
+**Step 1 (current):** **Client-branded module surfaces** — specification only at stable commit **`7d63d4a`**. **No** `engine/*` changes, **no** bundle `client.config.js` edits yet. Operator summary: **`clients/README.md`** → **Phase 2 — modulesCopy**.
+
+**Problem:** Module cards in `index.html` use fixed generic labels (e.g. *Online Ordering*, *QR Menu*, *Kitchen*). Vertical bundles (`food-creator-demo`, etc.) tell a different story in `copy` and README, but the **catalog cards** still read like a restaurant stack — hiding creator weekly-reservation positioning.
+
+**Phase 2 scope (planned implementation):** Same shell and `data-module` ids; engine applies optional **`modulesCopy`** onto each visible module card. Deeper routable surfaces (`demoData`, hash routes) remain later within Phase 2+.
+
 | Module id | Surface | Demo behavior |
 |-----------|---------|---------------|
 | `ordering` | Menu, cart, checkout stub | `demoData.menu`, WhatsApp fallback |
@@ -666,6 +673,124 @@ Current HTML module cards map to future routable product modules. **Phase 2** in
 | `kitchen` | Order queue UI | Mock status stream |
 
 Shell: in-page nav or hash routes; `#modules` remains the module **catalog** section until routes exist.
+
+#### Phase 2 — Client-branded module surfaces (specification)
+
+##### 1. Why this is needed
+
+| Issue | Detail |
+|-------|--------|
+| **Generic shell copy** | HTML module cards describe product capabilities in neutral/restaurant language. |
+| **Vertical mismatch** | `food-creator-demo` (Sakina Kitchen) frames ordering as *weekly reservations*, qrMenu as *weekly menu calendar*, kitchen as *production planning* — generic *Online Ordering* / *QR Menu* undermines the demo. |
+| **Split story today** | Hero and section copy come from `CLIENT_CONFIG.copy`; module **cards** do not — operators must explain the gap in README. |
+| **Factory goal** | One engine, many verticals; card text must be **configurable per client** without forking HTML or duplicating `engine/`. |
+
+##### 2. Future config shape
+
+**Top-level optional field:** `modulesCopy` on `window.CLIENT_CONFIG`.
+
+**Shape:** object keyed by **module id** (same keys as `modules`). Each value:
+
+| Field | Type | Required when entry present | Description |
+|-------|------|----------------------------|-------------|
+| `title` | string | **Yes** (per key) | Card headline (replaces HTML default for that module). |
+| `body` | string | **Yes** (per key) | Card description paragraph. |
+
+**Module ids (fixed):** `ordering`, `qrMenu`, `dashboard`, `loyalty`, `whatsapp`, `kitchen`.
+
+**Example (canonical reference for `food-creator-demo` when implemented):**
+
+```js
+modulesCopy: {
+  ordering: {
+    title: "Weekly Reservations",
+    body: "Let your audience reserve selected dishes before production starts."
+  },
+  qrMenu: {
+    title: "Weekly Menu Calendar",
+    body: "Show Monday-to-Friday dishes in one clear creator menu."
+  },
+  kitchen: {
+    title: "Production Planning",
+    body: "Know how many portions to prepare each day."
+  },
+  whatsapp: {
+    title: "Reservation Confirmation",
+    body: "Confirm orders and remind customers before pickup."
+  },
+  loyalty: {
+    title: "Audience Comeback",
+    body: "Bring followers back for next week’s menu."
+  },
+  dashboard: {
+    title: "Creator Dashboard",
+    body: "Track reservations, sold-out days, pickup and delivery windows."
+  }
+}
+```
+
+**Rules:**
+
+- `modulesCopy` is **optional** on the whole config.
+- Keys must be **known module ids**; unknown keys → future **`[VELORIQ:warn]`** (non-blocking).
+- **`copy.modulesSection`** stays separate (section label/title/description above the card grid).
+- **No preset merge** — bundle or root config supplies `modulesCopy` explicitly when used.
+- **No asset wiring** — text only.
+
+**Future DOM contract (implementation note, not built yet):** Each `[data-module="<id>"]` card exposes predictable hooks (e.g. `.module-card__title`, `.module-card__body`) or uses existing headings/paragraphs; `engine/engine.js` writes `modulesCopy[id].title` / `.body` when present.
+
+##### 3. Fallback behavior
+
+| Condition | Card title + body source |
+|-----------|--------------------------|
+| No `modulesCopy` on config | **HTML shell** generic copy (current behavior for all existing clients) |
+| `modulesCopy` present but **no entry** for module id | **HTML shell** generic copy for that card |
+| Entry present but **`title` or `body` missing** | **HTML shell** for the missing field only; apply the field that is present (future engine) |
+| Module **disabled** (`modules[id] === false`) | Card hidden; `modulesCopy` for that id **ignored** |
+| Invalid / empty strings | Treat as missing → **HTML shell** fallback |
+
+**Compatibility guarantee:** Omitting `modulesCopy` must **not** change validation outcome, module visibility, or WhatsApp behavior (Phase 0 charter unchanged).
+
+##### 4. Food creator example (`food-creator-demo`)
+
+First bundle targeted for `modulesCopy` after implementation. Maps generic shell language → creator-led framing (see §2 example block).
+
+| Generic shell (today) | `modulesCopy` (planned) |
+|-----------------------|-------------------------|
+| Online Ordering | Weekly Reservations |
+| QR Menu | Weekly Menu Calendar |
+| Kitchen | Production Planning |
+| WhatsApp module card | Reservation Confirmation |
+| Loyalty | Audience Comeback |
+| Dashboard | Creator Dashboard |
+
+Preview unchanged: `/?client=food-creator-demo`. README already documents module framing; `modulesCopy` will align **visible cards** with that story.
+
+##### 5. Migration rules
+
+| Rule | Detail |
+|------|--------|
+| **Existing bundles** | `restaurant-demo`, `beauty-demo`, `wellness-demo`, `mr-shawarma`, `veloriq-template`, root config — **no required change**; they keep HTML generic cards until an operator adds `modulesCopy`. |
+| **Opt-in only** | Add `modulesCopy` per client when branded cards are worth the maintenance. |
+| **Full grid optional** | May supply all six keys or only mismatched modules; partial objects per key follow §3 field-level fallback. |
+| **Do not edit HTML per client** | Never duplicate `index.html` per vertical; overrides live in config only. |
+| **Config edit timing** | Bundle `client.config.js` updates happen in a **later commit** after engine support — not in this spec step. |
+| **Presets** | Future `presets/food_creator` may **suggest** default `modulesCopy`; still **no runtime preset merge** until loader/build implements it. |
+| **Prospecting Factory** | Generator may emit `modulesCopy` from vertical templates when built — optional field. |
+
+##### 6. What is NOT implemented yet
+
+| Item | Status |
+|------|--------|
+| `engine/engine.js` reads `modulesCopy` | **No** |
+| `index.html` selector / hook changes | **No** |
+| Validation for `modulesCopy` shape | **No** (planned: warn on unknown keys, incomplete entries) |
+| Any `clients/*/client.config.js` changes | **No** — including `food-creator-demo` |
+| Preset merge of `modulesCopy` | **No** |
+| `demoData`, module routes, backends | **No** — separate Phase 2+ / Phase 3+ work |
+| Asset wiring | **No** |
+
+**Stable commit reference:** `7d63d4a` — this spec does not change runtime behavior.
 
 ### Phase 3 — Industry demo packs
 
@@ -707,4 +832,5 @@ Shell: in-page nav or hash routes; `#modules` remains the module **catalog** sec
 - Client maintenance system — factory system (post Phase 1)
 - Prospecting Factory spec (Maps intake → bundle) — **documented** (`1d012d3`); generator, API, CRM — **not implemented**
 - Prospecting and lead generation system — factory system (post Phase 1; spec started)
+- Phase 2 `modulesCopy` (client-branded module card text) — **documented** (`7d63d4a`); engine apply + bundle config — **not implemented**
 - Real backend not yet implemented

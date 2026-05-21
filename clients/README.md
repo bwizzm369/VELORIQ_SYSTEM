@@ -4,7 +4,67 @@ VELORIQ factory layout: **one shared engine**, **one bundle per client**. Each b
 
 **This document is convention only** — no runtime, loader, or preset-merge changes. Behavior is unchanged from commit `69259e7` (bundle docs); asset strategy adds rules only — still no wiring.
 
-Full technical contract: **`PROJECT_MAP.md`** → **PHASE 1 — CLIENT BUNDLE SYSTEM** and **Asset Isolation Strategy**.
+Full technical contract: **`PROJECT_MAP.md`** → **PHASE 1 — CLIENT BUNDLE SYSTEM**, **Asset Isolation Strategy**, and **Phase 2 — Client-branded module surfaces**.
+
+---
+
+## Phase 2 — modulesCopy (spec only)
+
+**Status:** Documented at stable commit **`7d63d4a`**. **Not** in any `client.config.js` yet. **No** engine changes.
+
+### Why
+
+Module cards in the shared HTML shell still say generic names like *Online Ordering* and *QR Menu*. For **`food-creator-demo`** (Sakina Kitchen), that hides weekly reservations, production planning, and creator positioning already described in bundle `copy` and README.
+
+### Future optional field
+
+Add to `window.CLIENT_CONFIG` when engine supports it:
+
+```js
+modulesCopy: {
+  ordering: { title: "...", body: "..." },
+  qrMenu:   { title: "...", body: "..." },
+  kitchen:  { title: "...", body: "..." },
+  whatsapp: { title: "...", body: "..." },
+  loyalty:  { title: "...", body: "..." },
+  dashboard:{ title: "...", body: "..." }
+}
+```
+
+Keys = module ids (`ordering`, `qrMenu`, `dashboard`, `loyalty`, `whatsapp`, `kitchen`). Each entry needs **`title`** and **`body`** strings.
+
+### Fallback
+
+| Situation | Result |
+|-----------|--------|
+| No `modulesCopy` | Generic HTML card text (today’s behavior) |
+| Missing key for a module | Generic HTML for that card |
+| Missing `title` or `body` on an entry | Generic HTML for that field |
+
+Existing demos (`restaurant-demo`, `beauty-demo`, etc.) **unchanged** until you add `modulesCopy`.
+
+### Reference: food-creator-demo (when implemented)
+
+| Module | title | body (short) |
+|--------|-------|----------------|
+| ordering | Weekly Reservations | Reserve dishes before production |
+| qrMenu | Weekly Menu Calendar | Mon–Fri creator menu |
+| kitchen | Production Planning | Portions per day |
+| whatsapp | Reservation Confirmation | Confirm + remind before pickup |
+| loyalty | Audience Comeback | Next week’s menu |
+| dashboard | Creator Dashboard | Reservations, sold-out, pickup/delivery windows |
+
+Full strings: **`PROJECT_MAP.md`** → Phase 2 — Client-branded module surfaces §2.
+
+### Migration
+
+- Opt-in per bundle; no required updates to current configs.
+- Do not fork `index.html` per client.
+- `copy.modulesSection` remains the **section** intro; `modulesCopy` is **per card**.
+
+### Not implemented yet
+
+Engine apply, HTML hooks, validation, preset merge, `food-creator-demo` config edit.
 
 ---
 
