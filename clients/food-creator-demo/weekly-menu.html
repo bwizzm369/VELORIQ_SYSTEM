@@ -599,13 +599,136 @@
       margin: 1rem 0;
     }
 
+    .status-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .status-badge.pending_payment {
+      background: rgba(200, 169, 107, 0.2);
+      color: #d4a96b;
+      border: 1px solid rgba(212, 169, 107, 0.35);
+    }
+
+    .status-badge.paid {
+      background: rgba(143, 184, 168, 0.2);
+      color: var(--success);
+      border: 1px solid rgba(143, 184, 168, 0.35);
+    }
+
+    .status-badge.cancelled,
+    .status-badge.payment_failed {
+      background: rgba(107, 101, 96, 0.25);
+      color: var(--sold);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .paypal-panel .order-summary {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .paypal-panel .order-summary strong {
+      color: var(--text);
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .paypal-mock {
+      background: #f5f5f0;
+      color: #1a1a1a;
+      border-radius: var(--radius-sm);
+      padding: 1.25rem 1rem;
+      margin-bottom: 1.1rem;
+      text-align: center;
+    }
+
+    .paypal-mock .paypal-brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #003087;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .paypal-mock .paypal-amount {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 0.5rem 0;
+    }
+
+    .paypal-mock .paypal-note {
+      font-size: 0.72rem;
+      color: #555;
+    }
+
+    .processing-panel {
+      text-align: center;
+      padding: 2rem 0.5rem;
+    }
+
+    .processing-panel .spinner {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 1rem;
+      border: 3px solid var(--bg-elevated);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .failed-panel {
+      text-align: center;
+    }
+
+    .failed-panel .fail-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: rgba(107, 101, 96, 0.3);
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .failed-panel h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .failed-panel p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
     .hidden {
       display: none !important;
     }
   </style>
 </head>
 <body>
-  <p class="prototype-banner"><strong>Demo only — no reservation is saved.</strong> · Sales MVP · no payments · in-browser preview only</p>
+  <p class="prototype-banner"><strong>Demo only — PayPal payment is simulated.</strong> No real payment is made · nothing is saved</p>
 
   <div class="wrap">
     <header class="brand">
@@ -741,7 +864,7 @@
           Sakina Kitchen · WhatsApp
         </div>
         <div class="wa-bubble" id="wa-static-bubble">
-          Tap Reserve on a dish to preview confirmation — demo only, nothing is saved.
+          Reserve a dish, pay with simulated PayPal, then see your confirmation here — demo only.
         </div>
         <p class="wa-time">Preview · not sent</p>
       </div>
@@ -750,7 +873,7 @@
     <section class="cta-final" aria-labelledby="cta-heading">
       <h3 id="cta-heading" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;">Reserve</h3>
       <button type="button" class="btn btn-primary" id="cta-scroll-reserve">Reserve before the menu closes</button>
-      <p>Demo only — no reservation is saved · no payment on this page</p>
+      <p>PayPal checkout is simulated on this page · no real payment</p>
     </section>
 
     <footer class="note">
@@ -769,7 +892,7 @@
       </div>
 
       <div class="modal-body">
-        <p class="modal-disclaimer">Demo only — no reservation is saved.</p>
+        <p class="modal-disclaimer" id="modal-disclaimer-top">Demo only — PayPal payment is simulated. No real payment is made.</p>
 
         <div id="modal-form-panel">
           <form id="reserve-form" novalidate>
@@ -802,17 +925,40 @@
             </div>
 
             <div class="modal-actions">
-              <button type="submit" class="btn btn-primary">Confirm reservation (demo)</button>
+              <button type="submit" class="btn btn-primary">Continue to PayPal</button>
               <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
             </div>
           </form>
         </div>
 
+        <div id="modal-paypal-panel" class="paypal-panel hidden">
+          <span class="status-badge pending_payment" id="paypal-status-badge">pending_payment</span>
+          <div class="order-summary" id="paypal-order-summary"></div>
+          <div class="paypal-mock">
+            <div class="paypal-brand">PayPal</div>
+            <p class="paypal-note">Simulated checkout · PayPal only (no card, no bank transfer)</p>
+            <p class="paypal-amount" id="paypal-amount">€0.00</p>
+            <p class="paypal-note">Reservation is not confirmed until payment succeeds.</p>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="btn-paypal-success">Simulate PayPal Success</button>
+            <button type="button" class="btn btn-secondary" id="btn-paypal-fail">Simulate payment failed</button>
+            <button type="button" class="btn btn-secondary" id="btn-paypal-cancel">Cancel payment</button>
+          </div>
+        </div>
+
+        <div id="modal-processing-panel" class="processing-panel hidden">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Processing with PayPal…</p>
+          <p class="paypal-note" style="color:var(--text-muted);font-size:0.8rem;margin-top:0.5rem;">Demo only</p>
+        </div>
+
         <div id="modal-confirm-panel" class="confirm-panel hidden">
+          <span class="status-badge paid">paid</span>
           <div class="check" aria-hidden="true">✓</div>
-          <h3>Reservation preview</h3>
+          <h3>Reservation confirmed</h3>
           <p class="confirm-detail" id="confirm-detail"></p>
-          <p class="modal-disclaimer">Demo only — no reservation is saved.</p>
+          <p class="modal-disclaimer">Paid via simulated PayPal · demo only — not saved to a server.</p>
           <div class="wa-preview">
             <div class="wa-header">
               <span class="wa-dot" aria-hidden="true"></span>
@@ -823,6 +969,18 @@
           </div>
           <div class="modal-actions">
             <button type="button" class="btn btn-primary" id="modal-done">Back to menu</button>
+          </div>
+        </div>
+
+        <div id="modal-failed-panel" class="failed-panel hidden">
+          <span class="status-badge payment_failed" id="failed-status-badge">payment_failed</span>
+          <div class="fail-icon" aria-hidden="true">×</div>
+          <h3 id="failed-title">Payment not completed</h3>
+          <p id="failed-detail">Your reservation was not confirmed. Portions were not reserved.</p>
+          <p class="modal-disclaimer">Demo only — simulated PayPal · no real charge.</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="failed-retry">Try again</button>
+            <button type="button" class="btn btn-secondary" id="failed-close">Close</button>
           </div>
         </div>
       </div>
@@ -842,6 +1000,12 @@
         friday: ["Fri 19:00–21:30 local", "Fri 20:00 delivery slot"]
       };
 
+      var UNIT_PRICE = {
+        monday: 14,
+        thursday: 12,
+        friday: 16
+      };
+
       var production = {
         monday: 13,
         thursday: 12,
@@ -851,16 +1015,28 @@
 
       var activeDishId = null;
       var fulfillment = "pickup";
+      var pendingReservation = null;
 
       var overlay = document.getElementById("modal-overlay");
       var formPanel = document.getElementById("modal-form-panel");
+      var paypalPanel = document.getElementById("modal-paypal-panel");
+      var processingPanel = document.getElementById("modal-processing-panel");
       var confirmPanel = document.getElementById("modal-confirm-panel");
+      var failedPanel = document.getElementById("modal-failed-panel");
       var reserveForm = document.getElementById("reserve-form");
       var qtySelect = document.getElementById("qty");
       var windowSelect = document.getElementById("window");
       var windowLabel = document.getElementById("window-label");
       var modalDishMeta = document.getElementById("modal-dish-meta");
       var modalTitle = document.getElementById("modal-title");
+
+      var panels = [formPanel, paypalPanel, processingPanel, confirmPanel, failedPanel];
+
+      function showPanel(panel) {
+        panels.forEach(function (p) {
+          p.classList.toggle("hidden", p !== panel);
+        });
+      }
 
       function getCard(dishId) {
         return document.querySelector('.menu-card[data-dish-id="' + dishId + '"]');
@@ -927,13 +1103,14 @@
         }
       }
 
-      function populateQty(maxLeft) {
+      function populateQty(maxLeft, unit) {
         qtySelect.innerHTML = "";
         var limit = Math.min(maxLeft, 5);
+        var label = unit === "boxes" ? "box" : "portion";
         for (var i = 1; i <= limit; i++) {
           var opt = document.createElement("option");
           opt.value = String(i);
-          opt.textContent = i === 1 ? "1 portion" : i + " portions";
+          opt.textContent = i === 1 ? "1 " + label : i + " " + label + "s";
           qtySelect.appendChild(opt);
         }
       }
@@ -971,14 +1148,14 @@
 
         modalTitle.textContent = "Reserve · " + state.dish;
         modalDishMeta.textContent = state.day + " · " + state.dish;
-        populateQty(state.left);
+        populateQty(state.left, state.unit);
         populateWindows(dishId, "pickup");
 
         document.getElementById("name").value = "";
         document.getElementById("phone").value = "";
 
-        formPanel.classList.remove("hidden");
-        confirmPanel.classList.add("hidden");
+        pendingReservation = null;
+        showPanel(formPanel);
         overlay.classList.add("open");
         overlay.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
@@ -989,36 +1166,95 @@
         overlay.setAttribute("aria-hidden", "true");
         document.body.classList.remove("modal-open");
         activeDishId = null;
+        pendingReservation = null;
       }
 
-      function buildWaMessage(state, qty, win, name, phone, type) {
+      function buildWaMessage(state, qty, win, name, phone, type, paid) {
         var who = name.trim() ? name.trim() : "Guest";
-        var line = "Hi " + who + "! Sakina Kitchen: ";
-        line += qty + "× " + state.dish + " (" + state.day + "). ";
-        line += (type === "delivery" ? "Delivery" : "Pickup") + " · " + win + ". ";
-        if (phone.trim()) line += "We'll reach you at " + phone.trim() + ". ";
-        line += "Demo confirmation only — not a real booking.";
-        return line;
+        if (paid) {
+          var pickupLine = (type === "delivery" ? "Delivery" : "Pickup") + " · " + win;
+          return "Hi " + who + "! Your reservation is confirmed. " + pickupLine + ". Sakina Kitchen · paid (demo).";
+        }
+        return "Tap Reserve and complete simulated PayPal to preview confirmation.";
       }
 
-      function applyReservation(dishId, qty, win, name, phone, type) {
+      function formatAmount(cents) {
+        return "€" + (cents / 100).toFixed(2);
+      }
+
+      function showPaypalPanel(pending) {
+        var card = getCard(pending.dishId);
+        var state = getDishState(card);
+        var unitPrice = UNIT_PRICE[pending.dishId] || 14;
+        var totalCents = unitPrice * pending.qty * 100;
+
+        pending.amountCents = totalCents;
+        pending.status = "pending_payment";
+
+        document.getElementById("paypal-status-badge").textContent = "pending_payment";
+        document.getElementById("paypal-status-badge").className = "status-badge pending_payment";
+        document.getElementById("paypal-amount").textContent = formatAmount(totalCents);
+        document.getElementById("paypal-order-summary").innerHTML =
+          "<strong>" + pending.qty + "× " + state.dish + "</strong>" +
+          state.day + " · " + (pending.type === "delivery" ? "Delivery" : "Pickup") + "<br>" +
+          pending.win + (pending.name.trim() ? "<br>" + pending.name.trim() : "") +
+          "<br><span style=\"color:var(--accent)\">Pay with PayPal to confirm</span>";
+
+        modalTitle.textContent = "Pay with PayPal";
+        showPanel(paypalPanel);
+      }
+
+      function showFailed(status, title, detail) {
+        var badge = document.getElementById("failed-status-badge");
+        badge.textContent = status;
+        badge.className = "status-badge " + status;
+        document.getElementById("failed-title").textContent = title;
+        document.getElementById("failed-detail").textContent = detail;
+        modalTitle.textContent = status === "cancelled" ? "Payment cancelled" : "Payment failed";
+        showPanel(failedPanel);
+        pendingReservation = null;
+      }
+
+      function applyReservationAfterPayment(pending) {
+        var dishId = pending.dishId;
         var card = getCard(dishId);
         var state = getDishState(card);
+        var qty = pending.qty;
+
+        if (state.left < qty) {
+          showFailed(
+            "payment_failed",
+            "Not enough portions left",
+            "Someone else may have reserved the last portions. Nothing was charged (demo)."
+          );
+          return;
+        }
+
         var newLeft = Math.max(0, state.left - qty);
         card.dataset.left = String(newLeft);
         updatePortionsDisplay(card);
-        updateProduction(dishId, qty, type === "delivery");
+        updateProduction(dishId, qty, pending.type === "delivery");
 
-        var msg = buildWaMessage(state, qty, win, name, phone, type);
+        var msg = buildWaMessage(state, qty, pending.win, pending.name, pending.phone, pending.type, true);
         document.getElementById("confirm-wa-bubble").textContent = msg;
         document.getElementById("wa-static-bubble").textContent = msg;
         document.getElementById("confirm-detail").textContent =
           qty + "× " + state.dish + " · " + state.day + " · " +
-          (type === "delivery" ? "Delivery" : "Pickup") + " · " + win +
-          (name.trim() ? " · " + name.trim() : "");
+          (pending.type === "delivery" ? "Delivery" : "Pickup") + " · " + pending.win +
+          (pending.name.trim() ? " · " + pending.name.trim() : "") + " · PayPal (simulated)";
 
-        formPanel.classList.add("hidden");
-        confirmPanel.classList.remove("hidden");
+        modalTitle.textContent = "Confirmed";
+        pendingReservation = null;
+        showPanel(confirmPanel);
+      }
+
+      function runSimulatedPaypalSuccess() {
+        if (!pendingReservation) return;
+        showPanel(processingPanel);
+        setTimeout(function () {
+          if (!pendingReservation) return;
+          applyReservationAfterPayment(pendingReservation);
+        }, 1400);
       }
 
       document.querySelectorAll(".btn-reserve").forEach(function (btn) {
@@ -1048,12 +1284,50 @@
         e.preventDefault();
         if (!activeDishId) return;
         var card = getCard(activeDishId);
+        var state = getDishState(card);
         var qty = parseInt(qtySelect.value, 10) || 1;
-        var win = windowSelect.value;
-        var name = document.getElementById("name").value;
-        var phone = document.getElementById("phone").value;
-        applyReservation(activeDishId, qty, win, name, phone, fulfillment);
+        if (qty > state.left) {
+          alert("Only " + state.left + " left for this dish (demo).");
+          return;
+        }
+        pendingReservation = {
+          dishId: activeDishId,
+          qty: qty,
+          win: windowSelect.value,
+          name: document.getElementById("name").value,
+          phone: document.getElementById("phone").value,
+          type: fulfillment,
+          status: "pending_payment"
+        };
+        showPaypalPanel(pendingReservation);
       });
+
+      document.getElementById("btn-paypal-success").addEventListener("click", runSimulatedPaypalSuccess);
+
+      document.getElementById("btn-paypal-cancel").addEventListener("click", function () {
+        showFailed(
+          "cancelled",
+          "Payment cancelled",
+          "You closed PayPal without paying. Your reservation was not confirmed and portions were not reserved."
+        );
+      });
+
+      document.getElementById("btn-paypal-fail").addEventListener("click", function () {
+        showFailed(
+          "payment_failed",
+          "Payment failed",
+          "PayPal could not complete the payment (simulated). Try again or choose another dish."
+        );
+      });
+
+      document.getElementById("failed-retry").addEventListener("click", function () {
+        if (activeDishId) {
+          showPanel(formPanel);
+          modalTitle.textContent = "Reserve · " + getDishState(getCard(activeDishId)).dish;
+        }
+      });
+
+      document.getElementById("failed-close").addEventListener("click", closeModal);
 
       document.getElementById("modal-close").addEventListener("click", closeModal);
       document.getElementById("modal-cancel").addEventListener("click", closeModal);

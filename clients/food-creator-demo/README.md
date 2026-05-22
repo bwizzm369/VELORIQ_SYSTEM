@@ -87,8 +87,18 @@ http://localhost:<port>/clients/food-creator-demo/weekly-menu.html
 
 | Phase | Status | Behavior |
 |-------|--------|----------|
-| **Static / browser demo** | **Current** | Reserve modal, fake WhatsApp preview, portions/stats change **in memory only** — nothing saved. |
-| **V1 Supabase + PayPal** | **Planned — not implemented** | Reserve → **Pay with PayPal** → `paid` confirmation; portions drop **only after payment**. See **V1 plan** below. |
+| **Weekly Menu MVP (browser)** | **Current** | Reserve modal → **simulated PayPal** (`pending_payment` → `paid` / `cancelled` / `payment_failed`) → confirmation; portions & production stats update **in memory only** after **PayPal success** — nothing saved to a server. |
+| **V1 Supabase + PayPal** | **Planned — not implemented** | Real Supabase persistence + PayPal sandbox/live API. See **V1 plan** below. |
+
+**Weekly Menu MVP flow (current):**
+
+1. Tap **Reserve** on a dish  
+2. Quantity, pickup/delivery, window, name, phone  
+3. **Continue to PayPal** → `pending_payment` (simulated — **no real payment**)  
+4. **Simulate PayPal Success** → `paid` → portions decrease, production stats update, WhatsApp preview  
+5. **Cancel** or **Simulate payment failed** → no confirmation, portions unchanged  
+
+Disclaimer on page: *Demo only — PayPal payment is simulated. No real payment is made.*
 
 **Planned creator dashboard (V1):**
 
@@ -198,7 +208,7 @@ Refunds, subscriptions, marketplace payouts, creator commissions, multi-vendor s
 | Item | Status |
 |------|--------|
 | Backend / APIs | **No** (Supabase V1 **planned**, not built) |
-| Payments / checkout | **No** today — V1 **PayPal only** (sandbox → live) |
+| Payments / checkout | **Simulated PayPal only** on `weekly-menu.html` — V1 real PayPal + Supabase pending |
 | Real reservation or portion limits | **No** today — V1: **paid-only** remaining counts |
 | Asset wiring (`assets/`) | **No** — `.gitkeep` scaffold only |
 | Preset merge from `presets/` | **No** — self-contained config |
