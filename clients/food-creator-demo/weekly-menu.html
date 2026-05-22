@@ -60,6 +60,77 @@
       color: var(--accent);
     }
 
+    .lang-switcher {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 1rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .lang-btn {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+      border-color: rgba(224, 122, 79, 0.35);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-2);
+      border-color: rgba(224, 122, 79, 0.45);
+    }
+
+    html[dir="rtl"] body {
+      text-align: right;
+    }
+
+    html[dir="rtl"] header.brand,
+    html[dir="rtl"] .modal-header,
+    html[dir="rtl"] .stat-row,
+    html[dir="rtl"] .week-option,
+    html[dir="rtl"] .fulfillment-toggle,
+    html[dir="rtl"] .modal-actions,
+    html[dir="rtl"] .hero .pill-row {
+      flex-direction: row-reverse;
+    }
+
+    html[dir="rtl"] .card-visual {
+      justify-content: flex-end;
+    }
+
+    html[dir="rtl"] .flow-steps .arrow::before {
+      content: "←";
+    }
+
+    html[dir="rtl"] .flow-steps .arrow {
+      font-size: 0;
+    }
+
+    html[dir="rtl"] .field label,
+    html[dir="rtl"] .prep-desc,
+    html[dir="rtl"] .section-intro {
+      text-align: right;
+    }
+
+    html[dir="rtl"] .lang-switcher {
+      flex-direction: row-reverse;
+    }
+
     .wrap {
       max-width: 440px;
       margin: 0 auto;
@@ -986,81 +1057,88 @@
   </style>
 </head>
 <body>
-  <p class="prototype-banner"><strong>Demo only — PayPal payment is simulated.</strong> No real payment is made · nothing is saved</p>
+  <p class="prototype-banner" data-i18n-html="banner"></p>
+
+  <nav class="lang-switcher" aria-label="Language">
+    <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+    <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">AR</button>
+    <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+  </nav>
 
   <div class="wrap">
     <header class="brand">
       <div class="brand-mark" aria-hidden="true">S</div>
       <div>
-        <h1>Sakina Kitchen</h1>
-        <p>Homemade · weekly · limited portions</p>
+        <h1 data-i18n="brandName">Sakina Kitchen</h1>
+        <p data-i18n="brandTagline">Homemade · weekly · limited portions</p>
       </div>
     </header>
 
     <section class="hero" aria-labelledby="hero-title">
-      <p class="hero-eyebrow">Sakina Kitchen · Next week</p>
-      <h2 id="hero-title">Reserve <span class="hero-accent">homemade meals</span> before she cooks</h2>
-      <p class="subtitle">
+      <p class="hero-eyebrow" data-i18n="hero.eyebrow">Sakina Kitchen · Next week</p>
+      <h2 id="hero-title" data-i18n-html="hero.title">Reserve <span class="hero-accent">homemade meals</span> before she cooks</h2>
+      <p class="subtitle" data-i18n="hero.subtitle">
         Limited portions each day. Pickup-first — optional delivery windows on select days.
         Pay with simulated PayPal to confirm; reservations close Sunday 20:00.
       </p>
       <div class="pill-row">
-        <span class="pill accent">Menu open</span>
-        <span class="pill">Pickup-first</span>
-        <span class="pill">PayPal · demo</span>
+        <span class="pill accent" data-i18n="hero.pillOpen">Menu open</span>
+        <span class="pill" data-i18n="hero.pillPickup">Pickup-first</span>
+        <span class="pill" data-i18n="hero.pillPaypal">PayPal · demo</span>
       </div>
     </section>
 
     <section aria-labelledby="menu-heading">
-      <h3 id="menu-heading">This week’s menu</h3>
-      <p class="section-intro">Reserve open days below — Wednesday is Sakina’s calm prep &amp; sourcing rhythm before weekend dishes.</p>
+      <h3 id="menu-heading" data-i18n="menu.heading">This week’s menu</h3>
+      <p class="section-intro" data-i18n="menu.intro">Reserve open days below — Wednesday is Sakina’s calm prep &amp; sourcing rhythm before weekend dishes.</p>
 
       <article class="menu-card" data-dish-id="monday" data-day="Monday" data-dish="Fish Pastilla" data-left="12" data-max="25" data-unit="portions">
-        <div class="card-visual card-visual--monday" aria-hidden="true"><span class="day-badge">Monday</span></div>
+        <div class="card-visual card-visual--monday" aria-hidden="true"><span class="day-badge" data-i18n-day="monday">Monday</span></div>
         <div class="card-body">
-          <h4>Fish Pastilla</h4>
+          <h4 data-i18n-dish="monday">Fish Pastilla</h4>
           <div class="meta-row">
             <span class="meta-chip portions" data-portions-el><strong>12</strong> / 25 left</span>
             <span class="meta-chip">18:00–20:00</span>
           </div>
-          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="monday">Reserve</button>
+          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="monday" data-i18n="btn.reserve">Reserve</button>
         </div>
       </article>
 
       <article class="menu-card sold-out" data-dish-id="tuesday" data-day="Tuesday" data-dish="Chicken Tajine" data-left="0" data-max="25" data-unit="portions" data-sold-out="true">
-        <div class="card-visual card-visual--tuesday" aria-hidden="true"><span class="day-badge">Tuesday</span></div>
+        <div class="card-visual card-visual--tuesday" aria-hidden="true"><span class="day-badge" data-i18n-day="tuesday">Tuesday</span></div>
         <div class="card-body">
-          <h4>Chicken Tajine</h4>
+          <h4 data-i18n-dish="tuesday">Chicken Tajine</h4>
           <div class="meta-row">
             <span class="meta-chip portions sold" data-portions-el>Sold out</span>
             <span class="meta-chip">18:00–20:00</span>
           </div>
-          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="tuesday" disabled>Sold out</button>
+          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="tuesday" disabled data-i18n="btn.soldOut">Sold out</button>
         </div>
       </article>
 
       <div class="day-flow-divider" aria-hidden="true"></div>
 
-      <article class="menu-card menu-card--prep" aria-label="Wednesday — kitchen prep day">
+      <article class="menu-card menu-card--prep" data-i18n-aria="prep.ariaLabel" aria-label="Wednesday — kitchen prep day">
         <div class="card-visual card-visual--wednesday" aria-hidden="true">
-          <span class="day-badge">Wednesday</span>
+          <span class="day-badge" data-i18n-day="wednesday">Wednesday</span>
         </div>
         <div class="card-body">
-          <h4>Fresh Prep &amp; Ingredient Sourcing</h4>
-          <p class="prep-desc">
+          <h4 data-i18n="prep.title">Fresh Prep &amp; Ingredient Sourcing</h4>
+          <p class="prep-desc" data-i18n="prep.desc">
             Sakina prepares sauces, fresh herbs, handmade mixes, and ingredient sourcing before Thursday production.
           </p>
           <div class="meta-row">
-            <span class="meta-chip">Fresh herbs</span>
-            <span class="meta-chip">Homemade sauces</span>
-            <span class="meta-chip">Prep day</span>
+            <span class="meta-chip" data-i18n="prep.chipHerbs">Fresh herbs</span>
+            <span class="meta-chip" data-i18n="prep.chipSauces">Homemade sauces</span>
+            <span class="meta-chip" data-i18n="prep.chipDay">Prep day</span>
           </div>
           <div class="prep-status">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 3c-1.5 2-4 2.5-4 6a4 4 0 0 0 8 0c0-3.5-2.5-4-4-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
               <path d="M8 14h8l1 7H7l1-7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
             </svg>
-            Kitchen preparation in progress
+            <span data-i18n="prep.status">Kitchen preparation in progress</span>
           </div>
         </div>
       </article>
@@ -1068,67 +1146,67 @@
       <div class="day-flow-divider" aria-hidden="true"></div>
 
       <article class="menu-card" data-dish-id="thursday" data-day="Thursday" data-dish="Pistachio Dessert Box" data-left="8" data-max="20" data-unit="boxes">
-        <div class="card-visual card-visual--thursday" aria-hidden="true"><span class="day-badge">Thursday</span></div>
+        <div class="card-visual card-visual--thursday" aria-hidden="true"><span class="day-badge" data-i18n-day="thursday">Thursday</span></div>
         <div class="card-body">
-          <h4>Pistachio Dessert Box</h4>
+          <h4 data-i18n-dish="thursday">Pistachio Dessert Box</h4>
           <div class="meta-row">
             <span class="meta-chip portions" data-portions-el><strong>8</strong> / 20 left</span>
             <span class="meta-chip">17:00–19:00</span>
           </div>
-          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="thursday">Reserve dessert</button>
+          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="thursday" data-i18n="btn.reserveDessert">Reserve dessert</button>
         </div>
       </article>
 
       <article class="menu-card" data-dish-id="friday" data-day="Friday" data-dish="Couscous Royal" data-left="15" data-max="30" data-unit="portions">
-        <div class="card-visual card-visual--friday" aria-hidden="true"><span class="day-badge">Friday</span></div>
+        <div class="card-visual card-visual--friday" aria-hidden="true"><span class="day-badge" data-i18n-day="friday">Friday</span></div>
         <div class="card-body">
-          <h4>Couscous Royal</h4>
+          <h4 data-i18n-dish="friday">Couscous Royal</h4>
           <div class="meta-row">
             <span class="meta-chip portions" data-portions-el><strong>15</strong> / 30 left</span>
             <span class="meta-chip">18:00–20:30</span>
           </div>
-          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="friday">Reserve</button>
+          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="friday" data-i18n="btn.reserve">Reserve</button>
         </div>
       </article>
     </section>
 
     <section aria-labelledby="week-choice-heading">
-      <h3 id="week-choice-heading">Choose your week</h3>
+      <h3 id="week-choice-heading" data-i18n="week.heading">Choose your week</h3>
       <div class="week-options" id="week-options">
         <div class="week-option" data-week="one" role="button" tabindex="0">
           <span class="radio" aria-hidden="true"></span>
           <div>
-            <strong>Reserve one dish</strong>
-            <span>Pick a single day &amp; meal</span>
+            <strong data-i18n="week.oneTitle">Reserve one dish</strong>
+            <span data-i18n="week.oneDesc">Pick a single day &amp; meal</span>
           </div>
         </div>
         <div class="week-option selected" data-week="two" role="button" tabindex="0">
           <span class="radio" aria-hidden="true"></span>
           <div>
-            <strong>Reserve 2 days</strong>
-            <span>Most popular with regulars</span>
+            <strong data-i18n="week.twoTitle">Reserve 2 days</strong>
+            <span data-i18n="week.twoDesc">Most popular with regulars</span>
           </div>
         </div>
         <div class="week-option" data-week="full" role="button" tabindex="0">
           <span class="radio" aria-hidden="true"></span>
           <div>
-            <strong>Reserve full week</strong>
-            <span>All available days · best value</span>
+            <strong data-i18n="week.fullTitle">Reserve full week</strong>
+            <span data-i18n="week.fullDesc">All available days · best value</span>
           </div>
         </div>
         <div class="week-option" data-week="dessert" role="button" tabindex="0">
           <span class="radio" aria-hidden="true"></span>
           <div>
-            <strong>Dessert only</strong>
-            <span>Thursday box · no main course</span>
+            <strong data-i18n="week.dessertTitle">Dessert only</strong>
+            <span data-i18n="week.dessertDesc">Thursday box · no main course</span>
           </div>
         </div>
       </div>
     </section>
 
     <section aria-labelledby="community-heading">
-      <h3 id="community-heading">Community</h3>
-      <h4 class="community-title">What should Sakina cook next week?</h4>
+      <h3 id="community-heading" data-i18n="community.heading">Community</h3>
+      <h4 class="community-title" data-i18n="community.title">What should Sakina cook next week?</h4>
       <div class="request-grid">
         <div class="request-chip" role="button" tabindex="0">Lasagna</div>
         <div class="request-chip highlight" role="button" tabindex="0">Sushi night</div>
@@ -1138,49 +1216,49 @@
     </section>
 
     <section aria-labelledby="production-heading">
-      <h3 id="production-heading">Behind the kitchen</h3>
+      <h3 id="production-heading" data-i18n="production.heading">Behind the kitchen</h3>
       <div class="dashboard-preview">
-        <p class="label">Creator view · production clarity (preview)</p>
+        <p class="label" data-i18n="production.label">Creator view · production clarity (preview)</p>
         <div class="stat-row" data-stat="monday">
-          <span>Monday · Fish Pastilla</span>
+          <span id="stat-label-monday">Monday · Fish Pastilla</span>
           <span class="value" id="stat-monday">13 reserved</span>
         </div>
         <div class="stat-row" data-stat="thursday">
-          <span>Thursday · Dessert boxes</span>
+          <span id="stat-label-thursday">Thursday · Dessert boxes</span>
           <span class="value" id="stat-thursday">12 boxes</span>
         </div>
         <div class="stat-row" data-stat="pickup">
-          <span>Pickup total</span>
+          <span data-i18n="production.pickupTotal">Pickup total</span>
           <span class="value" id="stat-pickup">28</span>
         </div>
         <div class="stat-row" data-stat="delivery">
-          <span>Delivery windows</span>
+          <span data-i18n="production.deliveryWindows">Delivery windows</span>
           <span class="value" id="stat-delivery">9</span>
         </div>
       </div>
     </section>
 
     <section aria-labelledby="wa-heading">
-      <h3 id="wa-heading">Confirmation</h3>
+      <h3 id="wa-heading" data-i18n="wa.heading">Confirmation</h3>
       <div class="wa-preview" id="wa-static-preview">
         <div class="wa-header">
           <span class="wa-dot" aria-hidden="true"></span>
-          Sakina Kitchen · WhatsApp
+          <span data-i18n="wa.header">Sakina Kitchen · WhatsApp</span>
         </div>
         <div class="wa-bubble" id="wa-static-bubble">
           Reserve a dish, pay with simulated PayPal, then see your confirmation here — demo only.
         </div>
-        <p class="wa-time">Preview · not sent</p>
+        <p class="wa-time" data-i18n="wa.previewTime">Preview · not sent</p>
       </div>
     </section>
 
     <section class="cta-final" aria-labelledby="cta-heading">
       <h3 id="cta-heading" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;">Reserve</h3>
-      <button type="button" class="btn btn-primary" id="cta-scroll-reserve">Reserve before the menu closes</button>
-      <p>PayPal checkout is simulated on this page · no real payment</p>
+      <button type="button" class="btn btn-primary" id="cta-scroll-reserve" data-i18n="cta.button">Reserve before the menu closes</button>
+      <p data-i18n="cta.note">PayPal checkout is simulated on this page · no real payment</p>
     </section>
 
-    <footer class="note">
+    <footer class="note" data-i18n="footer">
       VELORIQ food-creator-demo static MVP · not connected to the engine shell or live ordering.
     </footer>
   </div>
@@ -1193,109 +1271,109 @@
           <h2 id="modal-title">Reserve dish</h2>
           <p class="modal-dish-meta" id="modal-dish-meta">Monday · Fish Pastilla</p>
         </div>
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+        <button type="button" class="modal-close" id="modal-close" data-i18n-aria="modal.closeAria" aria-label="Close">×</button>
       </div>
 
       <div class="modal-body">
-        <p class="modal-disclaimer" id="modal-disclaimer-top">Demo only — PayPal payment is simulated. No real payment is made.</p>
+        <p class="modal-disclaimer" id="modal-disclaimer-top" data-i18n="modal.disclaimerTop">Demo only — PayPal payment is simulated. No real payment is made.</p>
 
         <div id="modal-form-panel">
           <div class="flow-steps" aria-hidden="true">
-            <span class="active">Reserve</span>
+            <span class="active" data-i18n="flow.reserve">Reserve</span>
             <span class="arrow">→</span>
-            <span>PayPal</span>
+            <span data-i18n="flow.paypal">PayPal</span>
             <span class="arrow">→</span>
-            <span>Confirmed</span>
+            <span data-i18n="flow.confirmed">Confirmed</span>
           </div>
           <form id="reserve-form" novalidate>
             <div class="field">
-              <label for="qty">Quantity</label>
+              <label for="qty" data-i18n="modal.qty">Quantity</label>
               <select id="qty" name="qty"></select>
             </div>
 
             <div class="field">
-              <label>Fulfillment</label>
-              <div class="fulfillment-toggle" role="group" aria-label="Pickup or delivery">
-                <button type="button" class="active" data-fulfillment="pickup" id="btn-pickup">Pickup</button>
-                <button type="button" data-fulfillment="delivery" id="btn-delivery">Delivery</button>
+              <label data-i18n="modal.fulfillment">Fulfillment</label>
+              <div class="fulfillment-toggle" role="group" data-i18n-aria="modal.fulfillmentAria" aria-label="Pickup or delivery">
+                <button type="button" class="active" data-fulfillment="pickup" id="btn-pickup" data-i18n="modal.pickup">Pickup</button>
+                <button type="button" data-fulfillment="delivery" id="btn-delivery" data-i18n="modal.delivery">Delivery</button>
               </div>
             </div>
 
             <div class="field">
-              <label for="window" id="window-label">Pickup window</label>
+              <label for="window" id="window-label" data-i18n="modal.pickupWindow">Pickup window</label>
               <select id="window" name="window"></select>
             </div>
 
             <div class="field">
-              <label for="name">Your name (demo)</label>
-              <input type="text" id="name" name="name" placeholder="e.g. Amina" autocomplete="name" />
+              <label for="name" data-i18n="modal.name">Your name (demo)</label>
+              <input type="text" id="name" name="name" data-i18n-placeholder="modal.namePlaceholder" placeholder="e.g. Amina" autocomplete="name" />
             </div>
 
             <div class="field">
-              <label for="phone">Phone (demo)</label>
-              <input type="tel" id="phone" name="phone" placeholder="e.g. 393000000000" autocomplete="tel" />
+              <label for="phone" data-i18n="modal.phone">Phone (demo)</label>
+              <input type="tel" id="phone" name="phone" data-i18n-placeholder="modal.phonePlaceholder" placeholder="e.g. 393000000000" autocomplete="tel" />
             </div>
 
             <div class="modal-actions">
-              <button type="submit" class="btn btn-primary">Continue to PayPal</button>
-              <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
+              <button type="submit" class="btn btn-primary" data-i18n="modal.continuePaypal">Continue to PayPal</button>
+              <button type="button" class="btn btn-secondary" id="modal-cancel" data-i18n="modal.cancel">Cancel</button>
             </div>
           </form>
         </div>
 
         <div id="modal-paypal-panel" class="paypal-panel hidden">
           <div class="flow-steps" aria-hidden="true">
-            <span class="done">Reserve</span>
+            <span class="done" data-i18n="flow.reserve">Reserve</span>
             <span class="arrow">→</span>
-            <span class="active">PayPal</span>
+            <span class="active" data-i18n="flow.paypal">PayPal</span>
             <span class="arrow">→</span>
-            <span>Confirmed</span>
+            <span data-i18n="flow.confirmed">Confirmed</span>
           </div>
           <span class="status-badge pending_payment" id="paypal-status-badge">pending_payment</span>
-          <p class="step-label">Step 2 · Pay with PayPal (simulated)</p>
+          <p class="step-label" data-i18n="modal.paypalStep">Step 2 · Pay with PayPal (simulated)</p>
           <div class="order-summary" id="paypal-order-summary"></div>
           <div class="paypal-mock">
             <div class="paypal-brand">PayPal</div>
-            <span class="sim-tag">Simulation only</span>
+            <span class="sim-tag" data-i18n="modal.simTag">Simulation only</span>
             <p class="paypal-amount" id="paypal-amount">€0.00</p>
-            <p class="paypal-note">No real charge · PayPal only · not confirmed until success</p>
+            <p class="paypal-note" data-i18n="modal.paypalNote">No real charge · PayPal only · not confirmed until success</p>
           </div>
           <div class="modal-actions">
-            <button type="button" class="btn btn-primary" id="btn-paypal-success">Simulate PayPal Success</button>
-            <button type="button" class="btn btn-secondary" id="btn-paypal-fail">Simulate payment failed</button>
-            <button type="button" class="btn btn-secondary" id="btn-paypal-cancel">Cancel payment</button>
+            <button type="button" class="btn btn-primary" id="btn-paypal-success" data-i18n="modal.simSuccess">Simulate PayPal Success</button>
+            <button type="button" class="btn btn-secondary" id="btn-paypal-fail" data-i18n="modal.simFail">Simulate payment failed</button>
+            <button type="button" class="btn btn-secondary" id="btn-paypal-cancel" data-i18n="modal.cancelPayment">Cancel payment</button>
           </div>
         </div>
 
         <div id="modal-processing-panel" class="processing-panel hidden">
           <div class="spinner" aria-hidden="true"></div>
-          <p>Processing with PayPal…</p>
-          <p class="paypal-note" style="color:var(--text-muted);font-size:0.8rem;margin-top:0.5rem;">Demo only</p>
+          <p data-i18n="modal.processing">Processing with PayPal…</p>
+          <p class="paypal-note" style="color:var(--text-muted);font-size:0.8rem;margin-top:0.5rem;" data-i18n="modal.processingDemo">Demo only</p>
         </div>
 
         <div id="modal-confirm-panel" class="confirm-panel hidden">
           <div class="flow-steps" aria-hidden="true">
-            <span class="done">Reserve</span>
+            <span class="done" data-i18n="flow.reserve">Reserve</span>
             <span class="arrow">→</span>
-            <span class="done">PayPal</span>
+            <span class="done" data-i18n="flow.paypal">PayPal</span>
             <span class="arrow">→</span>
-            <span class="active">Confirmed</span>
+            <span class="active" data-i18n="flow.confirmed">Confirmed</span>
           </div>
           <span class="status-badge paid">paid</span>
           <div class="success-ring"><div class="check" aria-hidden="true">✓</div></div>
-          <h3>You’re booked</h3>
+          <h3 data-i18n="modal.booked">You're booked</h3>
           <p class="confirm-detail" id="confirm-detail"></p>
-          <p class="modal-disclaimer">Paid via simulated PayPal · demo only — not saved to a server.</p>
+          <p class="modal-disclaimer" data-i18n="modal.confirmDisclaimer">Paid via simulated PayPal · demo only — not saved to a server.</p>
           <div class="wa-preview">
             <div class="wa-header">
               <span class="wa-dot" aria-hidden="true"></span>
-              Sakina Kitchen · WhatsApp
+              <span data-i18n="wa.header">Sakina Kitchen · WhatsApp</span>
             </div>
             <div class="wa-bubble" id="confirm-wa-bubble"></div>
-            <p class="wa-time">Delivered · just now (demo)</p>
+            <p class="wa-time" data-i18n="modal.waDelivered">Delivered · just now (demo)</p>
           </div>
           <div class="modal-actions">
-            <button type="button" class="btn btn-primary" id="modal-done">Back to menu</button>
+            <button type="button" class="btn btn-primary" id="modal-done" data-i18n="modal.backMenu">Back to menu</button>
           </div>
         </div>
 
@@ -1304,10 +1382,10 @@
           <div class="fail-icon" aria-hidden="true">×</div>
           <h3 id="failed-title">Payment not completed</h3>
           <p id="failed-detail">Your reservation was not confirmed. Portions were not reserved.</p>
-          <p class="modal-disclaimer">Demo only — simulated PayPal · no real charge.</p>
+          <p class="modal-disclaimer" data-i18n="modal.failedDisclaimer">Demo only — simulated PayPal · no real charge.</p>
           <div class="modal-actions">
-            <button type="button" class="btn btn-primary" id="failed-retry">Try again</button>
-            <button type="button" class="btn btn-secondary" id="failed-close">Close</button>
+            <button type="button" class="btn btn-primary" id="failed-retry" data-i18n="modal.tryAgain">Try again</button>
+            <button type="button" class="btn btn-secondary" id="failed-close" data-i18n="modal.close">Close</button>
           </div>
         </div>
       </div>
@@ -1316,6 +1394,503 @@
 
   <script>
     (function () {
+      var CURRENT_LANG = "en";
+
+      var I18N = {
+        en: {
+          pageTitle: "Sakina Kitchen — Reserve next week",
+          banner: "<strong>Demo only — PayPal payment is simulated.</strong> No real payment is made · nothing is saved",
+          brandName: "Sakina Kitchen",
+          brandTagline: "Homemade · weekly · limited portions",
+          hero: {
+            eyebrow: "Sakina Kitchen · Next week",
+            title: "Reserve <span class=\"hero-accent\">homemade meals</span> before she cooks",
+            subtitle: "Limited portions each day. Pickup-first — optional delivery windows on select days. Pay with simulated PayPal to confirm; reservations close Sunday 20:00.",
+            pillOpen: "Menu open",
+            pillPickup: "Pickup-first",
+            pillPaypal: "PayPal · demo"
+          },
+          menu: { heading: "This week's menu", intro: "Reserve open days below — Wednesday is Sakina's calm prep & sourcing rhythm before weekend dishes." },
+          days: { monday: "Monday", tuesday: "Tuesday", wednesday: "Wednesday", thursday: "Thursday", friday: "Friday" },
+          dishes: {
+            monday: "Fish Pastilla",
+            tuesday: "Chicken Tajine",
+            thursday: "Pistachio Dessert Box",
+            friday: "Couscous Royal"
+          },
+          prep: {
+            ariaLabel: "Wednesday — kitchen prep day",
+            title: "Fresh Prep & Ingredient Sourcing",
+            desc: "Sakina prepares sauces, fresh herbs, handmade mixes, and ingredient sourcing before Thursday production.",
+            chipHerbs: "Fresh herbs",
+            chipSauces: "Homemade sauces",
+            chipDay: "Prep day",
+            status: "Kitchen preparation in progress"
+          },
+          btn: { reserve: "Reserve", reserveDessert: "Reserve dessert", soldOut: "Sold out" },
+          week: {
+            heading: "Choose your week",
+            oneTitle: "Reserve one dish", oneDesc: "Pick a single day & meal",
+            twoTitle: "Reserve 2 days", twoDesc: "Most popular with regulars",
+            fullTitle: "Reserve full week", fullDesc: "All available days · best value",
+            dessertTitle: "Dessert only", dessertDesc: "Thursday box · no main course"
+          },
+          community: { heading: "Community", title: "What should Sakina cook next week?" },
+          production: {
+            heading: "Behind the kitchen",
+            label: "Creator view · production clarity (preview)",
+            mondayLine: "Monday · Fish Pastilla",
+            thursdayLine: "Thursday · Dessert boxes",
+            pickupTotal: "Pickup total",
+            deliveryWindows: "Delivery windows",
+            reserved: "reserved",
+            boxes: "boxes"
+          },
+          wa: { heading: "Confirmation", header: "Sakina Kitchen · WhatsApp", previewTime: "Preview · not sent", previewBubble: "Reserve a dish, pay with simulated PayPal, then see your confirmation here — demo only." },
+          cta: { button: "Reserve before the menu closes", note: "PayPal checkout is simulated on this page · no real payment" },
+          footer: "VELORIQ food-creator-demo static MVP · not connected to the engine shell or live ordering.",
+          flow: { reserve: "Reserve", paypal: "PayPal", confirmed: "Confirmed" },
+          modal: {
+            reserveDish: "Reserve dish",
+            disclaimerTop: "Demo only — PayPal payment is simulated. No real payment is made.",
+            qty: "Quantity", fulfillment: "Fulfillment", fulfillmentAria: "Pickup or delivery",
+            pickup: "Pickup", delivery: "Delivery", pickupWindow: "Pickup window", deliveryWindow: "Delivery window",
+            name: "Your name (demo)", phone: "Phone (demo)",
+            namePlaceholder: "e.g. Amina", phonePlaceholder: "e.g. 393000000000",
+            continuePaypal: "Continue to PayPal", cancel: "Cancel",
+            paypalStep: "Step 2 · Pay with PayPal (simulated)", simTag: "Simulation only",
+            paypalNote: "No real charge · PayPal only · not confirmed until success",
+            simSuccess: "Simulate PayPal Success", simFail: "Simulate payment failed", cancelPayment: "Cancel payment",
+            processing: "Processing with PayPal…", processingDemo: "Demo only",
+            booked: "You're booked", confirmDisclaimer: "Paid via simulated PayPal · demo only — not saved to a server.",
+            waDelivered: "Delivered · just now (demo)", backMenu: "Back to menu",
+            failedDisclaimer: "Demo only — simulated PayPal · no real charge.",
+            tryAgain: "Try again", close: "Close", closeAria: "Close",
+            payWithPaypal: "Pay with PayPal", payToConfirm: "Pay with PayPal to confirm",
+            reserveTitle: "Reserve · {dish}", payTitle: "Pay with PayPal", confirmedTitle: "Confirmed",
+            cancelledTitle: "Payment cancelled", failedTitle: "Payment failed",
+            notEnoughTitle: "Not enough portions left",
+            notEnoughDetail: "Someone else may have reserved the last portions. Nothing was charged (demo).",
+            cancelledDetail: "You closed PayPal without paying. Your reservation was not confirmed and portions were not reserved.",
+            failedDetail: "PayPal could not complete the payment (simulated). Try again or choose another dish.",
+            paymentNotCompleted: "Payment not completed",
+            notConfirmed: "Your reservation was not confirmed. Portions were not reserved.",
+            onlyLeft: "Only {n} left for this dish (demo).",
+            noWindow: "No window for this dish (demo)"
+          },
+          portions: { soldOut: "Sold out", left: "<strong>{left}</strong> / {max} left" },
+          qtyUnit: { portion: "portion", portions: "portions", box: "box", boxes: "boxes" },
+          fulfillmentLabel: { pickup: "Pickup", delivery: "Delivery" },
+          confirmLine: "{qty}× {dish} · {day} · {type} · {win}{name}",
+          paypalSim: " · PayPal (simulated)",
+          waPaid: "Hi {who}! Your reservation is confirmed. {line}. Sakina Kitchen · paid (demo).",
+          waGuest: "Guest",
+          guestWaHint: "Tap Reserve and complete simulated PayPal to preview confirmation.",
+          demoOnly: "Demo confirmation only — not a real booking."
+        },
+        fr: {
+          pageTitle: "Sakina Kitchen — Réserver la semaine prochaine",
+          banner: "<strong>Démo uniquement — paiement PayPal simulé.</strong> Aucun paiement réel · rien n'est enregistré",
+          brandName: "Sakina Kitchen",
+          brandTagline: "Maison · hebdomadaire · portions limitées",
+          hero: {
+            eyebrow: "Sakina Kitchen · Semaine prochaine",
+            title: "Réservez des <span class=\"hero-accent\">repas maison</span> avant qu'elle cuisine",
+            subtitle: "Portions limitées chaque jour. Retrait d'abord — livraison en créneaux sur certains jours. Payez via PayPal simulé pour confirmer ; réservations closes dimanche 20h.",
+            pillOpen: "Menu ouvert",
+            pillPickup: "Retrait d'abord",
+            pillPaypal: "PayPal · démo"
+          },
+          menu: { heading: "Menu de la semaine", intro: "Réservez les jours ouverts ci-dessous — mercredi est le rythme calme de préparation et d'approvisionnement de Sakina avant les plats du week-end." },
+          days: { monday: "Lundi", tuesday: "Mardi", wednesday: "Mercredi", thursday: "Jeudi", friday: "Vendredi" },
+          dishes: {
+            monday: "Pastilla au poisson",
+            tuesday: "Tajine de poulet",
+            thursday: "Boîte dessert pistache",
+            friday: "Couscous royal"
+          },
+          prep: {
+            ariaLabel: "Mercredi — jour de préparation en cuisine",
+            title: "Préparation fraîche & approvisionnement",
+            desc: "Sakina prépare sauces, herbes fraîches, mélanges maison et approvisionnement avant la production du jeudi.",
+            chipHerbs: "Herbes fraîches",
+            chipSauces: "Sauces maison",
+            chipDay: "Jour prep",
+            status: "Préparation en cuisine en cours"
+          },
+          btn: { reserve: "Réserver", reserveDessert: "Réserver dessert", soldOut: "Complet" },
+          week: {
+            heading: "Choisissez votre semaine",
+            oneTitle: "Réserver un plat", oneDesc: "Un jour & un repas",
+            twoTitle: "Réserver 2 jours", twoDesc: "Le plus populaire",
+            fullTitle: "Semaine complète", fullDesc: "Tous les jours · meilleur prix",
+            dessertTitle: "Dessert seulement", dessertDesc: "Jeudi · pas de plat principal"
+          },
+          community: { heading: "Communauté", title: "Que devrait cuisiner Sakina la semaine prochaine ?" },
+          production: {
+            heading: "Derrière la cuisine",
+            label: "Vue créateur · clarté production (aperçu)",
+            mondayLine: "Lundi · Pastilla au poisson",
+            thursdayLine: "Jeudi · Boîtes dessert",
+            pickupTotal: "Total retraits",
+            deliveryWindows: "Créneaux livraison",
+            reserved: "réservé",
+            boxes: "boîtes"
+          },
+          wa: { heading: "Confirmation", header: "Sakina Kitchen · WhatsApp", previewTime: "Aperçu · non envoyé", previewBubble: "Réservez un plat, payez via PayPal simulé, puis voyez la confirmation ici — démo uniquement." },
+          cta: { button: "Réserver avant fermeture du menu", note: "Checkout PayPal simulé sur cette page · aucun paiement réel" },
+          footer: "MVP statique food-creator-demo VELORIQ · non connecté au moteur ni commande live.",
+          flow: { reserve: "Réserver", paypal: "PayPal", confirmed: "Confirmé" },
+          modal: {
+            reserveDish: "Réserver un plat",
+            disclaimerTop: "Démo uniquement — paiement PayPal simulé. Aucun paiement réel.",
+            qty: "Quantité", fulfillment: "Mode", fulfillmentAria: "Retrait ou livraison",
+            pickup: "Retrait", delivery: "Livraison", pickupWindow: "Créneau retrait", deliveryWindow: "Créneau livraison",
+            name: "Votre nom (démo)", phone: "Téléphone (démo)",
+            namePlaceholder: "ex. Amina", phonePlaceholder: "ex. 393000000000",
+            continuePaypal: "Continuer vers PayPal", cancel: "Annuler",
+            paypalStep: "Étape 2 · Payer avec PayPal (simulé)", simTag: "Simulation uniquement",
+            paypalNote: "Aucun débit réel · PayPal uniquement · non confirmé avant succès",
+            simSuccess: "Simuler succès PayPal", simFail: "Simuler échec paiement", cancelPayment: "Annuler paiement",
+            processing: "Traitement PayPal…", processingDemo: "Démo uniquement",
+            booked: "C'est réservé", confirmDisclaimer: "Payé via PayPal simulé · démo — non enregistré sur serveur.",
+            waDelivered: "Délivré · à l'instant (démo)", backMenu: "Retour au menu",
+            failedDisclaimer: "Démo — PayPal simulé · aucun débit réel.",
+            tryAgain: "Réessayer", close: "Fermer", closeAria: "Fermer",
+            payWithPaypal: "Payer avec PayPal", payToConfirm: "Payer avec PayPal pour confirmer",
+            reserveTitle: "Réserver · {dish}", payTitle: "Payer avec PayPal", confirmedTitle: "Confirmé",
+            cancelledTitle: "Paiement annulé", failedTitle: "Échec paiement",
+            notEnoughTitle: "Plus assez de portions",
+            notEnoughDetail: "Les dernières portions sont peut-être prises. Aucun débit (démo).",
+            cancelledDetail: "Vous avez fermé PayPal sans payer. Réservation non confirmée, portions non réservées.",
+            failedDetail: "PayPal n'a pas pu finaliser (simulé). Réessayez ou choisissez un autre plat.",
+            paymentNotCompleted: "Paiement non terminé",
+            notConfirmed: "Réservation non confirmée. Portions non réservées.",
+            onlyLeft: "Il reste seulement {n} pour ce plat (démo).",
+            noWindow: "Aucun créneau pour ce plat (démo)"
+          },
+          portions: { soldOut: "Complet", left: "<strong>{left}</strong> / {max} restants" },
+          qtyUnit: { portion: "portion", portions: "portions", box: "boîte", boxes: "boîtes" },
+          fulfillmentLabel: { pickup: "Retrait", delivery: "Livraison" },
+          confirmLine: "{qty}× {dish} · {day} · {type} · {win}{name}",
+          paypalSim: " · PayPal (simulé)",
+          waPaid: "Bonjour {who} ! Réservation confirmée. {line}. Sakina Kitchen · payé (démo).",
+          waGuest: "Invité",
+          guestWaHint: "Réservez et complétez PayPal simulé pour voir la confirmation.",
+          demoOnly: "Confirmation démo — pas une vraie réservation."
+        },
+        ar: {
+          pageTitle: "مطبخ سكينة — احجز الأسبوع القادم",
+          banner: "<strong>عرض تجريبي فقط — دفع PayPal محاكى.</strong> لا يوجد دفع حقيقي · لا يتم الحفظ",
+          brandName: "مطبخ سكينة",
+          brandTagline: "منزلي · أسبوعي · حصص محدودة",
+          hero: {
+            eyebrow: "مطبخ سكينة · الأسبوع القادم",
+            title: "احجز <span class=\"hero-accent\">وجبات منزلية</span> قبل أن تطبخ",
+            subtitle: "حصص محدودة كل يوم. الاستلام أولاً — نوافذ توصيل اختيارية. ادفع عبر PayPal المحاكى للتأكيد؛ الحجوزات تغلق الأحد 20:00.",
+            pillOpen: "القائمة مفتوحة",
+            pillPickup: "استلام أولاً",
+            pillPaypal: "PayPal · تجريبي"
+          },
+          menu: { heading: "قائمة هذا الأسبوع", intro: "احجز الأيام المفتوحة أدناه — الأربعاء هو يوم تحضير هادئ وتوريد قبل أطباق نهاية الأسبوع." },
+          days: { monday: "الاثنين", tuesday: "الثلاثاء", wednesday: "الأربعاء", thursday: "الخميس", friday: "الجمعة" },
+          dishes: {
+            monday: "فطيرة السمك",
+            tuesday: "طاجين الدجاج",
+            thursday: "صندوق حلوى الفستق",
+            friday: "كسكس ملكي"
+          },
+          prep: {
+            ariaLabel: "الأربعاء — يوم تحضير المطبخ",
+            title: "تحضير طازج وتوريد المكونات",
+            desc: "سكينة تحضّر الصلصات والأعشاب الطازجة والخلطات المنزلية والتوريد قبل إنتاج الخميس.",
+            chipHerbs: "أعشاب طازجة",
+            chipSauces: "صلصات منزلية",
+            chipDay: "يوم تحضير",
+            status: "التحضير في المطبخ جارٍ"
+          },
+          btn: { reserve: "احجز", reserveDessert: "احجز الحلوى", soldOut: "نفدت" },
+          week: {
+            heading: "اختر أسبوعك",
+            oneTitle: "احجز طبقاً واحداً", oneDesc: "يوم ووجبة واحدة",
+            twoTitle: "احجز يومين", twoDesc: "الأكثر شعبية",
+            fullTitle: "الأسبوع كاملاً", fullDesc: "كل الأيام المتاحة",
+            dessertTitle: "حلوى فقط", dessertDesc: "خميس · بدون طبق رئيسي"
+          },
+          community: { heading: "المجتمع", title: "ماذا يجب أن تطبخ سكينة الأسبوع القادم؟" },
+          production: {
+            heading: "خلف المطبخ",
+            label: "عرض المنشئ · وضوح الإنتاج (معاينة)",
+            mondayLine: "الاثنين · فطيرة السمك",
+            thursdayLine: "الخميس · صناديق الحلوى",
+            pickupTotal: "إجمالي الاستلام",
+            deliveryWindows: "نوافذ التوصيل",
+            reserved: "محجوز",
+            boxes: "صناديق"
+          },
+          wa: { heading: "التأكيد", header: "مطبخ سكينة · واتساب", previewTime: "معاينة · لم يُرسل", previewBubble: "احجز طبقاً، ادفع عبر PayPal المحاكى، ثم شاهد التأكيد هنا — تجريبي فقط." },
+          cta: { button: "احجز قبل إغلاق القائمة", note: "دفع PayPal محاكى على هذه الصفحة · لا دفع حقيقي" },
+          footer: "نموذج أولي ثابت food-creator-demo VELORIQ · غير متصل بالمحرك أو الطلب الحي.",
+          flow: { reserve: "احجز", paypal: "PayPal", confirmed: "مؤكد" },
+          modal: {
+            reserveDish: "احجز طبقاً",
+            disclaimerTop: "تجريبي فقط — دفع PayPal محاكى. لا يوجد دفع حقيقي.",
+            qty: "الكمية", fulfillment: "طريقة الاستلام", fulfillmentAria: "استلام أو توصيل",
+            pickup: "استلام", delivery: "توصيل", pickupWindow: "نافذة الاستلام", deliveryWindow: "نافذة التوصيل",
+            name: "اسمك (تجريبي)", phone: "الهاتف (تجريبي)",
+            namePlaceholder: "مثال: أمينة", phonePlaceholder: "مثال: 393000000000",
+            continuePaypal: "متابعة إلى PayPal", cancel: "إلغاء",
+            paypalStep: "الخطوة 2 · الدفع عبر PayPal (محاكى)", simTag: "محاكاة فقط",
+            paypalNote: "لا خصم حقيقي · PayPal فقط · غير مؤكد حتى النجاح",
+            simSuccess: "محاكاة نجاح PayPal", simFail: "محاكاة فشل الدفع", cancelPayment: "إلغاء الدفع",
+            processing: "جاري المعالجة مع PayPal…", processingDemo: "تجريبي فقط",
+            booked: "تم الحجز", confirmDisclaimer: "مدفوع عبر PayPal محاكى · تجريبي — غير محفوظ على خادم.",
+            waDelivered: "تم التسليم · الآن (تجريبي)", backMenu: "العودة للقائمة",
+            failedDisclaimer: "تجريبي — PayPal محاكى · لا خصم حقيقي.",
+            tryAgain: "حاول مجدداً", close: "إغلاق", closeAria: "إغلاق",
+            payWithPaypal: "الدفع عبر PayPal", payToConfirm: "ادفع عبر PayPal للتأكيد",
+            reserveTitle: "احجز · {dish}", payTitle: "الدفع عبر PayPal", confirmedTitle: "مؤكد",
+            cancelledTitle: "تم إلغاء الدفع", failedTitle: "فشل الدفع",
+            notEnoughTitle: "لا توجد حصص كافية",
+            notEnoughDetail: "ربما حُجزت الحصص الأخيرة. لم يتم الخصم (تجريبي).",
+            cancelledDetail: "أغلقت PayPal دون دفع. لم يُؤكد الحجز ولم تُحجز الحصص.",
+            failedDetail: "تعذر إكمال PayPal (محاكى). حاول مجدداً أو اختر طبقاً آخر.",
+            paymentNotCompleted: "لم يكتمل الدفع",
+            notConfirmed: "لم يُؤكد الحجز. لم تُحجز الحصص.",
+            onlyLeft: "متبقي {n} فقط لهذا الطبق (تجريبي).",
+            noWindow: "لا توجد نافذة لهذا الطبق (تجريبي)"
+          },
+          portions: { soldOut: "نفدت", left: "<strong>{left}</strong> / {max} متبقي" },
+          qtyUnit: { portion: "حصة", portions: "حصص", box: "صندوق", boxes: "صناديق" },
+          fulfillmentLabel: { pickup: "استلام", delivery: "توصيل" },
+          confirmLine: "{qty}× {dish} · {day} · {type} · {win}{name}",
+          paypalSim: " · PayPal (محاكى)",
+          waPaid: "مرحباً {who}! تم تأكيد حجزك. {line}. مطبخ سكينة · مدفوع (تجريبي).",
+          waGuest: "ضيف",
+          guestWaHint: "اضغط احجز وأكمل PayPal المحاكى لمعاينة التأكيد.",
+          demoOnly: "تأكيد تجريبي فقط — ليس حجزاً حقيقياً."
+        },
+        es: {
+          pageTitle: "Sakina Kitchen — Reserva la próxima semana",
+          banner: "<strong>Solo demo — pago PayPal simulado.</strong> Sin pago real · no se guarda nada",
+          brandName: "Sakina Kitchen",
+          brandTagline: "Casero · semanal · porciones limitadas",
+          hero: {
+            eyebrow: "Sakina Kitchen · Próxima semana",
+            title: "Reserva <span class=\"hero-accent\">comida casera</span> antes de que cocine",
+            subtitle: "Porciones limitadas cada día. Recogida primero — ventanas de entrega opcionales. Paga con PayPal simulado para confirmar; reservas cierran domingo 20:00.",
+            pillOpen: "Menú abierto",
+            pillPickup: "Recogida primero",
+            pillPaypal: "PayPal · demo"
+          },
+          menu: { heading: "Menú de la semana", intro: "Reserva los días abiertos — el miércoles es el ritmo tranquilo de preparación y abastecimiento de Sakina antes del fin de semana." },
+          days: { monday: "Lunes", tuesday: "Martes", wednesday: "Miércoles", thursday: "Jueves", friday: "Viernes" },
+          dishes: {
+            monday: "Pastela de pescado",
+            tuesday: "Tajine de pollo",
+            thursday: "Caja postre pistacho",
+            friday: "Cuscús real"
+          },
+          prep: {
+            ariaLabel: "Miércoles — día de preparación en cocina",
+            title: "Preparación fresca y abastecimiento",
+            desc: "Sakina prepara salsas, hierbas frescas, mezclas caseras y abastecimiento antes de la producción del jueves.",
+            chipHerbs: "Hierbas frescas",
+            chipSauces: "Salsas caseras",
+            chipDay: "Día prep",
+            status: "Preparación en cocina en curso"
+          },
+          btn: { reserve: "Reservar", reserveDessert: "Reservar postre", soldOut: "Agotado" },
+          week: {
+            heading: "Elige tu semana",
+            oneTitle: "Reservar un plato", oneDesc: "Un día y comida",
+            twoTitle: "Reservar 2 días", twoDesc: "Más popular",
+            fullTitle: "Semana completa", fullDesc: "Todos los días · mejor valor",
+            dessertTitle: "Solo postre", dessertDesc: "Jueves · sin plato principal"
+          },
+          community: { heading: "Comunidad", title: "¿Qué debería cocinar Sakina la próxima semana?" },
+          production: {
+            heading: "Detrás de la cocina",
+            label: "Vista creador · claridad producción (vista previa)",
+            mondayLine: "Lunes · Pastela de pescado",
+            thursdayLine: "Jueves · Cajas postre",
+            pickupTotal: "Total recogidas",
+            deliveryWindows: "Ventanas entrega",
+            reserved: "reservado",
+            boxes: "cajas"
+          },
+          wa: { heading: "Confirmación", header: "Sakina Kitchen · WhatsApp", previewTime: "Vista previa · no enviado", previewBubble: "Reserva un plato, paga con PayPal simulado y ve la confirmación aquí — solo demo." },
+          cta: { button: "Reservar antes de cerrar el menú", note: "Checkout PayPal simulado · sin pago real" },
+          footer: "MVP estático food-creator-demo VELORIQ · no conectado al motor ni pedidos en vivo.",
+          flow: { reserve: "Reservar", paypal: "PayPal", confirmed: "Confirmado" },
+          modal: {
+            reserveDish: "Reservar plato",
+            disclaimerTop: "Solo demo — pago PayPal simulado. Sin pago real.",
+            qty: "Cantidad", fulfillment: "Modalidad", fulfillmentAria: "Recogida o entrega",
+            pickup: "Recogida", delivery: "Entrega", pickupWindow: "Ventana recogida", deliveryWindow: "Ventana entrega",
+            name: "Tu nombre (demo)", phone: "Teléfono (demo)",
+            namePlaceholder: "ej. Amina", phonePlaceholder: "ej. 393000000000",
+            continuePaypal: "Continuar a PayPal", cancel: "Cancelar",
+            paypalStep: "Paso 2 · Pagar con PayPal (simulado)", simTag: "Solo simulación",
+            paypalNote: "Sin cargo real · solo PayPal · no confirmado hasta éxito",
+            simSuccess: "Simular éxito PayPal", simFail: "Simular pago fallido", cancelPayment: "Cancelar pago",
+            processing: "Procesando con PayPal…", processingDemo: "Solo demo",
+            booked: "Estás reservado", confirmDisclaimer: "Pagado vía PayPal simulado · demo — no guardado en servidor.",
+            waDelivered: "Entregado · ahora (demo)", backMenu: "Volver al menú",
+            failedDisclaimer: "Demo — PayPal simulado · sin cargo real.",
+            tryAgain: "Reintentar", close: "Cerrar", closeAria: "Cerrar",
+            payWithPaypal: "Pagar con PayPal", payToConfirm: "Pagar con PayPal para confirmar",
+            reserveTitle: "Reservar · {dish}", payTitle: "Pagar con PayPal", confirmedTitle: "Confirmado",
+            cancelledTitle: "Pago cancelado", failedTitle: "Pago fallido",
+            notEnoughTitle: "No hay porciones suficientes",
+            notEnoughDetail: "Quizá se reservaron las últimas. Sin cargo (demo).",
+            cancelledDetail: "Cerraste PayPal sin pagar. Reserva no confirmada, porciones no reservadas.",
+            failedDetail: "PayPal no pudo completar (simulado). Reintenta u otro plato.",
+            paymentNotCompleted: "Pago no completado",
+            notConfirmed: "Reserva no confirmada. Porciones no reservadas.",
+            onlyLeft: "Solo quedan {n} para este plato (demo).",
+            noWindow: "Sin ventana para este plato (demo)"
+          },
+          portions: { soldOut: "Agotado", left: "<strong>{left}</strong> / {max} disponibles" },
+          qtyUnit: { portion: "porción", portions: "porciones", box: "caja", boxes: "cajas" },
+          fulfillmentLabel: { pickup: "Recogida", delivery: "Entrega" },
+          confirmLine: "{qty}× {dish} · {day} · {type} · {win}{name}",
+          paypalSim: " · PayPal (simulado)",
+          waPaid: "¡Hola {who}! Tu reserva está confirmada. {line}. Sakina Kitchen · pagado (demo).",
+          waGuest: "Invitado",
+          guestWaHint: "Reserva y completa PayPal simulado para ver la confirmación.",
+          demoOnly: "Confirmación demo — no es reserva real."
+        }
+      };
+
+      function t(path, vars) {
+        var parts = path.split(".");
+        var o = I18N[CURRENT_LANG];
+        for (var i = 0; i < parts.length; i++) {
+          if (!o) return path;
+          o = o[parts[i]];
+        }
+        if (typeof o !== "string") return path;
+        if (vars) {
+          Object.keys(vars).forEach(function (k) {
+            o = o.replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]);
+          });
+        }
+        return o;
+      }
+
+      function dishName(dishId) {
+        return t("dishes." + dishId);
+      }
+
+      function dayName(dayKey) {
+        return t("days." + dayKey);
+      }
+
+      function applyLanguage(lang) {
+        CURRENT_LANG = lang;
+        var html = document.documentElement;
+        html.lang = lang === "ar" ? "ar" : lang;
+        html.dir = lang === "ar" ? "rtl" : "ltr";
+        document.title = t("pageTitle");
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n");
+          if (key) el.textContent = t(key);
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-html");
+          if (key) el.innerHTML = t(key);
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-placeholder");
+          if (key) el.placeholder = t(key);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var key = el.getAttribute("data-i18n-aria");
+          if (key) el.setAttribute("aria-label", t(key));
+        });
+        var prepCard = document.querySelector(".menu-card--prep");
+        if (prepCard) {
+          var ariaKey = prepCard.getAttribute("data-i18n-aria");
+          if (ariaKey) prepCard.setAttribute("aria-label", t(ariaKey));
+        }
+        document.querySelectorAll("[data-i18n-day]").forEach(function (el) {
+          var dk = el.getAttribute("data-i18n-day");
+          if (dk) el.textContent = dayName(dk);
+        });
+        document.querySelectorAll("[data-i18n-dish]").forEach(function (el) {
+          var did = el.getAttribute("data-i18n-dish");
+          if (did) el.textContent = dishName(did);
+        });
+        document.querySelectorAll(".btn-reserve").forEach(function (btn) {
+          if (btn.disabled) {
+            btn.textContent = t("btn.soldOut");
+          } else if (btn.dataset.dishId === "thursday") {
+            btn.textContent = t("btn.reserveDessert");
+          } else {
+            btn.textContent = t("btn.reserve");
+          }
+        });
+        refreshProductionLabels();
+        document.querySelectorAll(".menu-card[data-dish-id]").forEach(function (card) {
+          updatePortionsDisplay(card);
+        });
+        var bubble = document.getElementById("wa-static-bubble");
+        if (bubble && !bubble.dataset.hasConfirm) {
+          bubble.textContent = t("wa.previewBubble");
+        }
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          var on = btn.dataset.lang === lang;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        refreshOpenModal();
+      }
+
+      function confirmDetailLine(pending) {
+        var typeLabel = pending.type === "delivery" ? t("fulfillmentLabel.delivery") : t("fulfillmentLabel.pickup");
+        return t("confirmLine", {
+          qty: String(pending.qty),
+          dish: dishName(pending.dishId),
+          day: dayName(pending.dishId),
+          type: typeLabel,
+          win: pending.win,
+          name: pending.name.trim() ? " · " + pending.name.trim() : ""
+        }) + t("paypalSim");
+      }
+
+      function refreshOpenModal() {
+        if (!overlay.classList.contains("open") || !activeDishId) return;
+        if (!formPanel.classList.contains("hidden")) {
+          var card = getCard(activeDishId);
+          if (!card) return;
+          var st = getDishState(card);
+          modalTitle.textContent = t("modal.reserveTitle", { dish: dishName(activeDishId) });
+          modalDishMeta.textContent = dayName(activeDishId) + " · " + dishName(activeDishId);
+          windowLabel.textContent = fulfillment === "delivery" ? t("modal.deliveryWindow") : t("modal.pickupWindow");
+          populateQty(st.left, st.unit);
+          populateWindows(activeDishId, fulfillment);
+        } else if (!paypalPanel.classList.contains("hidden") && pendingReservation) {
+          showPaypalPanel(pendingReservation);
+        } else if (!confirmPanel.classList.contains("hidden") && lastConfirm) {
+          modalTitle.textContent = t("modal.confirmedTitle");
+          document.getElementById("confirm-detail").textContent = confirmDetailLine(lastConfirm);
+          document.getElementById("confirm-wa-bubble").textContent = buildWaMessage(
+            lastConfirm.dishId, lastConfirm.win, lastConfirm.name, lastConfirm.type, true
+          );
+        } else if (!failedPanel.classList.contains("hidden") && lastFailedI18n) {
+          showFailed(lastFailedI18n.status, lastFailedI18n.titlePath, lastFailedI18n.detailPath);
+        }
+      }
+
+      function refreshProductionLabels() {
+        document.getElementById("stat-label-monday").textContent = t("production.mondayLine");
+        document.getElementById("stat-label-thursday").textContent = t("production.thursdayLine");
+        document.getElementById("stat-monday").textContent = production.monday + " " + t("production.reserved");
+        document.getElementById("stat-thursday").textContent = production.thursday + " " + t("production.boxes");
+      }
+
       var PICKUP_WINDOWS = {
         monday: ["Mon 18:00–20:00", "Mon 18:30 pickup"],
         thursday: ["Thu 17:00–19:00", "Thu 17:30 pickup"],
@@ -1343,6 +1918,8 @@
       var activeDishId = null;
       var fulfillment = "pickup";
       var pendingReservation = null;
+      var lastFailedI18n = null;
+      var lastConfirm = null;
 
       var overlay = document.getElementById("modal-overlay");
       var formPanel = document.getElementById("modal-form-panel");
@@ -1385,18 +1962,17 @@
         var el = card.querySelector("[data-portions-el]");
         var left = parseInt(card.dataset.left, 10);
         var max = parseInt(card.dataset.max, 10);
-        var unit = card.dataset.unit || "portions";
         if (left <= 0) {
           el.className = "meta-chip portions sold";
-          el.textContent = "Sold out";
+          el.textContent = t("portions.soldOut");
           card.classList.add("sold-out");
           card.dataset.soldOut = "true";
           var btn = card.querySelector(".btn-reserve");
           btn.disabled = true;
-          btn.textContent = "Sold out";
+          btn.textContent = t("btn.soldOut");
         } else {
           el.className = "meta-chip portions";
-          el.innerHTML = "<strong>" + left + "</strong> / " + max + " left";
+          el.innerHTML = t("portions.left", { left: String(left), max: String(max) });
         }
       }
 
@@ -1411,12 +1987,12 @@
       function updateProduction(dishId, qty, isDelivery) {
         if (dishId === "monday") {
           production.monday += qty;
-          document.getElementById("stat-monday").textContent = production.monday + " reserved";
+          document.getElementById("stat-monday").textContent = production.monday + " " + t("production.reserved");
           flashStat("monday");
         }
         if (dishId === "thursday") {
           production.thursday += qty;
-          document.getElementById("stat-thursday").textContent = production.thursday + " boxes";
+          document.getElementById("stat-thursday").textContent = production.thursday + " " + t("production.boxes");
           flashStat("thursday");
         }
         if (isDelivery) {
@@ -1433,11 +2009,12 @@
       function populateQty(maxLeft, unit) {
         qtySelect.innerHTML = "";
         var limit = Math.min(maxLeft, 5);
-        var label = unit === "boxes" ? "box" : "portion";
+        var singular = unit === "boxes" ? t("qtyUnit.box") : t("qtyUnit.portion");
+        var plural = unit === "boxes" ? t("qtyUnit.boxes") : t("qtyUnit.portions");
         for (var i = 1; i <= limit; i++) {
           var opt = document.createElement("option");
           opt.value = String(i);
-          opt.textContent = i === 1 ? "1 " + label : i + " " + label + "s";
+          opt.textContent = i === 1 ? "1 " + singular : i + " " + plural;
           qtySelect.appendChild(opt);
         }
       }
@@ -1448,7 +2025,7 @@
         if (!list || !list.length) {
           var o = document.createElement("option");
           o.value = "";
-          o.textContent = "No window for this dish (demo)";
+          o.textContent = t("modal.noWindow");
           windowSelect.appendChild(o);
           return;
         }
@@ -1471,10 +2048,10 @@
         fulfillment = "pickup";
         document.getElementById("btn-pickup").classList.add("active");
         document.getElementById("btn-delivery").classList.remove("active");
-        windowLabel.textContent = "Pickup window";
+        windowLabel.textContent = t("modal.pickupWindow");
 
-        modalTitle.textContent = "Reserve · " + state.dish;
-        modalDishMeta.textContent = state.day + " · " + state.dish;
+        modalTitle.textContent = t("modal.reserveTitle", { dish: dishName(dishId) });
+        modalDishMeta.textContent = dayName(dishId) + " · " + dishName(dishId);
         populateQty(state.left, state.unit);
         populateWindows(dishId, "pickup");
 
@@ -1496,13 +2073,13 @@
         pendingReservation = null;
       }
 
-      function buildWaMessage(state, qty, win, name, phone, type, paid) {
-        var who = name.trim() ? name.trim() : "Guest";
+      function buildWaMessage(dishId, win, name, type, paid) {
+        var who = name.trim() ? name.trim() : t("waGuest");
         if (paid) {
-          var pickupLine = (type === "delivery" ? "Delivery" : "Pickup") + " · " + win;
-          return "Hi " + who + "! Your reservation is confirmed. " + pickupLine + ". Sakina Kitchen · paid (demo).";
+          var typeLabel = type === "delivery" ? t("fulfillmentLabel.delivery") : t("fulfillmentLabel.pickup");
+          return t("waPaid", { who: who, line: typeLabel + " · " + win });
         }
-        return "Tap Reserve and complete simulated PayPal to preview confirmation.";
+        return t("guestWaHint");
       }
 
       function formatAmount(cents) {
@@ -1510,10 +2087,9 @@
       }
 
       function showPaypalPanel(pending) {
-        var card = getCard(pending.dishId);
-        var state = getDishState(card);
         var unitPrice = UNIT_PRICE[pending.dishId] || 14;
         var totalCents = unitPrice * pending.qty * 100;
+        var typeLabel = pending.type === "delivery" ? t("fulfillmentLabel.delivery") : t("fulfillmentLabel.pickup");
 
         pending.amountCents = totalCents;
         pending.status = "pending_payment";
@@ -1522,22 +2098,25 @@
         document.getElementById("paypal-status-badge").className = "status-badge pending_payment";
         document.getElementById("paypal-amount").textContent = formatAmount(totalCents);
         document.getElementById("paypal-order-summary").innerHTML =
-          "<strong>" + pending.qty + "× " + state.dish + "</strong>" +
-          state.day + " · " + (pending.type === "delivery" ? "Delivery" : "Pickup") + "<br>" +
+          "<strong>" + pending.qty + "× " + dishName(pending.dishId) + "</strong>" +
+          dayName(pending.dishId) + " · " + typeLabel + "<br>" +
           pending.win + (pending.name.trim() ? "<br>" + pending.name.trim() : "") +
-          "<br><span style=\"color:var(--accent)\">Pay with PayPal to confirm</span>";
+          "<br><span style=\"color:var(--accent)\">" + t("modal.payToConfirm") + "</span>";
 
-        modalTitle.textContent = "Pay with PayPal";
+        modalTitle.textContent = t("modal.payTitle");
         showPanel(paypalPanel);
       }
 
-      function showFailed(status, title, detail) {
+      function showFailed(status, titlePath, detailPath) {
+        lastFailedI18n = { status: status, titlePath: titlePath, detailPath: detailPath };
         var badge = document.getElementById("failed-status-badge");
         badge.textContent = status;
         badge.className = "status-badge " + status;
-        document.getElementById("failed-title").textContent = title;
-        document.getElementById("failed-detail").textContent = detail;
-        modalTitle.textContent = status === "cancelled" ? "Payment cancelled" : "Payment failed";
+        document.getElementById("failed-title").textContent = t(titlePath);
+        document.getElementById("failed-detail").textContent = t(detailPath);
+        modalTitle.textContent = status === "cancelled"
+          ? t("modal.cancelledTitle")
+          : (titlePath === "modal.notEnoughTitle" ? t("modal.notEnoughTitle") : t("modal.failedTitle"));
         showPanel(failedPanel);
         pendingReservation = null;
       }
@@ -1549,11 +2128,7 @@
         var qty = pending.qty;
 
         if (state.left < qty) {
-          showFailed(
-            "payment_failed",
-            "Not enough portions left",
-            "Someone else may have reserved the last portions. Nothing was charged (demo)."
-          );
+          showFailed("payment_failed", "modal.notEnoughTitle", "modal.notEnoughDetail");
           return;
         }
 
@@ -1562,15 +2137,21 @@
         updatePortionsDisplay(card);
         updateProduction(dishId, qty, pending.type === "delivery");
 
-        var msg = buildWaMessage(state, qty, pending.win, pending.name, pending.phone, pending.type, true);
+        lastConfirm = {
+          dishId: dishId,
+          qty: qty,
+          win: pending.win,
+          name: pending.name,
+          type: pending.type
+        };
+        var msg = buildWaMessage(dishId, pending.win, pending.name, pending.type, true);
         document.getElementById("confirm-wa-bubble").textContent = msg;
-        document.getElementById("wa-static-bubble").textContent = msg;
-        document.getElementById("confirm-detail").textContent =
-          qty + "× " + state.dish + " · " + state.day + " · " +
-          (pending.type === "delivery" ? "Delivery" : "Pickup") + " · " + pending.win +
-          (pending.name.trim() ? " · " + pending.name.trim() : "") + " · PayPal (simulated)";
+        var staticBubble = document.getElementById("wa-static-bubble");
+        staticBubble.textContent = msg;
+        staticBubble.dataset.hasConfirm = "1";
+        document.getElementById("confirm-detail").textContent = confirmDetailLine(lastConfirm);
 
-        modalTitle.textContent = "Confirmed";
+        modalTitle.textContent = t("modal.confirmedTitle");
         pendingReservation = null;
         showPanel(confirmPanel);
       }
@@ -1595,7 +2176,7 @@
         fulfillment = "pickup";
         document.getElementById("btn-pickup").classList.add("active");
         document.getElementById("btn-delivery").classList.remove("active");
-        windowLabel.textContent = "Pickup window";
+        windowLabel.textContent = t("modal.pickupWindow");
         if (activeDishId) populateWindows(activeDishId, "pickup");
       });
 
@@ -1603,7 +2184,7 @@
         fulfillment = "delivery";
         document.getElementById("btn-delivery").classList.add("active");
         document.getElementById("btn-pickup").classList.remove("active");
-        windowLabel.textContent = "Delivery window";
+        windowLabel.textContent = t("modal.deliveryWindow");
         if (activeDishId) populateWindows(activeDishId, "delivery");
       });
 
@@ -1614,7 +2195,7 @@
         var state = getDishState(card);
         var qty = parseInt(qtySelect.value, 10) || 1;
         if (qty > state.left) {
-          alert("Only " + state.left + " left for this dish (demo).");
+          alert(t("modal.onlyLeft", { n: String(state.left) }));
           return;
         }
         pendingReservation = {
@@ -1632,25 +2213,18 @@
       document.getElementById("btn-paypal-success").addEventListener("click", runSimulatedPaypalSuccess);
 
       document.getElementById("btn-paypal-cancel").addEventListener("click", function () {
-        showFailed(
-          "cancelled",
-          "Payment cancelled",
-          "You closed PayPal without paying. Your reservation was not confirmed and portions were not reserved."
-        );
+        showFailed("cancelled", "modal.cancelledTitle", "modal.cancelledDetail");
       });
 
       document.getElementById("btn-paypal-fail").addEventListener("click", function () {
-        showFailed(
-          "payment_failed",
-          "Payment failed",
-          "PayPal could not complete the payment (simulated). Try again or choose another dish."
-        );
+        showFailed("payment_failed", "modal.failedTitle", "modal.failedDetail");
       });
 
       document.getElementById("failed-retry").addEventListener("click", function () {
         if (activeDishId) {
+          lastFailedI18n = null;
           showPanel(formPanel);
-          modalTitle.textContent = "Reserve · " + getDishState(getCard(activeDishId)).dish;
+          modalTitle.textContent = t("modal.reserveTitle", { dish: dishName(activeDishId) });
         }
       });
 
@@ -1695,6 +2269,14 @@
           chip.classList.add("highlight");
         });
       });
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.dataset.lang);
+        });
+      });
+
+      applyLanguage("en");
     })();
   </script>
 </body>

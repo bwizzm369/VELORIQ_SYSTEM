@@ -87,7 +87,7 @@ http://localhost:<port>/clients/food-creator-demo/weekly-menu.html
 
 | Phase | Status | Behavior |
 |-------|--------|----------|
-| **Weekly Menu MVP (browser)** | **Current** | Premium mobile UI — Mon–Fri menu incl. **Wednesday prep day** (non-reservable), reservable dish cards, simulated PayPal → confirmation; portions & stats update **in memory only** after **PayPal success** — nothing saved. |
+| **Weekly Menu MVP (browser)** | **Current** | Premium mobile UI — Mon–Fri menu incl. **Wednesday prep day** (non-reservable), reservable dish cards, simulated PayPal → confirmation; portions & stats update **in memory only** after **PayPal success** — nothing saved. **`weekly-menu.html`** supports static **EN / FR / AR / ES** language switching (inline dictionary, no translation API). Arabic uses RTL layout. |
 | **V1 Supabase + PayPal** | **Planned — not implemented** | Real Supabase persistence + PayPal sandbox/live API. See **V1 plan** below. |
 
 **Weekly Menu MVP flow (current):**
@@ -99,6 +99,8 @@ http://localhost:<port>/clients/food-creator-demo/weekly-menu.html
 5. **Cancel** or **Simulate payment failed** → no confirmation, portions unchanged  
 
 Disclaimer on page: *Demo only — PayPal payment is simulated. No real payment is made.*
+
+**Languages (Weekly Menu):** Use the top bar **EN | FR | AR | ES** on `weekly-menu.html`. Copy lives in an inline `I18N` object in that file — no `fetch`, `localStorage`, or external translation service. Technical reservation statuses (`pending_payment`, `paid`, `payment_failed`) stay in English in the UI.
 
 **Planned creator dashboard (V1):**
 
