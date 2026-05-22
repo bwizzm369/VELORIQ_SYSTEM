@@ -87,7 +87,7 @@ http://localhost:<port>/clients/food-creator-demo/weekly-menu.html
 
 | Phase | Status | Behavior |
 |-------|--------|----------|
-| **Weekly Menu MVP (browser)** | **Current** | Premium mobile UI — gradient dish cards, reserve modal → **simulated PayPal** → confirmation; portions & stats update **in memory only** after **PayPal success** — nothing saved. |
+| **Weekly Menu MVP (browser)** | **Current** | Premium mobile UI — Mon–Fri menu incl. **Wednesday prep day** (non-reservable), reservable dish cards, simulated PayPal → confirmation; portions & stats update **in memory only** after **PayPal success** — nothing saved. |
 | **V1 Supabase + PayPal** | **Planned — not implemented** | Real Supabase persistence + PayPal sandbox/live API. See **V1 plan** below. |
 
 **Weekly Menu MVP flow (current):**

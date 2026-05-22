@@ -206,6 +206,23 @@
       opacity: 0.78;
     }
 
+    .menu-card--prep {
+      border-color: rgba(155, 196, 179, 0.18);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(155, 196, 179, 0.06);
+    }
+
+    .day-flow-divider {
+      height: 1px;
+      margin: 0.25rem 0 0.85rem;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(224, 122, 79, 0.22) 35%,
+        rgba(155, 196, 179, 0.2) 65%,
+        transparent 100%
+      );
+    }
+
     .card-visual {
       height: 108px;
       position: relative;
@@ -227,6 +244,22 @@
 
     .card-visual--tuesday {
       background: linear-gradient(135deg, #4a3d35 0%, #7a5544 50%, #5c4030 100%);
+    }
+
+    .card-visual--wednesday {
+      background: linear-gradient(
+        145deg,
+        #2a322e 0%,
+        #4a5c52 28%,
+        #8a9a88 55%,
+        #c4b8a8 85%,
+        #9bc4b3 100%
+      );
+    }
+
+    .card-visual--wednesday .day-badge {
+      background: rgba(42, 50, 46, 0.45);
+      color: #e8f0eb;
     }
 
     .card-visual--thursday {
@@ -292,6 +325,39 @@
 
     .portions.sold strong {
       color: var(--sold);
+    }
+
+    .prep-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-card--prep .meta-chip {
+      border-color: rgba(155, 196, 179, 0.15);
+      background: rgba(155, 196, 179, 0.08);
+      color: #b8cfc4;
+    }
+
+    .prep-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(180deg, rgba(155, 196, 179, 0.1), rgba(155, 196, 179, 0.04));
+      border: 1px solid rgba(155, 196, 179, 0.28);
+      color: var(--success);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .prep-status svg {
+      flex-shrink: 0;
+      opacity: 0.9;
     }
 
     .btn {
@@ -947,7 +1013,7 @@
 
     <section aria-labelledby="menu-heading">
       <h3 id="menu-heading">This week’s menu</h3>
-      <p class="section-intro">Tap a dish to reserve — payment confirms your spot.</p>
+      <p class="section-intro">Reserve open days below — Wednesday is Sakina’s calm prep &amp; sourcing rhythm before weekend dishes.</p>
 
       <article class="menu-card" data-dish-id="monday" data-day="Monday" data-dish="Fish Pastilla" data-left="12" data-max="25" data-unit="portions">
         <div class="card-visual card-visual--monday" aria-hidden="true"><span class="day-badge">Monday</span></div>
@@ -972,6 +1038,34 @@
           <button type="button" class="btn btn-primary btn-reserve" data-dish-id="tuesday" disabled>Sold out</button>
         </div>
       </article>
+
+      <div class="day-flow-divider" aria-hidden="true"></div>
+
+      <article class="menu-card menu-card--prep" aria-label="Wednesday — kitchen prep day">
+        <div class="card-visual card-visual--wednesday" aria-hidden="true">
+          <span class="day-badge">Wednesday</span>
+        </div>
+        <div class="card-body">
+          <h4>Fresh Prep &amp; Ingredient Sourcing</h4>
+          <p class="prep-desc">
+            Sakina prepares sauces, fresh herbs, handmade mixes, and ingredient sourcing before Thursday production.
+          </p>
+          <div class="meta-row">
+            <span class="meta-chip">Fresh herbs</span>
+            <span class="meta-chip">Homemade sauces</span>
+            <span class="meta-chip">Prep day</span>
+          </div>
+          <div class="prep-status">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3c-1.5 2-4 2.5-4 6a4 4 0 0 0 8 0c0-3.5-2.5-4-4-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8 14h8l1 7H7l1-7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            Kitchen preparation in progress
+          </div>
+        </div>
+      </article>
+
+      <div class="day-flow-divider" aria-hidden="true"></div>
 
       <article class="menu-card" data-dish-id="thursday" data-day="Thursday" data-dish="Pistachio Dessert Box" data-left="8" data-max="20" data-unit="boxes">
         <div class="card-visual card-visual--thursday" aria-hidden="true"><span class="day-badge">Thursday</span></div>
