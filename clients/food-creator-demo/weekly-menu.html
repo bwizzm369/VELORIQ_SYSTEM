@@ -6,19 +6,22 @@
   <title>Sakina Kitchen — Reserve next week</title>
   <style>
     :root {
-      --bg: #12100e;
-      --bg-card: #1c1916;
-      --bg-elevated: #252119;
-      --text: #f5f0ea;
-      --text-muted: #a89f94;
+      --bg: #0f0d0b;
+      --bg-card: #1a1714;
+      --bg-elevated: #242019;
+      --text: #faf6f1;
+      --text-muted: #b5a99a;
       --accent: #e07a4f;
-      --accent-soft: rgba(224, 122, 79, 0.18);
-      --accent-glow: rgba(224, 122, 79, 0.35);
-      --sold: #6b6560;
-      --success: #8fb8a8;
-      --radius: 16px;
-      --radius-sm: 10px;
-      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --accent-2: #f0a06a;
+      --accent-soft: rgba(224, 122, 79, 0.16);
+      --accent-glow: rgba(224, 122, 79, 0.42);
+      --sold: #6e6760;
+      --success: #9bc4b3;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --radius-lg: 24px;
+      --space: 1.25rem;
+      --font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * {
@@ -60,14 +63,14 @@
     .wrap {
       max-width: 440px;
       margin: 0 auto;
-      padding: 1.25rem 1rem 3rem;
+      padding: 0 1.15rem 3.5rem;
     }
 
     header.brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      gap: 0.85rem;
+      padding: 1.15rem 0 0.5rem;
     }
 
     .brand-mark {
@@ -96,27 +99,63 @@
     }
 
     .hero {
-      margin-bottom: 2rem;
+      position: relative;
+      margin-bottom: 2.25rem;
+      padding: 1.65rem 1.35rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(224, 122, 79, 0.14) 0%, var(--bg-card) 42%, var(--bg-card) 100%);
+      border: 1px solid rgba(224, 122, 79, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 70%;
+      height: 80%;
+      background: radial-gradient(circle, var(--accent-glow), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-2);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      position: relative;
     }
 
     .hero h2 {
-      font-size: 1.65rem;
+      font-size: 1.85rem;
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.65rem;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+
+    .hero-accent {
+      color: var(--accent-2);
     }
 
     .hero .subtitle {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      position: relative;
     }
 
     .hero .pill-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-top: 1rem;
+      margin-top: 1.15rem;
+      position: relative;
     }
 
     .pill {
@@ -135,79 +174,137 @@
     }
 
     section {
-      margin-bottom: 2rem;
+      margin-bottom: 2.35rem;
     }
 
     section > h3 {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 0.85rem;
-      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--accent-2);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .section-intro {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: -0.5rem 0 1rem;
+      line-height: 1.5;
     }
 
     .menu-card {
       background: var(--bg-card);
       border-radius: var(--radius);
-      padding: 1.15rem 1.2rem;
-      margin-bottom: 0.85rem;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      margin-bottom: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
     }
 
     .menu-card.sold-out {
-      opacity: 0.72;
-      border-color: rgba(255, 255, 255, 0.03);
+      opacity: 0.78;
+    }
+
+    .card-visual {
+      height: 108px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 0.75rem 1rem;
+    }
+
+    .card-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--bg-card) 8%, transparent 55%);
+    }
+
+    .card-visual--monday {
+      background: linear-gradient(135deg, #3d4a5c 0%, #8b6b4a 45%, #e07a4f 100%);
+    }
+
+    .card-visual--tuesday {
+      background: linear-gradient(135deg, #4a3d35 0%, #7a5544 50%, #5c4030 100%);
+    }
+
+    .card-visual--thursday {
+      background: linear-gradient(135deg, #3d5248 0%, #8fad7a 40%, #c9a86b 100%);
+    }
+
+    .card-visual--friday {
+      background: linear-gradient(135deg, #5c4a32 0%, #d4a574 35%, #e8924f 100%);
+    }
+
+    .card-visual .day-badge {
+      position: relative;
+      z-index: 1;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+      padding: 0.3rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 1.1rem 1.2rem 1.2rem;
     }
 
     .menu-card .day {
-      font-size: 0.75rem;
-      color: var(--accent);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.25rem;
+      display: none;
     }
 
     .menu-card h4 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      letter-spacing: -0.02em;
     }
 
-    .portions {
-      font-size: 0.88rem;
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .meta-chip {
+      font-size: 0.75rem;
       color: var(--text-muted);
-      margin-bottom: 0.35rem;
+      background: var(--bg-elevated);
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .portions strong {
+    .meta-chip strong {
       color: var(--text);
     }
 
-    .portions.sold {
-      color: var(--sold);
-      font-weight: 600;
+    .portions strong {
+      color: var(--accent-2);
     }
 
-    .pickup {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
+    .portions.sold strong {
+      color: var(--sold);
     }
 
     .btn {
       display: block;
       width: 100%;
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1rem;
       border: none;
       border-radius: var(--radius-sm);
       font-size: 0.95rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-secondary {
@@ -243,11 +340,12 @@
       display: flex;
       align-items: center;
       gap: 0.85rem;
-      padding: 1rem 1.1rem;
+      padding: 1.05rem 1.15rem;
       background: var(--bg-card);
       border-radius: var(--radius-sm);
       border: 1px solid rgba(255, 255, 255, 0.06);
       cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
     }
 
     .week-option.selected {
@@ -301,6 +399,12 @@
       border-color: var(--accent);
       color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    .community-title {
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      font-weight: 600;
     }
 
     .dashboard-preview {
@@ -434,16 +538,24 @@
     }
 
     .modal {
-      background: var(--bg-card);
+      background: linear-gradient(180deg, #1e1b18 0%, var(--bg-card) 24%);
       width: 100%;
       max-width: 440px;
       max-height: 92vh;
       overflow-y: auto;
-      border-radius: var(--radius) var(--radius) 0 0;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.5);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 -24px 64px rgba(0, 0, 0, 0.55);
       transform: translateY(100%);
-      transition: transform 0.3s ease;
+      transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      margin: 0.65rem auto 0;
     }
 
     .modal-overlay.open .modal {
@@ -493,17 +605,52 @@
     }
 
     .modal-body {
-      padding: 1.25rem;
+      padding: 1.35rem 1.35rem 1.5rem;
     }
 
     .modal-disclaimer {
-      font-size: 0.75rem;
-      color: var(--accent);
+      font-size: 0.72rem;
+      color: var(--accent-2);
       background: var(--accent-soft);
-      padding: 0.6rem 0.75rem;
+      padding: 0.65rem 0.85rem;
       border-radius: var(--radius-sm);
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.15rem;
       text-align: center;
+      line-height: 1.45;
+      border: 1px solid rgba(224, 122, 79, 0.2);
+    }
+
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .flow-steps span {
+      color: var(--sold);
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .flow-steps span.done {
+      color: var(--text-muted);
+    }
+
+    .flow-steps span.active {
+      color: var(--accent-2);
+      background: var(--accent-soft);
+    }
+
+    .flow-steps .arrow {
+      color: var(--sold);
+      padding: 0;
+      font-weight: 400;
     }
 
     .field {
@@ -523,13 +670,20 @@
     .field input,
     .field select {
       width: 100%;
-      padding: 0.75rem 0.85rem;
+      padding: 0.85rem 0.95rem;
       border-radius: var(--radius-sm);
       border: 1px solid rgba(255, 255, 255, 0.1);
       background: var(--bg-elevated);
       color: var(--text);
       font-family: inherit;
       font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: rgba(224, 122, 79, 0.5);
     }
 
     .field input::placeholder {
@@ -568,24 +722,37 @@
 
     .confirm-panel {
       text-align: center;
+      padding: 0.25rem 0;
     }
 
-    .confirm-panel .check {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 1rem;
+    .confirm-panel .success-ring {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 1.15rem;
       border-radius: 50%;
-      background: rgba(143, 184, 168, 0.2);
-      color: var(--success);
-      font-size: 1.75rem;
+      background: rgba(155, 196, 179, 0.12);
+      border: 2px solid rgba(155, 196, 179, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 0 32px rgba(155, 196, 179, 0.2);
+    }
+
+    .confirm-panel .check {
+      width: auto;
+      height: auto;
+      margin: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--success);
+      font-size: 2rem;
+      font-weight: 700;
     }
 
     .confirm-panel h3 {
-      font-size: 1.2rem;
+      font-size: 1.35rem;
       margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
     }
 
     .confirm-panel .confirm-detail {
@@ -646,28 +813,53 @@
       margin-bottom: 0.35rem;
     }
 
-    .paypal-mock {
-      background: #f5f5f0;
-      color: #1a1a1a;
-      border-radius: var(--radius-sm);
-      padding: 1.25rem 1rem;
-      margin-bottom: 1.1rem;
+    .paypal-panel .step-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
       text-align: center;
     }
 
+    .paypal-mock {
+      background: linear-gradient(180deg, #faf9f6 0%, #eceae4 100%);
+      color: #1a1a1a;
+      border-radius: var(--radius);
+      padding: 1.5rem 1.15rem;
+      margin-bottom: 1.15rem;
+      text-align: center;
+      border: 2px solid #003087;
+      box-shadow: 0 8px 24px rgba(0, 48, 135, 0.15);
+    }
+
     .paypal-mock .paypal-brand {
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: #003087;
       letter-spacing: -0.02em;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .paypal-mock .sim-tag {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #555;
+      background: #fff;
+      border: 1px dashed #999;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      margin-bottom: 0.65rem;
     }
 
     .paypal-mock .paypal-amount {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       font-weight: 700;
       color: #1a1a1a;
-      margin: 0.5rem 0;
+      margin: 0.35rem 0 0.5rem;
     }
 
     .paypal-mock .paypal-note {
@@ -740,51 +932,69 @@
     </header>
 
     <section class="hero" aria-labelledby="hero-title">
-      <h2 id="hero-title">Reserve next week’s homemade meals</h2>
+      <p class="hero-eyebrow">Sakina Kitchen · Next week</p>
+      <h2 id="hero-title">Reserve <span class="hero-accent">homemade meals</span> before she cooks</h2>
       <p class="subtitle">
         Limited portions each day. Pickup-first — optional delivery windows on select days.
-        Reservations close before Sakina starts cooking.
+        Pay with simulated PayPal to confirm; reservations close Sunday 20:00.
       </p>
       <div class="pill-row">
-        <span class="pill accent">Next week open</span>
+        <span class="pill accent">Menu open</span>
         <span class="pill">Pickup-first</span>
-        <span class="pill">Closes Sun 20:00</span>
+        <span class="pill">PayPal · demo</span>
       </div>
     </section>
 
     <section aria-labelledby="menu-heading">
       <h3 id="menu-heading">This week’s menu</h3>
+      <p class="section-intro">Tap a dish to reserve — payment confirms your spot.</p>
 
       <article class="menu-card" data-dish-id="monday" data-day="Monday" data-dish="Fish Pastilla" data-left="12" data-max="25" data-unit="portions">
-        <p class="day">Monday</p>
-        <h4>Fish Pastilla</h4>
-        <p class="portions" data-portions-el><strong>12</strong> / 25 portions left</p>
-        <p class="pickup">Pickup window · 18:00–20:00</p>
-        <button type="button" class="btn btn-primary btn-reserve" data-dish-id="monday">Reserve</button>
+        <div class="card-visual card-visual--monday" aria-hidden="true"><span class="day-badge">Monday</span></div>
+        <div class="card-body">
+          <h4>Fish Pastilla</h4>
+          <div class="meta-row">
+            <span class="meta-chip portions" data-portions-el><strong>12</strong> / 25 left</span>
+            <span class="meta-chip">18:00–20:00</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="monday">Reserve</button>
+        </div>
       </article>
 
       <article class="menu-card sold-out" data-dish-id="tuesday" data-day="Tuesday" data-dish="Chicken Tajine" data-left="0" data-max="25" data-unit="portions" data-sold-out="true">
-        <p class="day">Tuesday</p>
-        <h4>Chicken Tajine</h4>
-        <p class="portions sold" data-portions-el>Sold out</p>
-        <p class="pickup">Pickup window · 18:00–20:00</p>
-        <button type="button" class="btn btn-primary btn-reserve" data-dish-id="tuesday" disabled>Sold out</button>
+        <div class="card-visual card-visual--tuesday" aria-hidden="true"><span class="day-badge">Tuesday</span></div>
+        <div class="card-body">
+          <h4>Chicken Tajine</h4>
+          <div class="meta-row">
+            <span class="meta-chip portions sold" data-portions-el>Sold out</span>
+            <span class="meta-chip">18:00–20:00</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="tuesday" disabled>Sold out</button>
+        </div>
       </article>
 
       <article class="menu-card" data-dish-id="thursday" data-day="Thursday" data-dish="Pistachio Dessert Box" data-left="8" data-max="20" data-unit="boxes">
-        <p class="day">Thursday</p>
-        <h4>Pistachio Dessert Box</h4>
-        <p class="portions" data-portions-el><strong>8</strong> / 20 boxes left</p>
-        <p class="pickup">Pickup window · 17:00–19:00</p>
-        <button type="button" class="btn btn-primary btn-reserve" data-dish-id="thursday">Reserve Dessert</button>
+        <div class="card-visual card-visual--thursday" aria-hidden="true"><span class="day-badge">Thursday</span></div>
+        <div class="card-body">
+          <h4>Pistachio Dessert Box</h4>
+          <div class="meta-row">
+            <span class="meta-chip portions" data-portions-el><strong>8</strong> / 20 left</span>
+            <span class="meta-chip">17:00–19:00</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="thursday">Reserve dessert</button>
+        </div>
       </article>
 
       <article class="menu-card" data-dish-id="friday" data-day="Friday" data-dish="Couscous Royal" data-left="15" data-max="30" data-unit="portions">
-        <p class="day">Friday</p>
-        <h4>Couscous Royal</h4>
-        <p class="portions" data-portions-el><strong>15</strong> / 30 portions left</p>
-        <p class="pickup">Pickup window · 18:00–20:30</p>
-        <button type="button" class="btn btn-primary btn-reserve" data-dish-id="friday">Reserve</button>
+        <div class="card-visual card-visual--friday" aria-hidden="true"><span class="day-badge">Friday</span></div>
+        <div class="card-body">
+          <h4>Couscous Royal</h4>
+          <div class="meta-row">
+            <span class="meta-chip portions" data-portions-el><strong>15</strong> / 30 left</span>
+            <span class="meta-chip">18:00–20:30</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-reserve" data-dish-id="friday">Reserve</button>
+        </div>
       </article>
     </section>
 
@@ -824,7 +1034,7 @@
 
     <section aria-labelledby="community-heading">
       <h3 id="community-heading">Community</h3>
-      <h4 style="font-size:1.05rem;margin-bottom:0.85rem;font-weight:600;">What should Sakina cook next week?</h4>
+      <h4 class="community-title">What should Sakina cook next week?</h4>
       <div class="request-grid">
         <div class="request-chip" role="button" tabindex="0">Lasagna</div>
         <div class="request-chip highlight" role="button" tabindex="0">Sushi night</div>
@@ -883,6 +1093,7 @@
 
   <div class="modal-overlay" id="modal-overlay" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-handle" aria-hidden="true"></div>
       <div class="modal-header">
         <div>
           <h2 id="modal-title">Reserve dish</h2>
@@ -895,6 +1106,13 @@
         <p class="modal-disclaimer" id="modal-disclaimer-top">Demo only — PayPal payment is simulated. No real payment is made.</p>
 
         <div id="modal-form-panel">
+          <div class="flow-steps" aria-hidden="true">
+            <span class="active">Reserve</span>
+            <span class="arrow">→</span>
+            <span>PayPal</span>
+            <span class="arrow">→</span>
+            <span>Confirmed</span>
+          </div>
           <form id="reserve-form" novalidate>
             <div class="field">
               <label for="qty">Quantity</label>
@@ -932,13 +1150,21 @@
         </div>
 
         <div id="modal-paypal-panel" class="paypal-panel hidden">
+          <div class="flow-steps" aria-hidden="true">
+            <span class="done">Reserve</span>
+            <span class="arrow">→</span>
+            <span class="active">PayPal</span>
+            <span class="arrow">→</span>
+            <span>Confirmed</span>
+          </div>
           <span class="status-badge pending_payment" id="paypal-status-badge">pending_payment</span>
+          <p class="step-label">Step 2 · Pay with PayPal (simulated)</p>
           <div class="order-summary" id="paypal-order-summary"></div>
           <div class="paypal-mock">
             <div class="paypal-brand">PayPal</div>
-            <p class="paypal-note">Simulated checkout · PayPal only (no card, no bank transfer)</p>
+            <span class="sim-tag">Simulation only</span>
             <p class="paypal-amount" id="paypal-amount">€0.00</p>
-            <p class="paypal-note">Reservation is not confirmed until payment succeeds.</p>
+            <p class="paypal-note">No real charge · PayPal only · not confirmed until success</p>
           </div>
           <div class="modal-actions">
             <button type="button" class="btn btn-primary" id="btn-paypal-success">Simulate PayPal Success</button>
@@ -954,9 +1180,16 @@
         </div>
 
         <div id="modal-confirm-panel" class="confirm-panel hidden">
+          <div class="flow-steps" aria-hidden="true">
+            <span class="done">Reserve</span>
+            <span class="arrow">→</span>
+            <span class="done">PayPal</span>
+            <span class="arrow">→</span>
+            <span class="active">Confirmed</span>
+          </div>
           <span class="status-badge paid">paid</span>
-          <div class="check" aria-hidden="true">✓</div>
-          <h3>Reservation confirmed</h3>
+          <div class="success-ring"><div class="check" aria-hidden="true">✓</div></div>
+          <h3>You’re booked</h3>
           <p class="confirm-detail" id="confirm-detail"></p>
           <p class="modal-disclaimer">Paid via simulated PayPal · demo only — not saved to a server.</p>
           <div class="wa-preview">
@@ -1060,7 +1293,7 @@
         var max = parseInt(card.dataset.max, 10);
         var unit = card.dataset.unit || "portions";
         if (left <= 0) {
-          el.className = "portions sold";
+          el.className = "meta-chip portions sold";
           el.textContent = "Sold out";
           card.classList.add("sold-out");
           card.dataset.soldOut = "true";
@@ -1068,8 +1301,8 @@
           btn.disabled = true;
           btn.textContent = "Sold out";
         } else {
-          el.className = "portions";
-          el.innerHTML = "<strong>" + left + "</strong> / " + max + " " + unit + " left";
+          el.className = "meta-chip portions";
+          el.innerHTML = "<strong>" + left + "</strong> / " + max + " left";
         }
       }
 
