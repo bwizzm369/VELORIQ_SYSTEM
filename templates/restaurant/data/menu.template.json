@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "currency": "EUR",
+  "section": {
+    "label": "Digital Menu",
+    "title": "Your menu headline",
+    "description": "Short intro shown above categories — guest-facing, not legal copy."
+  },
+  "categories": [
+    {
+      "id": "mains",
+      "name": "Mains",
+      "items": [
+        {
+          "id": "signature-dish",
+          "name": "Signature Dish",
+          "description": "One line description guests read on the menu.",
+          "price": 12.0
+        },
+        {
+          "id": "house-special",
+          "name": "House Special",
+          "description": "Second example item — keep ids stable for orders and kitchen.",
+          "price": 14.5
+        }
+      ]
+    },
+    {
+      "id": "sides-drinks",
+      "name": "Sides & Drinks",
+      "items": [
+        {
+          "id": "side-portion",
+          "name": "Side Portion",
+          "description": "Optional side or starter.",
+          "price": 4.0
+        },
+        {
+          "id": "soft-drink",
+          "name": "Soft Drink",
+          "description": "Beverage line item.",
+          "price": 3.0
+        }
+      ]
+    }
+  ]
+}

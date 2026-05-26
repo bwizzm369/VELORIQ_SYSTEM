@@ -1,0 +1,185 @@
+{
+  "_meta": {
+    "purpose": "Per-locale UI strings for delivery/ops preview builds. Engine shell uses client.config.js copy instead.",
+    "copyTo": "clients/<slug>/data/i18n.json",
+    "locales": "Add fr, it, etc. as sibling top-level keys mirroring en."
+  },
+  "en": {
+    "pageTitle": "VELORIQ Preview · Your Restaurant Name",
+    "headerBrand": "VELORIQ Preview",
+    "brandInitial": "Y",
+    "footerBrand": "VELORIQ",
+    "demoNoticeHtml": "<strong>VELORIQ Preview</strong> — Sample model only: Your Restaurant Name. All metrics and orders are illustrative. Not a client website.",
+    "langAria": "Language",
+    "nav": {
+      "sectionOps": "Modules",
+      "sectionActions": "Simulate",
+      "home": "Overview",
+      "menu": "Menu Preview",
+      "order": "Order Flow",
+      "qr": "QR Experience",
+      "kitchen": "Kitchen View",
+      "loyalty": "Loyalty Preview",
+      "admin": "Business Dashboard"
+    },
+    "navShort": {
+      "home": "Overview",
+      "menu": "Menu",
+      "order": "Order",
+      "qr": "QR",
+      "kitchen": "Kitchen",
+      "loyalty": "Loyalty",
+      "admin": "Dashboard"
+    },
+    "tags": {
+      "core": "Core",
+      "system": "System",
+      "growth": "Growth",
+      "module": "Module"
+    },
+    "modulesNotice": "VELORIQ Preview — interactive module samples with illustrative data only.",
+    "copy": {
+      "engineSuffix": "Preview",
+      "badge": "VELORIQ Preview · sample model",
+      "heroTitle": "Operations preview",
+      "heroTitleAccent": "sample data only.",
+      "heroText": "Replace with venue-specific preview disclaimer and module summary.",
+      "ctaPrimary": "Open module",
+      "ctaSecondary": "Switch language",
+      "footerTagline": "VELORIQ Preview · sample data only.",
+      "demoMessage": "VELORIQ Preview — sample WhatsApp message for module demonstration only.",
+      "mockPreview": [
+        {
+          "title": "QR Menu",
+          "description": "Scan, browse and order."
+        },
+        {
+          "title": "Fast Ordering",
+          "description": "Pickup and delivery checkout preview."
+        },
+        {
+          "title": "Kitchen Screen",
+          "description": "Live ticket queue preview."
+        }
+      ],
+      "solutions": {
+        "label": "Modules",
+        "title": "Guest and operations stack",
+        "description": "Menu, orders, kitchen, loyalty and dashboard previews."
+      },
+      "modulesSection": {
+        "label": "Previews",
+        "title": "Operational modules",
+        "description": "Interactive previews with browser-only demo data."
+      },
+      "industries": {
+        "label": "Sample model",
+        "title": "Your Restaurant Name",
+        "description": "Illustrative menu and flows only."
+      },
+      "contact": {
+        "label": "WhatsApp preview",
+        "title": "Guest contact module",
+        "description": "Placeholder number for preview — replace before production.",
+        "cta": "Preview message"
+      }
+    },
+    "views": {
+      "common": { "module": "Preview" },
+      "home": {
+        "eyebrow": "VELORIQ Preview",
+        "title": "Operations overview",
+        "subtitle": "Interactive module previews with sample data.",
+        "sampleModel": "Sample model only · Your Restaurant Name",
+        "statOrders": "Orders (sample)",
+        "statRevenue": "Revenue (sample)",
+        "statTicket": "Avg. ticket",
+        "statTables": "Active tables",
+        "modulesTitle": "Module previews",
+        "cardMenu": "Menu Preview",
+        "cardMenuBody": "Guest menu browse and categories.",
+        "cardOrder": "Order Flow",
+        "cardOrderBody": "Cart and checkout preview.",
+        "cardQr": "QR Experience",
+        "cardQrBody": "Table QR into menu and order flow.",
+        "cardKitchen": "Kitchen View",
+        "cardKitchenBody": "Queue: new → preparing → ready → served.",
+        "cardLoyalty": "Loyalty Preview",
+        "cardLoyaltyBody": "Members, points and campaigns — sample only.",
+        "cardAdmin": "Business Dashboard",
+        "cardAdminBody": "Owner KPIs — illustrative demo data."
+      },
+      "menu": {
+        "unavailable": "Menu preview unavailable.",
+        "add": "Add"
+      },
+      "order": {
+        "label": "Order Flow",
+        "title": "Checkout preview",
+        "subtitle": "Cart preview — places a sample kitchen ticket.",
+        "empty": "Cart is empty. Add items from the menu preview.",
+        "goMenu": "Open menu preview",
+        "total": "Total",
+        "clear": "Clear",
+        "place": "Place order"
+      },
+      "qr": {
+        "label": "QR Experience",
+        "title": "Table 12 — scan preview",
+        "subtitle": "Guests scan once and land on menu + order preview.",
+        "table": "Table",
+        "hint": "Sample model · Your Restaurant Name",
+        "openMenu": "Open menu preview"
+      },
+      "kitchen": {
+        "label": "Kitchen View",
+        "title": "Kitchen flow preview",
+        "subtitle": "Tap a ticket to advance status.",
+        "colNew": "New",
+        "colPrep": "Preparing",
+        "colReady": "Ready",
+        "colServed": "Served",
+        "table": "Table",
+        "demoBadge": "Demo data"
+      },
+      "loyalty": {
+        "label": "Loyalty Preview",
+        "title": "Loyalty & CRM preview",
+        "subtitle": "Sample metrics only.",
+        "members": "Members",
+        "points": "Points issued",
+        "campaigns": "Active campaigns",
+        "crmTitle": "CRM highlights",
+        "li1": "Favorite dishes and reorder nudges",
+        "li2": "Points on paid orders — demo metrics",
+        "li3": "WhatsApp comeback templates"
+      },
+      "admin": {
+        "label": "Business Dashboard",
+        "title": "Business dashboard preview",
+        "subtitle": "Illustrative KPIs — browser-only demo data.",
+        "orders": "Orders in queue",
+        "revenue": "Revenue (demo)",
+        "ticket": "Avg. ticket",
+        "tables": "Tables active",
+        "queueTitle": "Order queue",
+        "queueActive": "Active orders",
+        "queueNew": "New",
+        "queuePreparing": "Preparing",
+        "queueReady": "Ready",
+        "queueServed": "Served / completed",
+        "avgPrep": "Avg. prep time (demo)",
+        "avgPrepEmpty": "—",
+        "minutes": "min",
+        "queueEmpty": "No orders in queue."
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "title": "Guest & owner contact",
+        "subtitle": "CTA uses selected language and demo message.",
+        "placeholderNotice": "Demo only: replace WhatsApp number before production.",
+        "cta": "Chat on WhatsApp"
+      }
+    }
+  }
+}

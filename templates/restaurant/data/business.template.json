@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "_meta": {
+    "purpose": "Factual venue record — not guest marketing copy. Not loaded by engine Phase 0; reserved for builds, CRM intake, and future wiring.",
+    "copyTo": "clients/<slug>/data/business.json"
+  },
+  "legalName": "Legal Business Name Ltd",
+  "brandName": "Your Restaurant Name",
+  "businessType": "restaurant, fast casual",
+  "industry": "restaurant",
+  "address": {
+    "line1": "Street and number",
+    "line2": "",
+    "city": "City",
+    "region": "",
+    "postalCode": "",
+    "country": "Country"
+  },
+  "phone": {
+    "display": "+39 000 000 0000",
+    "e164Digits": "390000000000"
+  },
+  "whatsapp": {
+    "e164Digits": "393000000000",
+    "isDemoPlaceholder": true
+  },
+  "email": "",
+  "hours": [
+    { "day": "monday", "open": "11:00", "close": "23:00" },
+    { "day": "tuesday", "open": "11:00", "close": "23:00" },
+    { "day": "wednesday", "open": "11:00", "close": "23:00" },
+    { "day": "thursday", "open": "11:00", "close": "23:00" },
+    { "day": "friday", "open": "11:00", "close": "00:00" },
+    { "day": "saturday", "open": "11:00", "close": "00:00" },
+    { "day": "sunday", "open": "12:00", "close": "22:00" }
+  ],
+  "timezone": "Europe/Rome",
+  "defaultLocale": "en",
+  "supportedLocales": ["en"],
+  "social": {
+    "website": null,
+    "instagram": null,
+    "facebook": null
+  },
+  "maps": {
+    "listingTitle": "Maps listing title (exact)",
+    "category": "Restaurant",
+    "url": null,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": []
+  },
+  "operations": {
+    "serviceModes": ["dine-in", "takeaway", "delivery"],
+    "defaultTableLabel": "12",
+    "currency": "EUR"
+  }
+}

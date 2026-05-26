@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "_meta": {
+    "purpose": "Illustrative metrics and seed queue for ops-style delivery previews. Browser-only; not production orders.",
+    "copyTo": "clients/<slug>/data/demo.json",
+    "shapeReference": "builds/mr-shawarma/js/demo/demo-store.js"
+  },
+  "dashboard": {
+    "ordersToday": 47,
+    "revenueToday": 612.5,
+    "avgTicket": 13.03,
+    "activeTables": 6
+  },
+  "loyalty": {
+    "members": 1280,
+    "pointsIssued": 18400,
+    "activeCampaigns": 2
+  },
+  "seedOrders": [
+    {
+      "id": "Q-DEMO-SEED",
+      "status": "preparing",
+      "items": [
+        {
+          "id": "signature-dish",
+          "name": "Signature Dish",
+          "qty": 2,
+          "price": 12.0
+        }
+      ],
+      "total": 24.0,
+      "customer": {
+        "mode": "demo",
+        "label": "Demo seed order",
+        "table": "12"
+      },
+      "isDemoSeed": true
+    }
+  ],
+  "qr": {
+    "table": "12",
+    "hint": "Sample table for QR preview"
+  }
+}
