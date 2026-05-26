@@ -1,10 +1,15 @@
 /**
  * VELORIQ engine — Phase 0 validation, config apply, modules visibility.
  * Phase 2 — optional modulesCopy overrides for module card title/body.
+ * Optional data-driven menu layer (clients/<id>/data/menu.json).
  * Loaded by engine/client-loader.js after window.CLIENT_CONFIG is set.
  */
 (function () {
   "use strict";
+
+  const MENU_CACHE_TTL_MS = 60 * 60 * 1000;
+  const MENU_CACHE_PREFIX = "veloriq:menu:";
+  const SAFE_CLIENT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   const log = (level, message, data = {}) => {
     setTimeout(() => {
@@ -191,6 +196,231 @@
     });
   }
 
+  function rootPrefixFromPathname() {
+    const p = location.pathname.replace(/\\/g, "/");
+    if (/\/engine\/?(?:index\.html)?$/i.test(p)) return "../";
+    return "";
+  }
+
+  function menuCacheKey(clientId) {
+    return `${MENU_CACHE_PREFIX}${clientId}`;
+  }
+
+  function readMenuCache(clientId) {
+    try {
+      const raw = localStorage.getItem(menuCacheKey(clientId));
+      if (!raw) return null;
+      const entry = JSON.parse(raw);
+      if (!entry || typeof entry.fetchedAt !== "number" || !entry.data) return null;
+      if (Date.now() - entry.fetchedAt > MENU_CACHE_TTL_MS) return null;
+      return entry.data;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeMenuCache(clientId, data) {
+    try {
+      localStorage.setItem(
+        menuCacheKey(clientId),
+        JSON.stringify({ fetchedAt: Date.now(), data })
+      );
+    } catch {
+      /* quota / private mode — ignore */
+    }
+  }
+
+  function clearMenuCache(clientId) {
+    try {
+      localStorage.removeItem(menuCacheKey(clientId));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function validateMenuData(data) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+
+    const currency =
+      typeof data.currency === "string" && data.currency.trim().length === 3
+        ? data.currency.trim().toUpperCase()
+        : "EUR";
+
+    if (!Array.isArray(data.categories) || data.categories.length === 0) {
+      return null;
+    }
+
+    const categories = [];
+
+    for (const category of data.categories) {
+      if (!category || typeof category !== "object" || Array.isArray(category)) {
+        return null;
+      }
+      if (!isNonEmptyString(category.name)) return null;
+      if (!Array.isArray(category.items) || category.items.length === 0) return null;
+
+      const items = [];
+      for (const item of category.items) {
+        if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+        if (!isNonEmptyString(item.name)) return null;
+        if (typeof item.price !== "number" || !Number.isFinite(item.price) || item.price < 0) {
+          return null;
+        }
+        items.push({
+          id: isNonEmptyString(item.id) ? item.id.trim() : undefined,
+          name: item.name.trim(),
+          description: isNonEmptyString(item.description) ? item.description.trim() : "",
+          price: item.price
+        });
+      }
+
+      categories.push({
+        id: isNonEmptyString(category.id) ? category.id.trim() : undefined,
+        name: category.name.trim(),
+        items
+      });
+    }
+
+    let section;
+    if (data.section && typeof data.section === "object" && !Array.isArray(data.section)) {
+      const block = data.section;
+      if (
+        isNonEmptyString(block.label) &&
+        isNonEmptyString(block.title) &&
+        isNonEmptyString(block.description)
+      ) {
+        section = {
+          label: block.label.trim(),
+          title: block.title.trim(),
+          description: block.description.trim()
+        };
+      }
+    }
+
+    return {
+      version: typeof data.version === "number" ? data.version : 1,
+      currency,
+      section,
+      categories
+    };
+  }
+
+  function formatMenuPrice(price, currency) {
+    try {
+      return new Intl.NumberFormat(undefined, {
+        style: "currency",
+        currency
+      }).format(price);
+    } catch {
+      return `${price} ${currency}`;
+    }
+  }
+
+  function applyMenuSectionCopy(menu) {
+    if (!menu.section) return;
+    setText("menuSectionLabel", menu.section.label);
+    setText("menuSectionTitle", menu.section.title);
+    setText("menuSectionDescription", menu.section.description);
+  }
+
+  function renderClientMenu(container, menu) {
+    container.textContent = "";
+
+    menu.categories.forEach((category) => {
+      const block = document.createElement("div");
+      block.className = "menu-category";
+
+      const head = document.createElement("div");
+      head.className = "section-head";
+      const title = document.createElement("h2");
+      title.textContent = category.name;
+      head.appendChild(title);
+      block.appendChild(head);
+
+      const grid = document.createElement("div");
+      grid.className = "grid";
+
+      category.items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const nameEl = document.createElement("h3");
+        nameEl.textContent = item.name;
+        card.appendChild(nameEl);
+
+        if (item.description) {
+          const descEl = document.createElement("p");
+          descEl.textContent = item.description;
+          card.appendChild(descEl);
+        }
+
+        const priceEl = document.createElement("p");
+        priceEl.textContent = formatMenuPrice(item.price, menu.currency);
+        priceEl.style.color = "var(--gold)";
+        priceEl.style.fontWeight = "700";
+        priceEl.style.marginTop = "12px";
+        card.appendChild(priceEl);
+
+        grid.appendChild(card);
+      });
+
+      block.appendChild(grid);
+      container.appendChild(block);
+    });
+  }
+
+  async function loadClientMenu(clientId) {
+    const container = document.getElementById("menuContainer");
+    if (!container) return null;
+
+    if (!isNonEmptyString(clientId) || !SAFE_CLIENT_ID.test(clientId.trim())) {
+      log("warn", "loadClientMenu skipped — invalid clientId", { clientId });
+      return null;
+    }
+
+    const slug = clientId.trim();
+    const cachedRaw = readMenuCache(slug);
+    let menu = validateMenuData(cachedRaw);
+    if (!menu && cachedRaw) clearMenuCache(slug);
+
+    if (!menu) {
+      const url = `${rootPrefixFromPathname()}clients/${slug}/data/menu.json`;
+
+      try {
+        const response = await fetch(url, { credentials: "same-origin" });
+        if (!response.ok) {
+          log("warn", "Menu data unavailable", { clientId: slug, status: response.status });
+          return null;
+        }
+
+        const json = await response.json();
+        menu = validateMenuData(json);
+        if (!menu) {
+          log("warn", "Invalid menu.json", { clientId: slug });
+          return null;
+        }
+
+        writeMenuCache(slug, menu);
+      } catch (err) {
+        log("warn", "Failed to load menu.json", {
+          clientId: slug,
+          error: err && err.message ? err.message : String(err)
+        });
+        return null;
+      }
+    }
+
+    applyMenuSectionCopy(menu);
+    renderClientMenu(container, menu);
+    const menuSection = document.getElementById("menu");
+    if (menuSection) menuSection.classList.remove("hidden");
+    log("info", "Client menu rendered", {
+      clientId: slug,
+      categories: menu.categories.length
+    });
+    return menu;
+  }
+
   function applyCopy(copy) {
     setText("copyBadge", copy.badge);
     setText("heroTitle", copy.heroTitle);
@@ -275,6 +505,10 @@
       industry: config.industry,
       brandName: config.brandName
     });
+
+    if (document.getElementById("menuContainer")) {
+      loadClientMenu(config.clientId);
+    }
   }
 
   document.getElementById("year").textContent = new Date().getFullYear().toString();

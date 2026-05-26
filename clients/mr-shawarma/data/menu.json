@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "currency": "EUR",
+  "section": {
+    "label": "Digital Menu",
+    "title": "Fresh off the grill",
+    "description": "Browse wraps, plates and sides — all items loaded from your live menu data."
+  },
+  "categories": [
+    {
+      "id": "wraps",
+      "name": "Shawarma Wraps",
+      "items": [
+        {
+          "id": "classic-chicken",
+          "name": "Classic Chicken Shawarma",
+          "description": "Marinated chicken, garlic sauce, pickles and fries in a warm wrap.",
+          "price": 7.5
+        },
+        {
+          "id": "spicy-beef",
+          "name": "Spicy Beef Shawarma",
+          "description": "Slow-cooked beef, tahini, hot sauce, tomato and onion.",
+          "price": 8.5
+        },
+        {
+          "id": "falafel-veggie",
+          "name": "Falafel Veggie Wrap",
+          "description": "Crispy falafel, hummus, fresh veg and lemon herb dressing.",
+          "price": 7
+        }
+      ]
+    },
+    {
+      "id": "plates",
+      "name": "Plates",
+      "items": [
+        {
+          "id": "mixed-grill-plate",
+          "name": "Mixed Grill Plate",
+          "description": "Chicken and beef shawarma, rice, salad, garlic sauce and bread.",
+          "price": 12.5
+        },
+        {
+          "id": "chicken-bowl",
+          "name": "Chicken Power Bowl",
+          "description": "Grilled chicken, couscous, roasted veg and tahini drizzle.",
+          "price": 11
+        }
+      ]
+    },
+    {
+      "id": "sides",
+      "name": "Sides",
+      "items": [
+        {
+          "id": "fries",
+          "name": "Shawarma Fries",
+          "description": "Crispy fries with shawarma spice and garlic dip.",
+          "price": 4
+        },
+        {
+          "id": "hummus-pita",
+          "name": "Hummus & Pita",
+          "description": "House hummus with warm pita triangles.",
+          "price": 5
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "items": [
+        {
+          "id": "mint-lemonade",
+          "name": "Mint Lemonade",
+          "description": "Fresh lemon, mint and sparkling water.",
+          "price": 3.5
+        },
+        {
+          "id": "ayran",
+          "name": "Ayran",
+          "description": "Chilled yogurt drink — classic with shawarma.",
+          "price": 2.5
+        }
+      ]
+    }
+  ]
+}
